@@ -146,12 +146,23 @@ img { display: block; max-width: 100%; }
 .case-facts div:last-child { padding-block-end: 0; border: 0; }
 .case-facts dt { font-size: .87rem; color: #534e63; }
 .case-facts dd { font-size: 1rem; line-height: 1.4; font-weight: 550; }
-.case-tools { margin-block-start: 26px; }
-.case-tools ul { list-style: none; display: grid; gap: 16px; padding: 0; margin: 0; }
-.case-tool { display: grid; grid-template-columns: 39px minmax(0,1fr); gap: 12px; align-items: start; }
-.case-tool img { width: 37px; height: 37px; object-fit: contain; }
-.case-tool strong { display: block; font-size: 1rem; font-weight: 580; }
-.case-tool p { color: #534e63; font-size: .86rem; line-height: 1.45; margin-block-start: 3px; }
+.case-hero:has(+ .case-tools) { padding-block-end: clamp(24px, 3vw, 46px); }
+.case-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px clamp(22px, 3.5vw, 52px);
+  padding-block: 16px;
+  margin-block-end: clamp(22px, 3vw, 44px);
+  border-block: 1px solid var(--line);
+}
+.case-tools h2 { font-size: .83rem; font-weight: 650; color: var(--muted); }
+.case-tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 15px clamp(22px, 4vw, 64px); padding: 0; margin: 0; }
+.case-tool { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 11px; align-items: center; }
+.case-tool img { inline-size: 34px; block-size: 34px; object-fit: contain; }
+.case-tool .cm-logo { clip-path: circle(43%); }
+.case-tool strong { display: block; font-size: 1rem; line-height: 1.2; font-weight: 620; }
+.case-tool p { color: var(--muted); font-size: .86rem; line-height: 1.35; margin-block-start: 4px; }
 .case-related { margin-block-start: clamp(48px, 8vw, 105px); padding-block-start: 23px; border-block-start: 1px solid var(--line); }
 .case-related h2 { font-size: clamp(22px, 2.5vw, 34px); }
 .case-related ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
@@ -164,6 +175,7 @@ img { display: block; max-width: 100%; }
   .awards-gallery { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
+  .case-tools { align-items: start; flex-direction: column; }
   .case-nav nav { gap: 13px; }
   .case-nav nav a { font-size: .88rem; }
   .case-title { font-size: clamp(41px, 11vw, 61px); }
