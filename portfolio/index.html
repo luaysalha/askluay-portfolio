@@ -1,813 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Luay Salha — Visual Designer, Film Director & Editor</title>
-<meta name="description" content="Visual design, filmmaking, motion and digital work by Luay Salha in The Hague. A creative practice shaped by Damascus, Beirut and the Netherlands.">
-
-<link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Luay Salha — Visual Designer, Film Director &amp; Editor</title>
+  <meta name="description" content="Selected film, visual identity and digital work by Luay Salha, a director, editor and visual designer in The Hague.">
+  <link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/">
 <meta property="og:title" content="Luay Salha — Visual Designer, Film Director & Editor"><meta property="og:description" content="Visual design, filmmaking, motion and digital work by Luay Salha in The Hague. A creative practice shaped by Damascus, Beirut and the Netherlands."><meta property="og:type" content="website"><meta property="og:url" content="https://luaysalha.github.io/askluay-portfolio/"><meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/reel-2026-poster.jpg"><meta property="og:image:alt" content="A frame from Luay Salha’s showreel"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Luay Salha", "url": "https://luaysalha.github.io/askluay-portfolio/", "jobTitle": "Visual Designer, Film Director and Editor", "homeLocation": {"@type": "Place", "name": "The Hague, Netherlands"}, "sameAs": ["https://www.linkedin.com/in/luaysalha"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-<!-- Netlify Identity: lets the /admin dashboard log you in. Harmless if you host elsewhere. -->
-
-
-<style>
-  /* ===================================================================
-     LUAY SALHA — PORTFOLIO SCAFFOLD  ("Journey across borders")
-     Single self-contained file. No build step. Drop into a GitHub repo.
-     Search for "TODO" to find every place you add your own content.
-     =================================================================== */
-
-  :root{
-    /* light theme over the BG image */
-    --ink:#18212B;          /* dark text */
-    --navy:#14222E;         /* dark band (reel) */
-    --sand:transparent;     /* sections let the BG image show */
-    --cream:rgba(255,255,255,.55); /* soft translucent panel */
-    --amber:#C9743A;        /* warm accent */
-    --amber-soft:#E0A374;
-    --muted:#5B6068;        /* secondary text */
-    --line:rgba(0,0,0,.10);
-    --white:#ffffff;        /* card surface */
-    --maxw:1180px;
-    --serif:"Nohemi", "Source Sans 3", sans-serif;
-    --sans:"Source Sans 3", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    font-family:var(--sans);
-    color:var(--ink);
-    background:linear-gradient(rgba(250,248,244,.74), rgba(250,248,244,.84)), url('assets/BG.jpg') center/cover fixed no-repeat;
-    background-color:#EDE7DE;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-0.02em;margin:0;}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
-
-  /* ---------- scroll progress bar ---------- */
-  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--amber);z-index:200;transition:width .1s linear;}
-
-  /* ---------- nav ---------- */
-  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:16px 28px;mix-blend-mode:normal;
-    background:rgba(13,16,20,0);transition:background .3s ease, box-shadow .3s ease, padding .3s ease;}
-  header.nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line);padding:12px 28px;}
-  .nav .brand{font-family:var(--serif);font-size:20px;letter-spacing:-.02em;}
-  .nav nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:500;}
-  .nav nav a{color:var(--muted);transition:color .2s;}
-  .nav nav a:hover{color:var(--ink);}
-  .nav .cta{border:1px solid var(--amber);color:var(--amber);padding:8px 16px;border-radius:100px;font-weight:600;transition:all .2s;}
-  .nav .cta:hover{background:var(--amber);color:#0D1014;}
-  .nav .menu-toggle{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink);}
-  @media(max-width:760px){
-    .nav nav{display:none;}
-    .nav.open nav{display:flex;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:var(--cream);padding:18px 28px;gap:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);}
-    .nav .menu-toggle{display:block;}
-  }
-
-  /* ---------- hero ---------- */
-  .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 0 80px;overflow:hidden;}
-  .hero .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:22px;}
-  .hero h1{font-size:clamp(42px,8vw,92px);max-width:14ch;}
-  .hero h1 em{font-style:italic;color:var(--amber);}
-  .hero p.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:52ch;margin:28px 0 0;}
-  .hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:14px;color:var(--muted);}
-  .hero .meta span{display:inline-flex;align-items:center;gap:8px;}
-  .hero .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);}
-  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;}
-  .scroll-cue .line{width:1px;height:40px;background:var(--muted);animation:cue 1.8s ease-in-out infinite;transform-origin:top;}
-  @keyframes cue{0%,100%{transform:scaleY(.3);opacity:.4;}50%{transform:scaleY(1);opacity:1;}}
-
-  /* faint world-route backdrop in hero */
-  .hero .backdrop{position:absolute;inset:0;z-index:-1;opacity:.5;}
-  .hero .backdrop svg{width:100%;height:100%;}
-
-  /* ---------- section shells ---------- */
-  section{padding:100px 0;}
-  .section-head{max-width:60ch;margin-bottom:56px;}
-  .section-head .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:14px;}
-  .section-head h2{font-size:clamp(30px,5vw,48px);}
-  .section-head p{color:var(--muted);font-size:18px;margin-top:16px;}
-
-  /* ---------- reveal animation ---------- */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
-  .reveal.in{opacity:1;transform:none;}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none;}
-    .scroll-cue .line{animation:none;}
-    html{scroll-behavior:auto;}
-  }
-
-  /* ---------- journey ---------- */
-  .journey{background:var(--cream);}
-  .timeline{position:relative;display:grid;gap:90px;}
-  /* the drawn route line */
-  .route{position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line);}
-  .route .fill{position:absolute;top:0;left:0;width:100%;height:0;background:var(--amber);transition:height .2s linear;}
-  @media(min-width:860px){ .route{left:50%;transform:translateX(-1px);} }
-
-  .chapter{position:relative;padding-left:56px;}
-  .chapter .dot{position:absolute;left:11px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--cream);border:2px solid var(--line);z-index:2;transition:all .3s;}
-  .chapter.in .dot{border-color:var(--amber);background:var(--amber);box-shadow:0 0 0 6px rgba(201,116,58,.15);}
-  .chapter .place{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;}
-  .chapter h3{font-size:clamp(26px,4vw,38px);margin:10px 0 6px;}
-  .chapter .years{color:var(--muted);font-size:15px;margin-bottom:16px;}
-  .chapter .narrative{color:var(--ink);max-width:56ch;font-size:17px;}
-  .chapter .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px;}
-
-  @media(min-width:860px){
-    .timeline{gap:0;}
-    .chapter{width:50%;padding:60px 48px;}
-    .chapter:nth-child(odd){margin-left:auto;text-align:left;}
-    .chapter:nth-child(even){text-align:right;}
-    .chapter:nth-child(odd) .dot{left:-9px;}
-    .chapter:nth-child(even) .dot{right:-9px;left:auto;}
-    .chapter:nth-child(even){padding-right:48px;}
-    .chapter:nth-child(even) .feats{}
-  }
-
-  /* media placeholder tiles (swap for <img>/<video>) */
-  .tile{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:
-      linear-gradient(135deg,var(--navy),#2c5266);
-      color:#fff;display:flex;align-items:flex-end;padding:14px;font-size:13px;font-weight:500;
-      box-shadow:0 6px 20px rgba(20,26,36,.10);}
-  .tile.alt{background:linear-gradient(135deg,#8a4a29,var(--amber));}
-  .tile .ph-label{position:relative;z-index:2;line-height:1.3;}
-  .tile::after{content:"▶ media";position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
-
-  /* ---------- work grid ---------- */
-  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;}
-  .filters button{font-family:var(--sans);font-size:14px;font-weight:600;border:1px solid var(--line);
-    background:transparent;color:var(--muted);padding:9px 18px;border-radius:100px;cursor:pointer;transition:all .2s;}
-  .filters button:hover{border-color:var(--navy);color:var(--navy);}
-  .filters button.active{background:var(--navy);border-color:var(--navy);color:var(--cream);}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;}
-  .card{background:var(--white);border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 22px rgba(20,26,36,.06);
-    cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;}
-  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,26,36,.12);}
-  .card .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--navy),#356179);position:relative;}
-  .card:nth-child(3n) .thumb{background:linear-gradient(135deg,#8a4a29,var(--amber));}
-  .card:nth-child(3n+2) .thumb{background:linear-gradient(135deg,#33484f,#5b7d86);}
-  .card .thumb::after{content:"▶ media";position:absolute;top:12px;left:12px;color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;}
-  .card .thumb.ext::after{content:"watch ↗";}
-  /* centered play button on video thumbnails */
-  .card .thumb.play::before, .card .thumb.ext::before{content:"▶";position:absolute;top:50%;left:50%;
-    transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
-    background:rgba(232,137,74,.92);color:#0D1014;display:flex;align-items:center;justify-content:center;
-    font-size:18px;padding-left:3px;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s;}
-  .card:hover .thumb.play::before, .card:hover .thumb.ext::before{transform:translate(-50%,-50%) scale(1.08);}
-  .card .thumb.play::after{content:"";}
-  .card .thumb.need{display:flex;align-items:center;justify-content:center;}
-  .card .thumb.need::after{content:"▶ film";position:static;color:rgba(255,255,255,.5);font-size:13px;}
-  .card .body{padding:16px 18px 20px;}
-  .card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:600;}
-  .card h3{font-size:21px;margin:8px 0 4px;}
-  .card p{margin:0;color:var(--muted);font-size:14px;}
-
-  /* ---------- reel ---------- */
-  .reel{background:var(--navy);color:#F5F1EA;}
-  .reel .section-head h2{color:#F5F1EA;}
-  .reel .section-head .kicker{color:#e6a374;}
-  .reel .frame{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0f1c25;
-    display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);}
-  .reel .frame .play{width:74px;height:74px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;box-shadow:0 10px 30px rgba(0,0,0,.3);}
-  .reel .frame .note{position:absolute;color:rgba(255,255,255,.6);font-size:13px;margin-top:120px;}
-
-  /* ---------- about ---------- */
-  .about-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:start;}
-  @media(min-width:860px){.about-grid{grid-template-columns:1fr 1.3fr;}}
-  .portrait{aspect-ratio:4/5;border-radius:14px;background:linear-gradient(135deg,#33484f,#5b7d86);
-    display:flex;align-items:flex-end;padding:16px;color:#fff;font-size:13px;}
-  .about-grid p{font-size:18px;color:var(--ink);}
-  .about-grid p + p{margin-top:18px;}
-  .facts{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:26px;}
-  .facts span{font-size:13px;border:1px solid var(--line);border-radius:100px;padding:7px 14px;color:var(--muted);}
-
-  /* ---------- contact / footer ---------- */
-  .contact{background:transparent;text-align:center;}
-  .contact h2{font-size:clamp(32px,6vw,64px);max-width:16ch;margin:0 auto;}
-  .contact .email{display:inline-block;margin-top:26px;font-family:var(--serif);font-size:clamp(20px,3vw,30px);color:var(--amber);border-bottom:2px solid var(--amber);padding-bottom:4px;}
-  .contact .socials{display:flex;gap:22px;justify-content:center;margin-top:34px;font-weight:500;font-size:15px;}
-  .contact .socials a{color:var(--muted);}
-  .contact .socials a:hover{color:var(--ink);}
-  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);}
-
-  /* ---------- hero multilingual hello ---------- */
-  .hello-pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);
-    border-radius:100px;padding:8px 16px;font-size:15px;font-weight:600;margin-bottom:22px;box-shadow:0 4px 14px rgba(20,26,36,.06);}
-  .hello-pill .wave{animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%;display:inline-block;}
-  .hello-pill #helloWord{min-width:80px;color:var(--navy);transition:opacity .3s;}
-  @keyframes wave{0%,60%,100%{transform:rotate(0);}10%{transform:rotate(16deg);}20%{transform:rotate(-8deg);}30%{transform:rotate(16deg);}40%{transform:rotate(-4deg);}50%{transform:rotate(10deg);}}
-
-  /* ---------- journey pass / stamps ---------- */
-  .passport-track{display:inline-flex;align-items:center;gap:12px;background:var(--white);border:1px dashed var(--amber);
-    border-radius:12px;padding:12px 18px;margin-bottom:40px;font-size:14px;color:var(--muted);}
-  .passport-track .pt-label{font-weight:600;color:var(--ink);letter-spacing:.04em;}
-  .passport-track .count{font-family:var(--serif);font-size:22px;color:var(--amber);}
-  .stamp-badge{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-    font-weight:700;color:var(--amber);border:1.5px solid var(--amber);border-radius:6px;padding:5px 10px;
-    transform:rotate(-5deg) scale(.6);opacity:0;transition:all .5s cubic-bezier(.2,1.4,.4,1);}
-  .chapter.in .stamp-badge{transform:rotate(-5deg) scale(1);opacity:.9;}
-
-  /* ---------- postcard generator ---------- */
-  .postcard{background:var(--cream);}
-  .pc-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:start;}
-  @media(min-width:900px){.pc-grid{grid-template-columns:0.9fr 1.1fr;}}
-  .pc-controls label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink);margin:20px 0 10px;}
-  .pc-controls input[type=text], .pc-controls select{width:100%;font-family:var(--sans);font-size:16px;
-    padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);}
-  .pc-controls input:focus, .pc-controls select:focus{outline:2px solid var(--amber);border-color:var(--amber);}
-  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip-row button{font-family:var(--sans);font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--white);
-    color:var(--muted);padding:8px 15px;border-radius:100px;cursor:pointer;transition:all .2s;}
-  .chip-row button:hover{border-color:var(--navy);color:var(--navy);}
-  .chip-row button.active{background:var(--amber);border-color:var(--amber);color:#fff;}
-  .pc-canvas-wrap{position:relative;}
-  #postcard{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px rgba(20,26,36,.18);display:block;}
-  .pc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
-  .btn-solid{background:var(--navy);color:var(--cream);border:0;font-family:var(--sans);font-weight:600;font-size:15px;
-    padding:12px 22px;border-radius:100px;cursor:pointer;transition:all .2s;}
-  .btn-solid:hover{background:var(--amber);}
-  .pc-note{font-size:13px;color:var(--muted);margin-top:12px;}
-
-  /* ---------- hero video background ---------- */
-  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;}
-  .hero-overlay{position:absolute;inset:0;z-index:-2;
-    background:linear-gradient(90deg, rgba(250,248,244,.96) 0%, rgba(250,248,244,.9) 30%, rgba(250,248,244,.5) 62%, rgba(250,248,244,.1) 100%);}
-  @media(max-width:760px){
-    .hero-overlay{background:linear-gradient(180deg, rgba(250,248,244,.7) 0%, rgba(250,248,244,.85) 60%, rgba(250,248,244,.96) 100%);}
-  }
-
-  /* image inside a tile or thumb */
-  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .tile.has-img::after{display:none;}
-  .tile.has-img .ph-label{display:none;}
-  .thumb.has-img::after{display:none;}
-
-  /* ---------- lightbox ---------- */
-  .lightbox{position:fixed;inset:0;background:rgba(15,20,28,.92);z-index:300;display:none;align-items:center;justify-content:center;padding:24px;}
-  .lightbox.open{display:flex;}
-  .lightbox .inner{max-width:900px;width:100%;}
-  .lightbox .media{aspect-ratio:16/9;background:#0f1c25;border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:14px;}
-  .lightbox h3{color:#fff;margin-top:18px;font-size:26px;}
-  .lightbox p{color:rgba(255,255,255,.7);}
-  .lightbox .close{position:absolute;top:22px;right:26px;color:#fff;font-size:30px;background:none;border:0;cursor:pointer;}
-</style>
-<link rel="stylesheet" href="redesign.css?v=workflow-icons-1" />
-<link rel="stylesheet" href="coffee.css?v=23" />
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <link rel="preload" href="assets/fonts/Rakkas-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="homepage.css">
 </head>
 <body>
-
-<svg class="coffee-defs" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="fjPorcelain" x1="0" x2="1"><stop offset="0" stop-color="#b9b4aa"/><stop offset=".22" stop-color="#f4f2ec"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".85" stop-color="#dcd8cf"/><stop offset="1" stop-color="#a39d92"/></linearGradient>
-<linearGradient id="fjInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f897e"/><stop offset="1" stop-color="#e4e0d7"/></linearGradient>
-<radialGradient id="fjCoffee" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4a2a14"/><stop offset=".6" stop-color="#24120a"/><stop offset="1" stop-color="#140904"/></radialGradient>
-<linearGradient id="rkCopper" x1="0" x2="1"><stop offset="0" stop-color="#4a2110"/><stop offset=".16" stop-color="#9a4f24"/><stop offset=".36" stop-color="#f4bd92"/><stop offset=".5" stop-color="#d0824a"/><stop offset=".8" stop-color="#7c3a18"/><stop offset="1" stop-color="#3a180a"/></linearGradient>
-<linearGradient id="rkShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
-<linearGradient id="rkBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset=".5" stop-color="#b98a3a"/><stop offset="1" stop-color="#6e4d17"/></linearGradient>
-<pattern id="fjMotif" width="12" height="16" patternUnits="userSpaceOnUse"><path d="M6 3l4 5-4 5-4-5z" fill="#f3e3b0"/></pattern>
-<clipPath id="fjBodyClip"><path d="M12 16C12 58 30 90 46 92H74C90 90 108 58 108 16Z"/></clipPath>
-<clipPath id="fjMouthClip"><ellipse cx="60" cy="17" rx="44" ry="9"/></clipPath>
-<clipPath id="fjDownClip"><path d="M12 88C12 46 30 16 46 14H74C90 16 108 46 108 88Z"/></clipPath>
-</defs>
-<symbol id="finjan" viewBox="0 0 120 104"><ellipse cx="60" cy="97" rx="38" ry="5" fill="#000" opacity=".35"/><rect x="45" y="89" width="30" height="7" rx="3" fill="#cfcabf"/><path d="M12 16C12 58 30 90 46 92H74C90 90 108 58 108 16Z" fill="url(#fjPorcelain)"/><g clip-path="url(#fjBodyClip)"><rect x="0" y="30" width="120" height="16" fill="#8e2444"/><rect x="0" y="30" width="120" height="16" fill="url(#fjMotif)"/><rect x="0" y="28.5" width="120" height="1.6" fill="#c9a24b"/><rect x="0" y="46" width="120" height="1.6" fill="#c9a24b"/><rect x="0" y="0" width="120" height="104" fill="url(#fjPorcelain)" opacity=".28"/></g><ellipse cx="60" cy="16" rx="48" ry="11" fill="#f7f5ef" stroke="#c9a24b" stroke-width="1.6"/><ellipse cx="60" cy="17" rx="44" ry="9" fill="url(#fjInside)"/><g clip-path="url(#fjMouthClip)"><ellipse class="fj-grounds" cx="60" cy="25" rx="22" ry="3.6" fill="#2b170c"/><g class="fj-coffee"><ellipse cx="60" cy="17" rx="44" ry="9" fill="url(#fjCoffee)"/><ellipse cx="60" cy="17" rx="40.5" ry="7.4" fill="none" stroke="#9a6a36" stroke-width="2.6" opacity=".75"/><path d="M34 14c8-3 20-4 30-3" fill="none" stroke="#e9c79a" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></g></g></symbol>
-<symbol id="finjanDown" viewBox="0 0 120 104"><ellipse cx="60" cy="92" rx="50" ry="7" fill="#000" opacity=".4"/><ellipse cx="60" cy="88" rx="48" ry="9" fill="#bdb8ad"/><path d="M12 88C12 46 30 16 46 14H74C90 16 108 46 108 88Z" fill="url(#fjPorcelain)"/><g clip-path="url(#fjDownClip)"><rect x="0" y="58" width="120" height="16" fill="#8e2444"/><rect x="0" y="58" width="120" height="16" fill="url(#fjMotif)"/><rect x="0" y="56.5" width="120" height="1.6" fill="#c9a24b"/><rect x="0" y="74" width="120" height="1.6" fill="#c9a24b"/><rect x="0" y="0" width="120" height="104" fill="url(#fjPorcelain)" opacity=".28"/></g><ellipse cx="60" cy="14" rx="15" ry="3.6" fill="#e9e6df" stroke="#bdb8ad"/><path d="M14 80c4 6 24 12 46 12s42-6 46-12" fill="none" stroke="#c9a24b" stroke-width="1.6"/></symbol>
-<symbol id="rakweh" viewBox="0 0 240 180"><path d="M146 71L190 50" stroke="url(#rkBrass)" stroke-width="8" stroke-linecap="round"/><path d="M186 52L232 29" stroke="#2c1a0f" stroke-width="13" stroke-linecap="round"/><path d="M190 47L229 27.5" stroke="#7a5236" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><path id="rkBody" d="M58 44L72 50C84 58 86 66 84 74C70 96 62 120 66 148Q68 161 82 161H138Q152 161 154 148C158 120 150 96 136 74C134 66 138 56 150 46Z" fill="url(#rkCopper)"/><use href="#rkBody" fill="url(#rkShade)"/><path d="M84 74Q110 80 136 74" fill="none" stroke="url(#rkBrass)" stroke-width="3.5"/><path d="M82 96C76 114 74 130 76 146" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".38"/><path d="M92 98C88 112 87 124 88 136" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".25"/><ellipse cx="106" cy="46" rx="44" ry="8" fill="#1b0f08" stroke="#e3a273" stroke-width="2.4"/><path d="M58 44l10 5 4-6z" fill="#e3a273"/><ellipse cx="108" cy="48" rx="34" ry="4.5" fill="#3a1f10"/></symbol></svg>
-<div id="progress"></div>
-
-<!-- ================= NAV ================= -->
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Luay Salha — home"><span class="brand-switch" aria-hidden="true"><span>Luay Salha</span><span>Ask Luay</span></span></a>
-  <button class="menu-toggle" aria-label="Menu" aria-expanded="false" id="menuToggle">☰</button>
-  <nav aria-label="Main navigation">
-    <a href="#studio">Studio</a>
-    <a href="#khayarat">Film</a>
-    <a href="#work">Work</a>
-    <a href="#reel">Reel</a>
-    <a href="#about">About</a>
-    <a class="cta" href="#contact">Get in touch</a>
-  </nav>
-</header>
-
-<!-- ================= HERO ================= -->
-<section class="hero hero-table" id="top">
-  <div class="wrap hero-copy">
-    <div class="hello-pill"><span class="hello-label">SAY HELLO /</span> <span id="helloWord">مرحبا</span></div>
-    <div class="eyebrow">Luay Salha · Visual designer, director &amp; editor</div>
-    <h1 id="heroTitle">Coffee first.<br><em>Then we talk.</em></h1>
-    <p class="hero-prompt" id="heroPrompt">Scroll down. The table’s set. <span aria-hidden="true">↓</span></p>
-  </div>
-  <div class="hero-tabletop">
-    <p class="table-prompt" id="tablePrompt" role="status" aria-live="polite">Pick something from the table. I’ll pour.</p>
-    <div class="world-stage">
-      <a class="world-tile world-film" data-depth="0.5" href="projects/storytelling-reel.html" data-title="Storytelling reel"><video class="hero-video" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" tabindex="-1"><source src="assets/Hero.mp4" type="video/mp4"></video><span>Storytelling reel<small>Film</small></span></a>
-      <a class="world-tile world-feed" data-depth="0.4" href="projects/the-best-social-media-nl.html" data-title="The Best Social Media"><img src="assets/tbsm-feed-1.jpg" alt=""><span>The Best Social Media<small>Social identity</small></span></a>
-      <a class="world-tile world-brand" data-depth="0.3" href="projects/hr-more-brand-identity.html" data-title="HR&amp;MORE"><img src="assets/HR%20and%20More.jpeg" alt=""><span>HR&amp;MORE<small>Brand identity</small></span></a>
-      <a class="world-tile world-social" data-depth="0.6" href="projects/vue-cinemas-nl.html" data-title="Vue Cinemas"><img src="assets/vue-tiktok-1.jpg" alt=""><span>Vue Cinemas<small>Social video</small></span></a>
-      <a class="world-tile world-post" data-depth="0.7" href="projects/postnl.html" data-title="PostNL"><img src="assets/postnl-tiktok-2.jpg" alt=""><span>PostNL<small>Editing &amp; ideas</small></span></a>
-      <a class="world-tile world-motion" data-depth="0.3" href="projects/urda-logo-animation.html" data-title="URDA"><img src="assets/urda-bird-poster.jpg" alt=""><span>URDA<small>Logo animation</small></span></a>
-    </div>
-    <div class="coffee-scene" id="coffeeScene" aria-hidden="true"><svg class="coffee-steam" viewBox="0 0 72 72"><path d="M18 62c-6-10 6-16 0-28s6-14 2-22"/><path d="M36 64c-6-11 6-18 0-30S42 18 38 6"/><path d="M54 62c-6-10 6-16 0-28s6-14 2-22"/></svg><span class="coffee-stream"></span><svg class="finjan-art" data-cup="hero" data-cup-scale="1.3" data-cup-rakweh="1" viewBox="0 0 120 104"><use href="#finjan"/></svg><svg class="rakweh" viewBox="0 0 240 180"><use href="#rakweh"/></svg></div>
-  </div>
-  <div class="wrap hero-served" id="heroServed">
-    <p class="served-title"><span class="served-line">Now we can <em>talk.</em></span><span class="served-ar" lang="ar" dir="rtl">هلق صار فينا نحكي</span></p>
-    <p class="lead">I’m Luay—a designer, director and editor. From Damascus to Beirut to The Hague, I work across film, identity and digital experiences.</p>
-    <div class="hero-actions"><a class="hero-button" id="openDial" href="#work">Explore my work <span>↗</span></a><a class="text-link" id="heroPicked" href="#game">Or play for it ↓</a></div>
-  </div>
-  <noscript><style>.hero-served{opacity:1!important;visibility:visible!important}</style></noscript>
-  <button class="world-pause" type="button" aria-pressed="false">Pause motion</button>
-</section>
-
-<section class="finjan-game" id="game" aria-labelledby="finjanTitle">
-  <div class="wrap">
-    <span class="cup-slot cup-slot-game" data-cup="game" data-cup-tilt=".55" data-cup-lean="-.1"></span>
-    <p class="kicker">Find what you came for</p>
-    <h2 id="finjanTitle">Four cups.<br><em>One is yours.</em></h2>
-    <p class="finjan-prompt" id="finjanPrompt" role="status" aria-live="polite">Pick what you need. Then keep your eye on the cup.</p>
-    <div class="finjan-table" id="finjanTable" data-phase="pick"><button class="finjan is-up" type="button" style="--slot:0" data-filter="social"><svg viewBox="0 0 120 104" aria-hidden="true"><use href="#finjanDown"/></svg><span class="finjan-word">Social</span></button><button class="finjan is-up" type="button" style="--slot:1" data-filter="digital"><svg viewBox="0 0 120 104" aria-hidden="true"><use href="#finjanDown"/></svg><span class="finjan-word">Digital</span></button><button class="finjan is-up" type="button" style="--slot:2" data-filter="film"><svg viewBox="0 0 120 104" aria-hidden="true"><use href="#finjanDown"/></svg><span class="finjan-word">Montage</span></button><button class="finjan is-up" type="button" style="--slot:3" data-filter="ai"><svg viewBox="0 0 120 104" aria-hidden="true"><use href="#finjanDown"/></svg><span class="finjan-word">AI</span></button></div>
-    <p class="finjan-actions"><a class="finjan-go" id="finjanGo" href="#work" data-go="all" hidden>See the work <span aria-hidden="true">↗</span></a><button class="finjan-again" id="finjanAgain" type="button" hidden>Shuffle again</button></p>
-    <p class="finjan-skip">No time to play? <a href="#work" data-go="social">Social</a><a href="#work" data-go="digital">Digital</a><a href="#work" data-go="film">Montage</a><a href="#work" data-go="ai">AI</a></p>
-  </div>
-</section>
-
-<section class="studio-desk" id="studio" aria-labelledby="deskTitle">
- <div class="wrap"><span class="cup-slot cup-slot-studio" data-cup="studio" data-cup-lean=".06"></span><div class="desk-heading"><div><p class="desk-kicker">First sip · my desk</p><h2 id="deskTitle">While it’s hot,<br><em>look around.</em></h2><p>Move through a film. Turn over an idea. See where it takes you.</p></div><button id="deskLight" type="button" aria-pressed="false"><span aria-hidden="true"></span>Ruby light</button></div>
- <div class="desk-surface">
-  <div class="desk-film"><div class="desk-label"><span>01 / THE EDITING TABLE</span><a href="#reel">Watch my reel ↗</a></div><div class="desk-strip" id="deskStrip" tabindex="0" aria-label="Film selection. Scroll sideways to explore.">
-   <a href="#khayarat"><img src="assets/khayarat-poster.jpg" alt="Khayarat film still" loading="lazy"><span>Khayarat <small>Original idea & direction</small></span></a>
-   <a href="#reel"><img src="assets/reel-2026-poster.jpg" alt="Showreel still" loading="lazy"><span>The showreel <small>Film, motion & stories</small></span></a>
-   <a href="projects/vue-cinemas-nl.html"><img src="assets/vue-tiktok-1.jpg" alt="Vue social video" loading="lazy"><span>Vue Cinemas <small>Social video production</small></span></a>
-  <a href="projects/postnl.html"><img src="assets/postnl-tiktok-2.jpg" alt="PostNL" loading="lazy"><span>PostNL<small>Editing & creative ideas</small></span></a><a href="projects/urda-logo-animation.html"><img src="assets/urda-bird-poster.jpg" alt="URDA" loading="lazy"><span>URDA<small>Logo animation</small></span></a><a href="projects/storytelling-reel.html"><img src="assets/reel-poster.jpg" alt="Storytelling reel" loading="lazy"><span>Storytelling reel<small>Documentary & campaigns</small></span></a></div><div class="desk-film-controls"><button id="filmPrevious" type="button" aria-label="Previous film">←</button><span><span aria-hidden="true">↔</span> Swipe to explore <span id="filmPosition">01 / 06</span></span><button id="filmNext" type="button" aria-label="Next film">→</button></div></div>
-  <div class="desk-design"><div class="desk-label">02 / IDEAS IN HAND</div><div class="desk-stack" id="deskStack"><article class="desk-paper" id="deskPaper"><img id="deskCardImage" src="assets/HR%20and%20More.jpeg" alt="HR&MORE brand identity" loading="lazy" draggable="false"><div><span id="deskCardNumber">01 / 06</span><h3 id="deskCardTitle">HR&MORE</h3><p id="deskCardRole">Brand identity & visual system</p><a id="deskCardLink" href="projects/hr-more-brand-identity.html">Explore this project ↗</a></div></article></div><button id="deskNext" class="desk-next" type="button">Next card ↗</button><p class="desk-hint"><span aria-hidden="true">↔</span> Swipe the card · or tap Next card</p><p id="deskCardStatus" class="sr-only" role="status"></p></div>
- </div></div>
-  <div class="spill" style="--c:#1b201c" aria-hidden="true"><span class="cup-slot cup-slot-spill" data-cup="spill" data-cup-lean="-1.2" data-cup-tilt=".3"></span></div>
-</section>
-
-<!-- ================= FEATURED FILM ================= -->
-<section class="featured-film" id="khayarat">
- <div class="wrap"><span class="cup-slot cup-slot-khayarat" data-cup="khayarat" data-cup-dim=".4" data-cup-tilt=".2"></span>
-  <div class="film-heading"><div><div class="film-kicker">Lights down · a film of my own</div><h2>Khayarat<span lang="ar" dir="rtl">خيارات</span></h2></div><p>Original idea &amp; direction<br><strong>Luay Salha</strong></p></div>
-  <div class="film-screen">
-   <video id="khayaratVideo" controls playsinline preload="none" poster="assets/khayarat-poster.jpg" aria-label="Khayarat, a short film directed and conceived by Luay Salha"></video>
-   <button type="button" class="film-start" id="khayaratStart"><span class="film-play-icon" aria-hidden="true">▶</span><span>Watch Khayarat<small>Full film · 8 min 38 sec</small></span></button>
-  </div>
-  <div class="film-details"><p id="khayaratIntro">A personal part of my filmmaking practice: a short film I conceived and directed.</p><dl><div><dt>My role</dt><dd>Director &amp; idea creator</dd></div><div><dt>Format</dt><dd>Short film · English subtitles</dd></div></dl></div>
-  <p id="filmStatus" role="status" aria-live="polite"></p>
- </div>
-</section>
-
-<!-- ================= WORK GRID ================= -->
-<div class="story-beat">
-  <div class="wrap">
-    <div class="beat-copy"><p class="beat-kicker">Second cup</p><p class="beat-line">This one’s for<br><em>the work.</em></p></div>
-    <div class="beat-scene" aria-hidden="true"><span class="cup-slot cup-slot-beat" data-cup="beat" data-cup-rakweh="1" data-cup-scale="1.15"></span></div>
-  </div>
-</div>
-
-<section id="work">
-  <div class="wrap"><span class="cup-slot cup-slot-work" data-cup="work" data-cup-tilt=".5"></span><span class="iris-ring" aria-hidden="true"></span>
-    <div class="section-head reveal">
-      <div class="kicker">Second cup · the work</div>
-      <h2>Everything I’ve made,<br><em>on one table.</em></h2>
-      <p>Film, identity and motion. Work shaped by people, places and purpose.</p>
-    </div>
-
-    <div class="work-table-block" id="tableBlock" hidden>
-      <div class="work-table-bar">
-        <p id="tableHint">Everything’s on the table. Drag things around, and move the saucer: there’s more underneath.</p>
-        <div><button type="button" id="tableSpread" aria-pressed="false">Spread them out</button><button type="button" id="tableShuffle">Shuffle</button></div>
-      </div>
-      <div class="work-table" id="workTable" aria-label="All projects, laid out on a table"></div>
-    </div>
-
-    <article class="team-impact" aria-labelledby="team-impact-title">
-      <div class="team-impact-copy">
-        <p class="impact-eyebrow">The Best Social Media · Design in everyday use</p>
-        <h3 id="team-impact-title">Good design.<br>In everyone’s hands.</h3>
-        <p>I moved the team’s social production from Adobe-based workflows to a reusable Figma design system. Familiar templates made it easier for non-designers to create on-brand content.</p>
-        <a href="projects/the-best-social-media-nl.html">See how the system helped the team <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="team-impact-result">
-        <div class="impact-workflow" aria-label="From Adobe-based production to a shared Figma system">
-          <div class="workflow-app"><span class="workflow-icon"><img src="assets/icons/adobe.svg" alt="" width="42" height="38"></span><span>Adobe<small>Previous workflow</small></span></div>
-          <span class="workflow-connector" aria-hidden="true">→</span>
-          <div class="workflow-app workflow-destination"><span class="workflow-icon"><img src="assets/icons/figma.svg" alt="" width="30" height="45"></span><span>Figma<small>Shared design system</small></span></div>
-        </div>
-
-        <div class="impact-adoption"><strong>5</strong><p>team members<br><span>including interns</span></p></div>
-        <div class="impact-formats"><span>Posts</span><span>Stories</span><span>TikTok layouts</span></div>
-        <p class="impact-caption">One shared system. No advanced design skills needed.</p>
-      </div>
-    </article>
-
-    <div class="filters reveal" id="filters">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="film">Film</button>
-      <button data-filter="brand">Brand</button>
-      <button data-filter="motion">Motion</button>
-      <button data-filter="digital">Digital</button>
-      <button data-filter="social">Social</button>
-      <button data-filter="ai">AI</button>
-    </div>
-
-    <div class="grid" id="grid"><!-- cards injected by JS from PROJECTS --></div>
-    <div class="work-more"><p id="workCount" role="status"></p><button id="workMore" type="button" aria-controls="grid" aria-expanded="false">Show more work</button></div>
-  </div>
-</section>
-
-<!-- ================= JOURNEY ================= -->
-<div class="story-beat">
-  <div class="wrap">
-    <div class="beat-copy"><p class="beat-kicker">Third cup</p><p class="beat-line">Same coffee.<br><em>Three kitchens.</em></p></div>
-    <div class="beat-scene" aria-hidden="true"><span class="cup-slot cup-slot-beat" data-cup="beat" data-cup-rakweh="1" data-cup-scale="1.15"></span></div>
-  </div>
-</div>
-
-<section class="journey" id="journey">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Third cup · the road</div>
-      <h2>Damascus ground it.<br>Beirut brewed it.<br><em>The Hague serves it.</em></h2>
-      <p>The same instinct in every place: give a message a clear, honest, memorable form. Here is where it has taken me.</p>
-    </div>
-
-    <div class="passport-track reveal">
-      <span class="pt-label">Your journey pass</span>
-      <span><span class="count" id="stampCount">0</span> / 3 stamps collected as you scroll</span>
-    </div>
-
-    <div class="timeline" id="timeline"><span class="coffee-trail" aria-hidden="true"></span>
-      <div class="route" aria-hidden="true"><div class="fill" id="routeFill"></div></div>
-
-      <!-- CHAPTER 1 -->
-      <article class="chapter reveal"><span class="cup-slot cup-slot-journey" data-cup="journey" data-cup-shift="0" data-cup-lean="-.08"></span>
-        <span class="dot"></span>
-        <div class="place">Damascus, Syria</div>
-        <span class="stamp-badge">✓ Damascus stamp</span>
-        <h3>Where the craft began</h3>
-        <div class="years">2008 – 2013 · print, colour, graphic design</div>
-        <p class="narrative">A graphic design diploma and years in print production: colour separation, rotogravure and flexo plates. This is where I learned that precision and colour are the backbone of everything visual.</p>
-        <div class="feats">
-          <!-- TODO: replace .tile blocks with <img src="assets/…"> or a video thumbnail -->
-
-
-        </div>
-      </article>
-
-      <!-- CHAPTER 2 -->
-      <article class="chapter reveal"><span class="cup-slot cup-slot-journey" data-cup="journey" data-cup-shift="150" data-cup-lean="0"></span>
-        <span class="dot"></span>
-        <div class="place">Beirut, Lebanon</div>
-        <span class="stamp-badge">✓ Beirut stamp</span>
-        <h3>Storytelling with a purpose</h3>
-        <div class="years">2015 – 2020 · journalism, humanitarian, NGO brand</div>
-        <p class="narrative">Newsrooms and NGOs: lead video editor at Daraj Media, brand and communications for URDA, and humanitarian films with Al Jazeera and award-winning directors. I learned to hold difficult human stories with care.</p>
-        <div class="feats">
-
-          <div class="tile alt has-img"><img src="assets/logo%20animation.gif" alt="URDA NGO logo animation" /></div>
-        </div>
-      </article>
-
-      <!-- CHAPTER 3 -->
-      <article class="chapter reveal"><span class="cup-slot cup-slot-journey" data-cup="journey" data-cup-shift="300" data-cup-lean=".08"></span>
-        <span class="dot"></span>
-        <div class="place">The Hague, Netherlands</div>
-        <span class="stamp-badge">✓ The Hague stamp</span>
-        <h3>Brand, at agency pace</h3>
-        <div class="years">2021 – present · SuperRebel, social-first &amp; digital</div>
-        <p class="narrative">Visual designer at SUPERREBEL.AGENCY: full campaigns end to end, reusable brand systems and asset libraries, and now part of the digital team, building WordPress sites and AI-powered tools that go beyond design and video.</p>
-        <div class="feats">
-          <div class="tile has-img"><img src="assets/HR%20and%20More.jpeg" alt="HR&amp;MORE brand identity" /></div>
-          <div class="tile alt has-img"><img src="assets/HR%20and%20More%2001.jpg" alt="HR&amp;MORE typography system" /></div>
-        </div>
-      </article>
-    </div>
-  </div>
-  <div class="spill" style="--c:#141818" aria-hidden="true"><span class="cup-slot cup-slot-spill" data-cup="spill" data-cup-lean="-1.2" data-cup-tilt=".3"></span></div>
-</section>
-
-<!-- ================= REEL ================= -->
-<section class="reel" id="reel">
-  <div class="wrap"><span class="cup-slot cup-slot-reel" data-cup="reel" data-cup-dim=".55" data-cup-tilt=".25"></span>
-    <div class="section-head reveal">
-      <div class="kicker">While it cools · the reel</div>
-      <h2>Blow the steam away.<br><em>Then press play.</em></h2>
-      <p>Brush away the blur. Then press play.</p>
-    </div>
-    <div class="reveal-tools"><button id="revealReel" type="button" hidden>Reveal showreel</button><span id="revealStatus" role="status"></span></div>
-    <div class="reel-screen" aria-label="Luay Salha showreel">
-      <video id="showreelVideo" controls playsinline preload="none" poster="assets/reel-2026-poster.jpg" aria-label="Showreel: documentary, campaign and social work"><source src="assets/reel-2026-16x9.mp4" type="video/mp4"></video>
-      <button id="showreelPlay" class="reel-play" type="button" hidden><span aria-hidden="true">▶</span><strong>Play showreel</strong><small>Film / Motion / Stories</small></button>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<div class="story-beat">
-  <div class="wrap">
-    <div class="beat-copy"><p class="beat-kicker">One more</p><p class="beat-line">Then I’ll tell you<br><em>who’s pouring.</em></p></div>
-    <div class="beat-scene" aria-hidden="true"><span class="cup-slot cup-slot-beat" data-cup="beat" data-cup-rakweh="1" data-cup-scale="1.15"></span></div>
-  </div>
-</div>
-
-<section id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="portrait reveal" style="padding:0;overflow:hidden;background:#F0455B;display:flex;align-items:center;justify-content:center;">
-        <img src="assets/eye%20gif.gif" alt="Humans" style="width:100%;height:auto;object-fit:contain;" />
-      </div>
-      <div class="reveal">
-        <span class="cup-slot cup-slot-about" data-cup="about" data-cup-lean="-.05"></span><div class="section-head" style="margin-bottom:24px;">
-          <div class="kicker">Last cup · who’s pouring</div>
-          <h2>I’m Luay.<br><em>Good design, human stories.</em></h2>
-        </div>
-        <p>I'm a visual designer, director and editor with more than ten years across video, motion and graphic design. I keep brands consistent everywhere they appear, and build the templates and asset libraries that let a whole team stay on brand without me in the room.</p>
-        <p>I created the idea for and directed <a href="#khayarat"><i>Khayarat</i></a>, a short film that holds an important place in my work. Directing is part of my practice alongside design and editing.</p>
-        <p>I've edited humanitarian and journalistic films for Al Jazeera, supported Lina Sanjab’s documentary editing in Lebanon, and run brand and communications for an international NGO. I now design social-first campaigns and build digital tools in The Hague. I work happily across cultures, in Arabic, English and improving Dutch.</p>
-        <div class="facts">
-          <span>Based in The Hague</span>
-          <span>Valid NL work permit</span>
-          <span>Adobe CC · Figma</span>
-          <span>WordPress · AI tools</span>
-          <span>Film · Brand · Motion · Digital</span>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="site-header" data-tone="dark">
+    <div class="identity"><a href="#home">Luay Salha</a><p>Director, editor &amp; visual designer</p></div>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="home">
+    <span id="top" class="route-anchor" aria-hidden="true"></span>
+    <section class="film work" id="work" data-stage data-tone="dark" aria-labelledby="film-title">
+      <span id="khayarat" class="route-anchor" aria-hidden="true"></span>
+      <div class="film-media" data-drift aria-hidden="true"><img src="assets/home/khayarat-frame.jpg" width="1280" height="609" alt="" fetchpriority="high"></div>
+      <div class="film-copy">
+        <h1 class="film-title" id="film-title" lang="ar" dir="rtl" data-drift data-reveal>خيارات</h1>
+        <div class="film-details" data-drift data-reveal>
+          <p class="film-name">Khayarat</p>
+          <p class="film-role">I came up with the idea and directed the film.</p>
+          <button class="play-button" type="button" aria-haspopup="dialog"><span class="play-ring" aria-hidden="true"></span> Watch a clip</button>
         </div>
       </div>
+    </section>
+    <section class="system work" id="social" data-stage data-tone="light" aria-labelledby="social-title">
+      <div class="copy">
+        <div class="headline" data-drift data-reveal>
+          <p class="project-name"><a href="projects/the-best-social-media-nl.html">The Best Social Media NL</a></p>
+          <h2 id="social-title">Different posts.<br>Same voice.</h2>
+        </div>
+        <p class="lead" data-drift data-reveal>I built a Figma kit that gave five contributors a shared visual language.</p>
+        <a class="work-link" href="https://www.instagram.com/thebestsocialmedianl/" target="_blank" rel="noopener" data-drift data-reveal>See it in the feed</a>
+      </div>
+      <figure class="system-posts" aria-label="Three examples from the feed">
+        <img src="assets/tbsm-feed-2.jpg" width="512" height="640" alt="The Best Social Media NL and Intertoys feed post" data-drift>
+        <img src="assets/tbsm-feed-3.jpg" width="512" height="640" alt="The Best Social Media NL post about train travel" data-drift>
+        <img src="assets/tbsm-feed-1.jpg" width="512" height="640" alt="The Best Social Media NL post about biking in Amsterdam" data-drift>
+      </figure>
+    </section>
+    <section class="postnl work" id="postnl" data-stage data-tone="dark" aria-labelledby="postnl-title">
+      <div class="postnl-images">
+        <figure><img src="assets/postnl-tiktok-2.jpg" width="540" height="956" alt="PostNL short-form edit set in a game" data-drift></figure>
+        <figure><img src="assets/postnl-tiktok-1.jpg" width="540" height="956" alt="PostNL delivery vehicle carried by a balloon in a game edit" data-drift></figure>
+        <figure><img src="assets/postnl-tiktok-3.jpg" width="540" height="956" alt="A PostNL parcel van in a short-form edit" data-drift></figure>
+      </div>
+      <div class="copy">
+        <div class="headline" data-drift data-reveal>
+          <p class="project-name"><a href="projects/postnl.html">PostNL</a></p>
+          <h2 id="postnl-title">A parcel drop. Literally.</h2>
+        </div>
+        <p class="lead" data-drift data-reveal>I came up with the concepts and cut PostNL’s game-inspired TikToks.</p>
+        <a class="work-link" href="https://www.tiktok.com/@postnl/video/7548004173170691350" target="_blank" rel="noopener" data-drift data-reveal>Watch the parcel drop</a>
+      </div>
+    </section>
+    <section class="awards work" id="awards" data-stage data-tone="dark" aria-labelledby="awards-title">
+      <div class="copy">
+        <div class="headline" data-drift data-reveal>
+          <p class="project-name"><a href="projects/the-best-social-awards.html">The Best Social Awards</a></p>
+          <h2 id="awards-title">From the feed<br>to the stage.</h2>
+        </div>
+        <p class="lead" data-drift data-reveal>I led the design of the awards website and live event.</p>
+        <a class="work-link" href="https://thebestsocialawards.nl/" target="_blank" rel="noopener" data-drift data-reveal>Visit the awards site</a>
+      </div>
+      <figure class="awards-photo"><img src="assets/home/awards-event.jpg" width="468" height="549" alt="Photos from The Best Social Awards, including attendees and an award trophy" data-drift></figure>
+    </section>
+  </main>
+  <footer class="site-end" id="about" data-stage data-tone="paper">
+    <div>
+      <h2 id="contact">Tell me what you’re making.</h2>
+      <p>I direct and edit films and build visual systems. I’m based in The Hague.</p>
     </div>
-  </div>
-</section>
-
-<!-- ================= STUDIO EDITIONS ================= -->
-<section class="studio-editions" id="postcard-section">
- <div class="wrap editions-grid">
-  <div class="edition-copy">
-   <div class="edition-kicker">Before you go</div>
-   <h2>Take a cup<br><em>to go.</em></h2>
-   <p>Three typographic wallpapers about the things that connect us. A small gift from my studio to your screen.</p>
-   <fieldset class="edition-picker"><legend>Choose your edition</legend>
-    <button type="button" data-edition="0" aria-pressed="true"><span>01</span> Stay curious. <span>↗</span></button>
-    <button type="button" data-edition="1" aria-pressed="false"><span>02</span> Find common ground. <span>↗</span></button>
-    <button type="button" data-edition="2" aria-pressed="false"><span>03</span> Make room for wonder. <span>↗</span></button>
-   </fieldset>
-   <button type="button" class="edition-download" id="editionDownload">Download wallpaper <span>↓</span></button>
-   <p class="edition-note">Free PNG · 1440 × 2560 · No email needed.</p>
-   <p id="editionStatus" class="edition-status" role="status" aria-live="polite"></p>
-  </div>
-  <div class="edition-display">
-   <div class="edition-preview"><canvas id="editionCanvas" width="1440" height="2560" role="img" aria-label="Edition 01: Stay curious. Lime typography on charcoal."></canvas></div>
-   <div class="edition-caption"><span id="editionCaption">01 / STAY CURIOUS</span><span>LUAY SALHA — STUDIO EDITIONS</span></div>
-  </div>
- </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="section-head reveal" style="margin:0 auto 0;text-align:center;max-width:none;">
-      <div class="coffee-scene" id="coffeeLast" aria-hidden="true"><svg class="coffee-steam" viewBox="0 0 72 72"><path d="M18 62c-6-10 6-16 0-28s6-14 2-22"/><path d="M36 64c-6-11 6-18 0-30S42 18 38 6"/><path d="M54 62c-6-10 6-16 0-28s6-14 2-22"/></svg><span class="coffee-stream"></span><svg class="finjan-art" data-cup="contact" data-cup-scale="1.3" data-cup-rakweh="1" viewBox="0 0 120 104"><use href="#finjan"/></svg><svg class="rakweh" viewBox="0 0 240 180"><use href="#rakweh"/></svg></div>
-      <div class="kicker" style="text-align:center;">The cup’s empty. Time for another.</div>
-      <h2>Let’s have coffee<br><em>together.</em></h2>
-      <p class="coffee-ar" lang="ar" dir="rtl">خلّينا نشرب قهوة سوا</p>
-    </div>
-    <!-- TODO: confirm which email you want public -->
-    <a class="email reveal" href="mailto:luaysalha@gmail.com">luaysalha@gmail.com</a>
-    <div class="socials reveal">
+    <div class="contact-links">
+      <a href="mailto:luaysalha@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/luaysalha" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="tel:+31648748135">+31 6 48 748 135</a>
+      <a href="#home">Back to top ↑</a>
     </div>
-  </div>
-  <footer>© <span id="year"></span> Luay Salha · Designed &amp; built in The Hague <span class="font-credit"> · Nohemi by Rajesh Rajput / <a href="https://www.onlinewebfonts.com/fonts" target="_blank" rel="noopener">Web Fonts</a></span></footer>
-</section>
-
-<a class="coffee-mini" id="coffeeMini" href="#contact" aria-label="Let’s have coffee: jump to contact"><svg viewBox="0 0 120 104" aria-hidden="true"><use href="#finjan"/></svg><span>Still hot</span></a>
-
-<!-- ================= LIGHTBOX ================= -->
-<div class="lightbox" id="lightbox">
-  <button class="close" id="lbClose" aria-label="Close project" aria-label="Close">×</button>
-  <div class="inner">
-    <div class="media" id="lbMedia">Media / embed goes here</div>
-    <h3 id="lbTitle"></h3>
-    <div id="lbDesc"></div>
-  </div>
-</div>
-
-<script>
-/* ===================================================================
-   PROJECTS  —  edit this list to add / change your work.
-   type: one of "film" | "brand" | "motion" | "digital"
-   media/link: add a real embed URL or external link when you have it.
-   =================================================================== */
-/* ---------------------------------------------------------------------------
-   HOW EACH CARD BEHAVES (this is YOUR site — nothing links back to Adobe):
-     img:  "assets/x.jpg"                     → image opens in the on-page lightbox
-     file: "assets/x.mp4"                     → your OWN video, plays inline in the lightbox
-     yt:   "https://www.youtube.com/embed/ID" → YouTube video, plays inline (if the video allows embedding)
-     href: "https://…"                        → opens the source in a new tab (use for TikTok, or a YT that blocks embedding)
-     need: true                               → placeholder: you still need to add a link or a file
-   Fill the `need:true` ones by giving them a `yt`, `file`, or `href`.
-   --------------------------------------------------------------------------- */
-// Default list (fallback). The DASHBOARD edits data/projects.json, which overrides this at load.
-let PROJECTS = [{"type": "film", "title": "She Matters × URDA: New beginnings", "blurb": "Rawda's success story — female newcomers finding work in the Netherlands", "yt": "ASXXyVpzyiM", "projectPage": "projects/she-matters-urda-new-beginnings.html"}, {"title": "The Best Social Awards", "type": "digital", "categories": ["digital", "brand"], "blurb": "Design leadership across the website and event experience for The Best Social Awards.", "role": "Head of Design · Website & event design", "href": "https://thebestsocialawards.nl/", "img": "https://thebestsocialawards.nl/assets/theme/img/home-album-1.png", "linkLabel": "Explore the website", "projectPage": "projects/the-best-social-awards.html"}, {"title": "The Best Social Media NL", "type": "brand", "categories": ["brand", "digital"], "blurb": "A refreshed social identity and a reusable Figma system used by five team members, including interns.", "role": "Visual identity · Figma design system", "href": "https://www.instagram.com/thebestsocialmedianl/", "img": "assets/tbsm-feed-1.jpg", "gallery": ["assets/tbsm-feed-1.jpg", "assets/tbsm-feed-2.jpg", "assets/tbsm-feed-3.jpg"], "linkLabel": "See the Instagram page", "projectPage": "projects/the-best-social-media-nl.html"}, {"title": "The Agency B.O.S.S.", "type": "digital", "blurb": "Designed and developed SuperRebel’s AI chatbot using CM.com HALO. Wrote its conversation flows and workflows, and configured its skills, knowledge and tools to help turn initial questions into clearer briefs.", "role": "Chatbot design & development · Conversation design", "href": "https://superrebelagency.com/the-agency-boss", "linkLabel": "Explore Agency B.O.S.S.", "titleCard": "CM.com HALO / AI AGENT", "projectPage": "projects/the-agency-b-o-s-s.html"}, {"title": "HR&MORE brand identity", "type": "brand", "blurb": "Full identity: logo, system and 'Recreate yourself' line.", "img": "assets/HR%20and%20More.jpeg", "projectPage": "projects/hr-more-brand-identity.html"}, {"title": "The Madness of Aleppo", "type": "film", "blurb": "Supporting Lina Sanjab’s documentary through footage preparation and editing work in Lebanon.", "hidden": false, "caseStudy": true, "role": "Editing support · Footage preparation", "director": "Lina Sanjab", "details": "In Lebanon, I collaborated with director Lina Sanjab on The Madness of Aleppo, helping prepare and cut material from hundreds of hours of footage. My contribution supported the editing process.", "synopsis": "The documentary follows medical workers and civilians around Al-Quds Hospital during the siege of Aleppo in 2016.", "coverage": [{"label": "Read the Al-Araby review (Arabic)", "url": "https://www.alaraby.co.uk/\"مجانين-حلب\"-للينا-سنجاب-مرايا-الوثائقيّ"}, {"label": "Read the Al Jazeera feature (Arabic)", "url": "https://www.aljazeera.net/arts/2021/9/2/مجانين-حلب-شهادة-سينمائية-واقعية-عن"}], "projectPage": "projects/the-madness-of-aleppo.html"}, {"type": "film", "title": "Vue Cinemas NL", "blurb": "Short-form TikTok content for Vue Cinemas Netherlands.", "img": "assets/vue-tiktok-1.jpg", "href": "https://www.tiktok.com/@vuecinemasnl", "role": "Social video production", "socialVideos": [{"image": "assets/vue-tiktok-1.jpg", "url": "https://www.tiktok.com/@vuecinemasnl/video/7280880055813803297", "title": "Weet jij er nog meer?"}, {"image": "assets/vue-tiktok-2.jpg", "url": "https://www.tiktok.com/@vuecinemasnl/video/7125399238611127558", "title": "Hóeveel push-ups?!"}, {"image": "assets/vue-tiktok-3.jpg", "url": "https://www.tiktok.com/@vuecinemasnl/video/7627543815242485024", "title": "3… 2… 1… Super Mario Galaxy"}], "projectPage": "projects/vue-cinemas-nl.html"}, {"title": "PostNL", "type": "film", "blurb": "Playful TikTok edits and offbeat ideas that bring humour and a positive tone to the brand.", "role": "Video editing · Creative ideas", "href": "https://www.tiktok.com/@postnl", "img": "assets/postnl-tiktok-1.jpg", "socialVideos": [{"image": "assets/postnl-tiktok-1.jpg", "url": "https://www.tiktok.com/@postnl/video/7548004173170691350", "title": "Where shall I drop the parcels?"}, {"image": "assets/postnl-tiktok-2.jpg", "url": "https://www.tiktok.com/@postnl/video/7537623336067665184", "title": "My manager is coming. RUN!"}, {"image": "assets/postnl-tiktok-3.jpg", "url": "https://www.tiktok.com/@postnl/video/7525428749483937057", "title": "OOH BABY A TRIPLE"}], "projectPage": "projects/postnl.html"}, {"type": "film", "title": "This Morning: the Syrian beekeeper", "blurb": "Al Jazeera 'This Morning' — a beekeeper's success in the Netherlands", "yt": "TY8YixX-iW8", "projectPage": "projects/this-morning-the-syrian-beekeeper.html"}, {"title": "CVC Charity Syria", "type": "digital", "blurb": "Website creation for CVC Charity’s work in Syria.", "href": "https://sy.cvccharity.org/language/en/home/", "img": "assets/cvc-logo-02.png.jpg", "fit": "contain", "role": "Website creation", "linkLabel": "Visit website", "projectPage": "projects/cvc-charity-syria.html"}, {"title": "VGP × REWE", "type": "motion", "blurb": "AI animation for the opening of SuperRebel’s VGP × REWE film. Film by SuperRebel.Agency, in collaboration with VideoAgency.", "href": "https://www.linkedin.com/posts/vgp-rewe-superrebelagency-ugcPost-7502760282386264064-ixqf/", "img": "https://media.licdn.com/dms/image/v2/D4E05AQEnE7oanmDTEA/videocover-low/B4EaB8o17bHkBI-/0/1788797488805?e=2147483647&v=beta&t=j2HR4qABwAU0oxhDTGntVSNVlVTcai-kA_O7K4LLPo0", "role": "AI animation · Intro", "linkLabel": "Watch on LinkedIn", "projectPage": "projects/vgp-rewe.html"}, {"title": "URDA logo animation", "type": "motion", "blurb": "The URDA bird brought to life through motion.", "file": "assets/urda-bird-animation.mp4", "poster": "assets/urda-bird-poster.jpg", "fit": "contain", "role": "Logo animation", "loop": true, "projectPage": "projects/urda-logo-animation.html"}, {"title": "180 Agency logos", "type": "brand", "blurb": "Animated logo explorations for 180 Agency.", "hidden": false, "img": "assets/04.gif", "fit": "contain", "role": "Logo design & animation", "projectPage": "projects/180-agency-logos.html"}, {"title": "Storytelling reel", "type": "film", "blurb": "The full reel: documentaries, campaigns and social.", "file": "assets/reel-web.mp4", "poster": "assets/reel-poster.jpg", "projectPage": "projects/storytelling-reel.html"}, {"title": "HR&MORE type system", "type": "brand", "blurb": "Typographic foundations and brand patterns.", "img": "assets/HR%20and%20More%2001.jpg", "projectPage": "projects/hr-more-type-system.html"}, {"title": "Morning Show series", "type": "film", "blurb": "Modernising morning TV across the Netherlands, ordinary people's stories.", "yt": "1TQYoG44o5A", "href": "https://www.linkedin.com/in/luaysalha/", "projectPage": "projects/morning-show-series.html"}, {"type": "film", "title": "Dido Wiegert: cinematic light", "blurb": "A profile of the cinematic-lighting expert (with George Kadr)", "yt": "aCBxsPL5AgA", "projectPage": "projects/dido-wiegert-cinematic-light.html"}, {"title": "WordPress site build", "type": "digital", "blurb": "Website design and development for CVC Charity.", "href": "https://cvccharity.org", "img": "assets/cvc-logo-02.png.jpg", "projectPage": "projects/wordpress-site-build.html"}, {"title": "Disney+ NL", "type": "film", "blurb": "Social content made at The Best Social Studio.", "href": "https://www.tiktok.com/@disneynl", "img": "assets/580c5c07976768c5b4dd17253c73036b~tplv-tiktokx-cropcenter-1080-1080.jpeg", "projectPage": "projects/disney-nl.html"}, {"type": "film", "title": "This Morning: festival days", "blurb": "Al Jazeera 'This Morning' — a festival in the Netherlands", "yt": "q5qWvQGf3es", "projectPage": "projects/this-morning-festival-days.html"}, {"title": "Social-first campaign", "type": "brand", "blurb": "Concept to delivery at SuperRebel.", "img": "assets/hero-poster.jpg", "projectPage": "projects/social-first-campaign.html"}, {"title": "Syrian refugee stories", "type": "film", "blurb": "Series of short films for Al Jazeera.", "need": true, "hidden": true}];
-
-/* ---- render grid ---- */
-const grid = document.getElementById('grid');
-let activeWorkFilter='all', workExpanded=false;
-const workMore=document.getElementById('workMore');
-workMore.addEventListener('click',()=>{workExpanded=!workExpanded;renderCards(activeWorkFilter);if(!workExpanded)document.getElementById('work').scrollIntoView({behavior:'instant'});});
-function renderCards(filter){
-  if(filter!==activeWorkFilter){workExpanded=false;activeWorkFilter=filter;}
-  grid.replaceChildren();
-  const matches=PROJECTS.filter(p => (filter==='all' || p.type===filter || (p.categories||[]).includes(filter)) && (p.img||p.yt||p.file||p.href||p.caseStudy) && !p.hidden);
-  const shown=workExpanded?matches:matches.slice(0,8);
-  workMore.hidden=matches.length<=8;workMore.setAttribute('aria-expanded',String(workExpanded));
-  workMore.textContent=workExpanded?'Show fewer projects':'Show '+(matches.length-shown.length)+' more projects';
-  document.getElementById('workCount').textContent='Showing '+shown.length+' of '+matches.length+' projects';
-  shown.forEach((p,i) => {
- const el=document.createElement('a'); el.href=p.projectPage;el.className='card reveal in';
-    el.setAttribute('aria-label','Explore project: '+p.title);
-    const thumb=document.createElement('div');thumb.className='thumb has-img';
-    const src=p.img||(p.yt?'https://img.youtube.com/vi/'+p.yt+'/hqdefault.jpg':p.poster);
-    if(src){const image=document.createElement('img');image.src=src;image.alt='';image.loading='lazy';if(p.fit==='contain'){image.style.objectFit='contain';thumb.style.background='#fff';}image.addEventListener('error',()=>{image.remove();const fallback=document.createElement('span');fallback.className='project-fallback';fallback.textContent=p.title;thumb.prepend(fallback);});thumb.append(image);}
-    if(p.titleCard){thumb.replaceChildren();thumb.classList.add('ai-project-title');const label=document.createElement('span');label.textContent=p.titleCard;const title=document.createElement('strong');title.textContent=p.title;const scope=document.createElement('span');scope.textContent='Conversation flows / Knowledge / Skills / Tools';thumb.append(label,title,scope);}
-    if(p.socialVideos?.length){thumb.replaceChildren();thumb.classList.add('project-preview-grid');p.socialVideos.forEach(v=>{const image=document.createElement('img');image.src=v.image;image.alt=v.title;image.loading='lazy';thumb.append(image);});}
-    if(p.gallery?.length){thumb.replaceChildren();thumb.classList.add('project-preview-grid');p.gallery.forEach((src,i)=>{const sample=document.createElement('img');sample.src=src;sample.alt='Feed design example '+(i+1)+' for '+p.title;sample.loading='lazy';thumb.append(sample);});}
-    if(p.caseStudy){thumb.classList.add('documentary-title');const kicker=document.createElement('span');kicker.textContent='DOCUMENTARY / EDITING COLLABORATION';const arabic=document.createElement('span');arabic.lang='ar';arabic.dir='rtl';arabic.className='documentary-arabic';arabic.textContent='مجانين حلب';const credit=document.createElement('span');credit.textContent='A film by '+p.director;thumb.append(kicker,arabic,credit);}
-    const arrow=document.createElement('span');arrow.className='project-open';arrow.textContent='↗';thumb.append(arrow);
-    const body=document.createElement('div');body.className='body';
-    const tag=document.createElement('div');tag.className='tag';tag.textContent=String(i+1).padStart(2,'0')+' / '+(p.categories?p.categories.join(' + '):p.type);
-    const title=document.createElement('h3');title.textContent=p.title;
-    const desc=document.createElement('p');desc.textContent=p.blurb;
-    body.append(tag,title,desc);if(p.role){const role=document.createElement('p');role.className='project-role';role.textContent='My role: '+p.role;body.append(role);}{const label=document.createElement('span');label.className='project-link-label';label.textContent='Explore project ↗';body.append(label);}el.append(thumb,body);
-    el.dataset.page=p.projectPage;
-    grid.append(el);
-  });
-  document.dispatchEvent(new CustomEvent('work:rendered',{detail:filter}));
-}
-/* Load projects from the dashboard-managed data file; fall back to the list above. */
-fetch('data/projects.json', {cache:'no-store'})
-  .then(r => r.ok ? r.json() : null)
-  .then(d => { if(d && Array.isArray(d.projects) && d.projects.length) PROJECTS = d.projects; })
-  .catch(()=>{})
-  .finally(()=> renderCards(activeWorkFilter));
-
-/* ---- filters ---- */
-document.getElementById('filters').addEventListener('click', e=>{
-  if(e.target.tagName!=='BUTTON') return;
-  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
-  e.target.classList.add('active');
-  renderCards(e.target.dataset.filter);
-});
-
-/* ---- lightbox ---- */
-const lb=document.getElementById('lightbox');
-function openLightbox(p){
-  document.getElementById('lbTitle').textContent=p.title;
-  document.getElementById('lbDesc').textContent=p.blurb+(p.role?' My role: '+p.role+'.':'');
-  const media=document.getElementById('lbMedia');media.hidden=false;media.style.display='';
-  media.innerHTML =
-      p.file ? `<video src="${p.file}" ${p.loop?'loop':''} controls autoplay playsinline style="width:100%;height:100%;background:#000"></video>`
-    : p.yt   ? `<iframe src="https://www.youtube.com/embed/${p.yt}?autoplay=1&rel=0" style="width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-    : p.img  ? `<img src="${p.img}" alt="${p.title}" style="width:100%;height:100%;object-fit:contain;background:#000" />`
-    :          'Add a YouTube link (yt:) or drop the file in assets/ (file:) for this project — edit PROJECTS in index.html.';
-  const desc=document.getElementById('lbDesc');
-  if(p.yt){ desc.innerHTML = p.blurb + ` &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener" style="color:#E8894A;border-bottom:1px solid #E8894A">Watch on YouTube ↗</a>`; }
-  if(p.caseStudy){media.replaceChildren();media.hidden=true;media.style.display='none';desc.replaceChildren();const role=document.createElement('p');role.className='case-role';role.textContent='My role: '+p.role;const detail=document.createElement('p');detail.textContent=p.details;const synopsis=document.createElement('p');synopsis.textContent=p.synopsis;const director=document.createElement('p');director.textContent='Directed by '+p.director+'.';desc.append(role,detail,synopsis,director);for(const article of p.coverage||[]){const link=document.createElement('a');link.href=article.url;link.target='_blank';link.rel='noopener';link.textContent=article.label+' ↗';link.className='case-coverage';desc.append(link);}}
-  lb.classList.add('open');lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-labelledby','lbTitle');lb._returnFocus=document.activeElement;document.body.style.overflow='hidden';document.getElementById('lbClose').focus();
-}
-function closeLightbox(){lb.classList.remove('open');document.getElementById('lbMedia').replaceChildren();document.body.style.overflow='';lb._returnFocus?.focus();}
-document.getElementById('lbClose').addEventListener('click',closeLightbox);
-lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='Tab'){const nodes=[...lb.querySelectorAll('button,a,video,iframe')];const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-/* ---- nav scrolled state + mobile menu ---- */
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled', scrollY>40));
-document.getElementById('menuToggle').addEventListener('click',()=>{nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',nav.classList.contains('open'));});
-document.querySelectorAll('.nav nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-
-/* ---- scroll progress bar ---- */
-const bar=document.getElementById('progress');
-addEventListener('scroll',()=>{
-  const h=document.documentElement;
-  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
-});
-
-/* ---- reveal on scroll ---- */
-const io=new IntersectionObserver((entries)=>{
-  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); }});
-},{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ---- journey chapters + route fill ---- */
-const chapters=[...document.querySelectorAll('.chapter')];
-const routeFill=document.getElementById('routeFill');
-const cio=new IntersectionObserver((entries)=>{
-  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
-  const activeCount=document.querySelectorAll('.chapter.in').length;
-  routeFill.style.height=(activeCount/chapters.length*100)+'%';
-  const sc=document.getElementById('stampCount'); if(sc) sc.textContent=activeCount;
-},{threshold:.45});
-chapters.forEach(c=>cio.observe(c));
-
-/* ---- hero multilingual hello ---- */
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.hero-video').pause();
-const HELLOS=["مرحبا","Hello","Hallo","Bonjour","Hola","Привіт","こんにちは","Habari","Ciao","Olá"];
-let hi=0; const helloEl=document.getElementById('helloWord');
-setInterval(()=>{ hi=(hi+1)%HELLOS.length; helloEl.style.opacity=0;
-  setTimeout(()=>{helloEl.textContent=HELLOS[hi];helloEl.style.opacity=1;},300);
-},2200);
-
-/* Studio editions: the preview is the actual full-resolution download. */
-const editions=[
- {title:'Stay curious.',lines:['Stay','curious.'],bg:'#161d19',ink:'#c5f77c',muted:'#a6b69d',caption:'STAY CURIOUS',slug:'stay-curious',note:'There is always another way to see.'},
- {title:'Find common ground.',lines:['Find','common','ground.'],bg:'#c5f77c',ink:'#18231a',muted:'#455a39',caption:'COMMON GROUND',slug:'common-ground',note:'Different stories. Shared humanity.'},
- {title:'Make room for wonder.',lines:['Make room','for','wonder.'],bg:'#472dce',ink:'#f3eeff',muted:'#d5c9ff',caption:'ROOM FOR WONDER',slug:'room-for-wonder',note:'Look a little closer.'}
-];
-let selectedEdition=0;
-const editionCanvas=document.getElementById('editionCanvas'),editionContext=editionCanvas.getContext('2d');
-function drawEdition(){
- const e=editions[selectedEdition],c=editionContext,W=1440,H=2560;
- c.fillStyle=e.bg;c.fillRect(0,0,W,H);c.textAlign='left';c.textBaseline='alphabetic';
- c.fillStyle=e.muted;c.font='500 27px Source Sans 3, sans-serif';c.fillText('LUAY SALHA / STUDIO EDITIONS',110,340);
- c.textAlign='right';c.fillText('0'+(selectedEdition+1),W-110,340);c.textAlign='left';
- c.strokeStyle=e.muted;c.lineWidth=2;c.beginPath();c.moveTo(110,385);c.lineTo(W-110,385);c.stroke();
- // One shared size keeps every line in the edition visually consistent.
- let size=selectedEdition===0?300:240;
- const setType=()=>{c.font='400 '+size+'px Nohemi, sans-serif';};setType();
- while(Math.max(...e.lines.map(line=>c.measureText(line).width))>W-240){size-=2;setType();}
- const leading=size*1.12,total=(e.lines.length-1)*leading;
- let y=1260-total/2;
- c.fillStyle=e.ink;
- e.lines.forEach(line=>{c.fillText(line,120,y);y+=leading;});
- c.fillStyle=e.muted;c.font='400 32px "Source Sans 3", sans-serif';c.fillText(e.note,120,1860);
- c.strokeStyle=e.muted;c.beginPath();c.moveTo(120,2090);c.lineTo(W-120,2090);c.stroke();
- c.font='400 26px "Source Sans 3", sans-serif';c.fillText('LUAY SALHA',120,2180);
- c.textAlign='right';c.fillText('YOURS TO KEEP',W-120,2180);c.textAlign='left';
- editionCanvas.setAttribute('aria-label','Edition 0'+(selectedEdition+1)+': '+e.title+' '+e.note);
- document.getElementById('editionCaption').textContent='0'+(selectedEdition+1)+' / '+e.caption;
-}
-const editionFonts=Promise.all([document.fonts.load('400 240px Nohemi'),document.fonts.load('400 34px Source Sans 3')]).catch(()=>{});
-drawEdition();editionFonts.then(drawEdition);
-document.querySelectorAll('[data-edition]').forEach(button=>button.addEventListener('click',()=>{
- selectedEdition=Number(button.dataset.edition);document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',b===button?'true':'false'));
- document.getElementById('editionStatus').textContent='';drawEdition();
-}));
-document.getElementById('editionDownload').addEventListener('click',async()=>{
- await editionFonts;drawEdition();const e=editions[selectedEdition];
- editionCanvas.toBlob(blob=>{if(!blob){document.getElementById('editionStatus').textContent='The download could not be prepared. Please try again.';return;}
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='luay-salha-'+e.slug+'-1440x2560.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
- document.getElementById('editionStatus').textContent='Your wallpaper is ready. Thank you for stopping by.';
- },'image/png');
-});
-
-/* Khayarat: only fetch the film after a visitor chooses to watch. */
-const filmVideo=document.getElementById('khayaratVideo'),filmStart=document.getElementById('khayaratStart'),filmStatus=document.getElementById('filmStatus');
-let filmPlayer=null,filmLoading=false,filmReady=false;
-function loadFilmLibrary(){if(window.Hls)return Promise.resolve();return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='vendor/hls.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);});}
-async function startKhayarat(){
- if(filmLoading)return;
- if(filmReady){filmVideo.play().catch(()=>{});return;}
- filmLoading=true;filmStart.disabled=true;filmStatus.textContent='Loading Khayarat…';
- try{
-  const source='assets/khayarat/film.m3u8';
-  if(filmVideo.canPlayType('application/vnd.apple.mpegurl')){filmVideo.src=source;}
-  else{
-   await loadFilmLibrary();if(!Hls.isSupported())throw new Error('unsupported');
-   filmPlayer=new Hls({maxBufferLength:30});filmPlayer.loadSource(source);filmPlayer.attachMedia(filmVideo);
-   filmPlayer.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal){filmStatus.textContent='Playback was interrupted. Please try again.';filmPlayer.destroy();filmPlayer=null;filmReady=false;filmStart.hidden=false;filmStart.disabled=false;}});
-  }
-  filmReady=true;filmStart.hidden=true;filmStatus.textContent='';filmVideo.focus();filmVideo.play().catch(()=>{filmStatus.textContent='Use the play control to start the film.';});
- }catch(error){filmStatus.textContent='The film could not load. Please try again or use another browser.';filmStart.hidden=false;filmStart.disabled=false;}
- finally{filmLoading=false;}
-}
-filmStart.addEventListener('click',startKhayarat);
-filmVideo.addEventListener('play',()=>{if(!filmReady)startKhayarat();});
-filmVideo.addEventListener('error',()=>{filmStatus.textContent='The film could not load. Please try again.';filmReady=false;filmStart.hidden=false;filmStart.disabled=false;});
-
-/* ---- year ---- */
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
-<script src="world-intro.js?v=visual-20260911"></script>
-<script src="reel-player.js?v=visual-20260911"></script>
-<script src="reel-reveal.js?v=visual-20260911"></script>
-<dialog id="studioDial" aria-labelledby="dialTitle"><button id="skipDial" type="button" aria-label="Close studio selector">Close ×</button><p class="dial-eyebrow">LUAY SALHA / THE STUDIO</p><h2 id="dialTitle">Follow your curiosity.</h2><p class="selector-intro">Choose a part of my practice to explore.</p><div class="studio-choices"><button type="button" data-dial="film"><img src="assets/khayarat-poster.jpg" alt=""><div><strong>Film & stories</strong><small>Documentary, directing and social video</small></div><i aria-hidden="true">↗</i></button><button type="button" data-dial="brand"><img src="assets/HR%20and%20More.jpeg" alt=""><div><strong>Identity & design</strong><small>Brands, visual systems and campaigns</small></div><i aria-hidden="true">↗</i></button><button type="button" data-dial="digital"><img src="assets/cvc-logo-02.png.jpg" alt=""><div><strong>Digital & ideas</strong><small>Websites, chatbots and useful tools</small></div><i aria-hidden="true">↗</i></button></div><button type="button" class="selector-all" data-dial="all">See all selected work →</button></dialog>
-<script src="studio-dial.js?v=visual-20260911"></script>
-<script src="studio-desk.js?v=swipe-3"></script>
-<script src="navigation.js?v=studio-2"></script>
-<script src="coffee.js?v=13"></script>
-<script type="module" src="cup3d.js?v=19"></script>
+    <details class="archive" id="archive">
+      <summary>All projects</summary>
+      <ul><li><a href="projects/she-matters-urda-new-beginnings.html">She Matters × URDA: New beginnings</a></li><li><a href="projects/the-best-social-awards.html">The Best Social Awards</a></li><li><a href="projects/the-best-social-media-nl.html">The Best Social Media NL</a></li><li><a href="projects/the-agency-b-o-s-s.html">The Agency B.O.S.S.</a></li><li><a href="projects/hr-more-brand-identity.html">HR&amp;MORE brand identity</a></li><li><a href="projects/the-madness-of-aleppo.html">The Madness of Aleppo</a></li><li><a href="projects/vue-cinemas-nl.html">Vue Cinemas NL</a></li><li><a href="projects/postnl.html">PostNL</a></li><li><a href="projects/this-morning-the-syrian-beekeeper.html">This Morning: the Syrian beekeeper</a></li><li><a href="projects/cvc-charity-syria.html">CVC Charity Syria</a></li><li><a href="projects/vgp-rewe.html">VGP × REWE</a></li><li><a href="projects/urda-logo-animation.html">URDA logo animation</a></li><li><a href="projects/180-agency-logos.html">180 Agency logos</a></li><li><a href="projects/storytelling-reel.html">Storytelling reel</a></li><li><a href="projects/hr-more-type-system.html">HR&amp;MORE type system</a></li><li><a href="projects/morning-show-series.html">Morning Show series</a></li><li><a href="projects/dido-wiegert-cinematic-light.html">Dido Wiegert: cinematic light</a></li><li><a href="projects/wordpress-site-build.html">WordPress site build</a></li><li><a href="projects/disney-nl.html">Disney+ NL</a></li><li><a href="projects/this-morning-festival-days.html">This Morning: festival days</a></li><li><a href="projects/social-first-campaign.html">Social-first campaign</a></li></ul>
+      <p><a href="studio.html#reel">Watch the showreel</a></p>
+    </details>
+  </footer>
+  <dialog aria-labelledby="clip-title">
+    <div class="dialog-top"><h2 id="clip-title">Khayarat — film excerpt</h2><form method="dialog"><button>Close</button></form></div>
+    <video controls playsinline preload="none" poster="assets/home/khayarat-frame.jpg" src="assets/home/khayarat-excerpt.mp4"></video>
+    <p class="full-film"><a href="studio.html#khayarat">Watch the full film</a></p>
+  </dialog>
+  <script src="homepage.js" defer></script>
 </body>
 </html>
