@@ -79,6 +79,34 @@ img { display: block; max-width: 100%; }
 .share-btn { font-size: .92rem; padding: 6px 0; border: 0; background: transparent; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 .share-status { color: var(--muted); font-size: .90rem; overflow-wrap: anywhere; }
 
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.case-hero .case-actions { margin-block-start: 22px; }
+.case-actions .share-row { margin: 0; }
+.case-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  min-block-size: 48px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 630;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.case-action:hover { background: #403747; }
+.case-action:focus-visible { outline-color: var(--ink); }
+.case-action-link { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .96rem; font-weight: 570; }
+#project-work { scroll-margin-block-start: 20px; }
+
 .media { display: grid; gap: clamp(16px, 2vw, 28px); }
 .media video { display: block; width: 100%; max-height: 78svh; background: #101015; }
 .media .main-image {
@@ -167,8 +195,36 @@ img { display: block; max-width: 100%; }
 .case-related h2 { font-size: clamp(22px, 2.5vw, 34px); }
 .case-related ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
 
+.case-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 22px clamp(28px, 5vw, 72px);
+  margin-block-start: clamp(42px, 7vw, 88px);
+  padding: clamp(22px, 4vw, 56px);
+  background: var(--lilac);
+}
+.case-next h2 {
+  max-inline-size: 22ch;
+  font-size: clamp(30px, 4.4vw, 60px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.case-next p {
+  max-inline-size: 48ch;
+  margin-block-start: 14px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.case-next .case-actions { justify-self: end; }
+
 @media (max-width: 790px) {
-  .case-hero, .case-story { grid-template-columns: minmax(0, 1fr); }
+  .case-hero, .case-story, .case-next { grid-template-columns: minmax(0, 1fr); }
+  .case-next .case-actions { justify-self: start; }
   .case-hero { padding-block-start: 48px; }
   .case-lede { max-width: 43ch; }
   .case-sidebar { max-width: none; }
