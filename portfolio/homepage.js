@@ -45,7 +45,11 @@ const clip = document.querySelector('dialog');
         ...[...postnl.querySelectorAll('.postnl-images img')].map((node, i) =>
           imageLayer(node, .09 + i * .11, 26 + i * 7, 140 + i * 57)),
       ],
-      [...copyLayers(awards), imageLayer(awards.querySelector('img'), .22, 38, 235)],
+      [
+        ...copyLayers(awards),
+        ...[...awards.querySelectorAll('.awards-photo img')].map((node, i) =>
+          imageLayer(node, .22 + i * .10, 38 + i * 7, 235 + i * 52)),
+      ],
     ];
 
     let animationFrame = 0;
@@ -112,12 +116,11 @@ const clip = document.querySelector('dialog');
     motionPreference.addEventListener('change', () => refresh());
     document.fonts?.ready.then(() => refresh());
 
-function openArchiveFromHash() {
+function openLegacySectionFromHash() {
   const hash = location.hash;
-  if (hash === '#archive') document.querySelector('#archive').open = true;
   if (['#studio', '#reel', '#journey', '#game', '#postcard-section'].includes(hash)) {
     location.replace('studio.html' + hash);
   }
 }
-openArchiveFromHash();
-addEventListener('hashchange', openArchiveFromHash);
+openLegacySectionFromHash();
+addEventListener('hashchange', openLegacySectionFromHash);
