@@ -1,0 +1,164 @@
+.boss-demo {
+  --boss-ink: #171d16;
+  --boss-paper: #f7f5ec;
+  --boss-accent: #d3f461;
+  padding: clamp(20px, 5vw, 72px);
+  color: var(--boss-paper);
+  background: var(--boss-ink);
+}
+
+.boss-demo-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(15px, 4vw, 58px);
+  margin-block-end: clamp(24px, 4vw, 48px);
+}
+
+.boss-demo-header h2 {
+  font-size: clamp(36px, 5.2vw, 78px);
+  font-weight: 670;
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+
+.boss-demo-header p {
+  max-inline-size: 35ch;
+  color: #d9dece;
+  font-size: clamp(1rem, 1.55vw, 1.28rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.boss-examples {
+  position: relative;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.boss-examples legend,
+.boss-examples input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.boss-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 14px;
+}
+
+.boss-choices label {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: 6px clamp(13px, 2vw, 23px);
+  border: 1px solid #77846a;
+  border-radius: 100px;
+  font-weight: 610;
+  cursor: pointer;
+}
+
+.boss-choices label:hover { border-color: var(--boss-paper); }
+
+#boss-campaign:checked ~ .boss-choices label[for="boss-campaign"],
+#boss-brand:checked ~ .boss-choices label[for="boss-brand"] {
+  color: var(--boss-ink);
+  background: var(--boss-accent);
+  border-color: var(--boss-accent);
+}
+
+#boss-campaign:focus-visible ~ .boss-choices label[for="boss-campaign"],
+#boss-brand:focus-visible ~ .boss-choices label[for="boss-brand"] {
+  outline: 2px solid var(--boss-paper);
+  outline-offset: 3px;
+}
+
+.boss-path {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+#boss-campaign:checked ~ #boss-campaign-path,
+#boss-brand:checked ~ #boss-brand-path { display: grid; }
+
+.boss-intake, .boss-brief {
+  padding: clamp(17px, 3.5vw, 48px);
+  border-radius: 4px;
+}
+
+.boss-intake { background: #2a3326; }
+.boss-brief { color: var(--boss-ink); background: var(--boss-accent); }
+
+.boss-path h3 {
+  font-size: .79rem;
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.boss-intake h3 { color: #e0edcf; }
+
+.boss-quote, .boss-brief-title {
+  font-size: clamp(27px, 3.25vw, 51px);
+  font-weight: 640;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin-block: 12px clamp(24px, 3.5vw, 47px);
+}
+
+.boss-intake ul, .boss-brief dl {
+  margin-block: 10px 0;
+  padding: 0;
+  font-size: clamp(.95rem, 1.45vw, 1.16rem);
+  line-height: 1.35;
+}
+
+.boss-intake ul { list-style: none; }
+
+.boss-intake li, .boss-brief dl div {
+  padding-block: 10px;
+  border-block-start: 1px solid #74816d;
+}
+
+.boss-intake li::before {
+  display: inline-block;
+  inline-size: 5px;
+  block-size: 5px;
+  margin-inline-end: 10px;
+  vertical-align: .2em;
+  border-radius: 100%;
+  background: var(--boss-accent);
+  content: "";
+}
+
+.boss-brief dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr);
+  align-items: baseline;
+  gap: 8px;
+  border-color: #768a36;
+}
+
+.boss-brief dt { font-size: .86em; }
+.boss-brief dd { font-weight: 630; }
+
+@media (max-width: 720px) {
+  .boss-demo-header, .boss-path { grid-template-columns: minmax(0, 1fr); }
+  .boss-demo-header br { display: none; }
+}
+
+@media (max-width: 360px) {
+  .boss-brief dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
