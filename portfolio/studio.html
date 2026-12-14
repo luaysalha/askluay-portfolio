@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Studio — Ask Luay</title>
-  <meta name="description" content="Watch Luay Salha’s showreel, see his short film Khayarat and explore film, design and motion projects.">
+  <meta name="description" content="Watch Luay Salha’s showreel and short film Khayarat, explore design, motion and creative technology projects, and take a coffee character home.">
   <link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/studio.html">
   <meta property="og:url" content="https://luaysalha.github.io/askluay-portfolio/studio.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Studio — Ask Luay">
-  <meta property="og:description" content="Watch Luay Salha’s showreel, see his short film Khayarat and explore film, design and motion projects.">
+  <meta property="og:description" content="Watch Luay Salha’s showreel and short film Khayarat, explore design, motion and creative technology projects, and take a coffee character home.">
   <meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/home/reel-cover.jpg">
   <meta name="theme-color" content="#102bd6">
   <link rel="icon" href="ask-icon.png">
   <link rel="apple-touch-icon" href="ask-icon.png">
   <link rel="preload" href="assets/fonts/BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="ask-nav.css?v=1">
-  <link rel="stylesheet" href="ask-pages.css?v=1">
+  <link rel="stylesheet" href="ask-pages.css?v=2">
   <script defer src="ask-nav.js?v=1"></script>
-  <script defer src="ask-pages.js?v=1"></script>
+  <script defer src="ask-pages.js?v=2"></script>
   <script>
     function restoreStudioLink() {
       if (['#about', '#journey'].includes(location.hash)) location.replace('about.html'+location.hash);
@@ -54,7 +54,7 @@
       </figure>
     </section>
     <nav class="wrap shortcuts" aria-label="Inside the studio">
-      <a href="#work">Projects ↓</a><a href="#khayarat">Short film ↓</a><a href="#game">Cup game ↓</a><a href="#postcard-section">Wallpapers ↓</a>
+      <a href="#work">Projects ↓</a><a href="#khayarat">Short film ↓</a><a href="#game">Cup game ↓</a><a href="#postcard-section">Coffee to go ↓</a>
     </nav>
     <section class="wrap projects" id="work">
       <h2>On my desk</h2>
@@ -75,7 +75,7 @@
     <section id="khayarat">
       <div class="wrap feature">
         <div><h2><span lang="ar" dir="rtl">خيارات</span><br>Khayarat</h2>
-          <p>My short film, in Arabic with English subtitles.</p>
+          <p>A conversation at the wrong moment. My short film in Arabic, with English subtitles.</p>
           <a class="under" href="projects/khayarat.html">About the film ↗</a>
         </div>
         <figure>
@@ -88,38 +88,57 @@
         </figure>
       </div>
     </section>
-    <section id="game" class="wrap game">
-      <h2>Keep an eye<br>on <mark>your cup.</mark></h2>
-      <div>
-        <p role="status" id="hint">Pick a category, then follow your cup.</p>
-        <div class="cups">
-          <button data-cup="social">Social</button><button data-cup="digital">Digital</button>
-          <button data-cup="film">Film</button><button data-cup="ai">AI</button>
+    <section id="game" class="wrap game" aria-labelledby="cup-title">
+      <div class="game-intro">
+        <h2 id="cup-title">Keep an eye<br>on <mark>your cup.</mark></h2>
+        <div class="game-directions">
+          <p role="status" id="hint">Pick a cup. Follow it through the shuffle.</p>
+          <a class="skip-game" href="#postcard-section">Just here for the stickers? ↓</a>
         </div>
-        <div class="answers"><button id="retry" class="under" hidden>Play again</button><a href="#work" id="view" class="under" hidden>See projects ↑</a></div>
+      </div>
+      <div class="cups">
+        <button data-cup="social"><img src="assets/cups/social.svg" width="400" height="350" alt=""><span>Social</span></button>
+        <button data-cup="digital"><img src="assets/cups/digital.svg" width="400" height="350" alt=""><span>Digital</span></button>
+        <button data-cup="film"><img src="assets/cups/film.svg" width="400" height="350" alt=""><span>Film</span></button>
+        <button data-cup="ai"><img src="assets/cups/ai.svg" width="400" height="350" alt=""><span>AI</span></button>
+      </div>
+      <div class="answers" hidden>
+        <button id="retry" class="under">Play again ↻</button>
+        <a href="#work" id="view" class="under">Explore projects ↑</a>
+        <a href="#postcard-section" class="action" id="collect">Take my cup ↓</a>
       </div>
     </section>
-<section class="studio-editions" id="postcard-section">
- <div class="wrap editions-grid">
-  <div class="edition-copy">
-   <div class="edition-kicker">Before you go</div>
-   <h2>Take one<br>home.</h2>
-   <p>Three typographic wallpapers about the things that connect us. A small gift from my studio to your screen.</p>
-   <fieldset class="edition-picker"><legend>Choose your edition</legend>
-    <button type="button" data-edition="0" aria-pressed="true"><span>01</span> Stay curious. <span>↗</span></button>
-    <button type="button" data-edition="1" aria-pressed="false"><span>02</span> Find common ground. <span>↗</span></button>
-    <button type="button" data-edition="2" aria-pressed="false"><span>03</span> Make room for wonder. <span>↗</span></button>
-   </fieldset>
-   <button type="button" class="edition-download" id="editionDownload">Download wallpaper <span>↓</span></button>
-   <p class="edition-note">Free PNG · 1440 × 2560 · No email needed.</p>
-   <p id="editionStatus" class="edition-status" role="status" aria-live="polite"></p>
-  </div>
-  <div class="edition-display">
-   <div class="edition-preview"><canvas id="editionCanvas" width="1440" height="2560" role="img" aria-label="Edition 01: Stay curious. Yellow typography on blue."></canvas></div>
-   <div class="edition-caption"><span id="editionCaption">01 / STAY CURIOUS</span><span>LUAY SALHA — STUDIO EDITIONS</span></div>
-  </div>
- </div>
-</section>
+    <section class="studio-editions" id="postcard-section" aria-labelledby="coffee-title">
+      <div class="wrap souvenir" data-format="sticker">
+        <div class="souvenir-title">
+          <h2 id="coffee-title">Coffee <br><span>to go.</span></h2>
+          <p>Pick a cup and save it as a sticker or wallpaper. Mine speaks English and Syrian Arabic.</p>
+        </div>
+        <figure class="counter">
+          <div class="tray">
+            <button type="button" class="switch" id="prevCup" aria-label="Previous cup">←</button>
+            <div class="print">
+              <img id="cupPreview" src="assets/cups/film-en-sticker.png" loading="lazy" alt="The winking director with a clapperboard. Last take. Again.">
+            </div>
+            <button type="button" class="switch" id="nextCup" aria-label="Next cup">→</button>
+          </div>
+          <figcaption class="flavour" role="status"><span id="cupName">The director</span><span id="cupNumber">03 / 04</span></figcaption>
+        </figure>
+        <div class="order">
+          <div role="group" aria-label="Choose a language" class="bilingual">
+            <button type="button" data-voice="en" aria-pressed="true">English</button>
+            <button type="button" data-voice="ar" aria-pressed="false" lang="ar" dir="rtl">شامي</button>
+          </div>
+          <div role="group" aria-label="Choose a download format" class="formats">
+            <button type="button" data-size="sticker" aria-pressed="true">Sticker</button>
+            <button type="button" data-size="phone" aria-pressed="false">Phone</button>
+            <button type="button" data-size="desktop" aria-pressed="false">Desktop</button>
+          </div>
+          <a class="action" id="saveCup" href="assets/cups/film-en-sticker.png" download="Ask-Luay-film-en-sticker.png">Download sticker ↓</a>
+          <p class="size-note">Transparent PNG · 1440 × 1440</p>
+        </div>
+      </div>
+    </section>
 
   </main>
   <footer id="contact">

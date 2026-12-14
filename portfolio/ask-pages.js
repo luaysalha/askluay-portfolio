@@ -80,100 +80,151 @@
    fallback.textContent='See projects on the homepage ↗';
    grid.replaceChildren(fallback);
  });
- const cups=[...document.querySelectorAll('[data-cup]')],hint=document.getElementById('hint');
- const retry=document.getElementById('retry'),view=document.getElementById('view');
+ // The gift counter can also be used without playing the game.
+ const characters = [
+   {id:'social',name:'The night scroller',en:'One more reel.',ar:'آخر ريل وبنام.'},
+   {id:'digital',name:'The designer',en:'Make it bigger.',ar:'كبّرلي اللوغو!'},
+   {id:'film',name:'The director',en:'Last take. Again.',ar:'آخر مرّة منعيدها!'},
+   {id:'ai',name:'The overthinker',en:'Still thinking…',ar:'لسّا عم فكّر.'}
+ ];
+ const formats = {
+   sticker:['Download sticker ↓','Transparent PNG · 1440 × 1440'],
+   phone:['Download phone wallpaper ↓','PNG · 1440 × 3120'],
+   desktop:['Download desktop wallpaper ↓','PNG · 2560 × 1440']
+ };
+ const get = id=>document.getElementById(id);
+ const pressed = (selector,key,value)=>document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
+ const tray=document.querySelector('.souvenir'),preview=get('cupPreview'),save=get('saveCup');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const titles=cups.map(c=>c.textContent);
- let order=cups.slice(),target=null,phase='ready';
- function position(){
-   order.forEach((c,j)=>c.style.transform='translateX('+100*j+'%)');
- }
- function reset(){
-   phase='ready';
-   order=cups.slice();
-   position();
-   cups.forEach((c,i)=>{
-     c.textContent=titles[i];
-     c.classList.remove('selected');
-     c.disabled=false;
-   });
-   hint.textContent='Pick a category, then follow your cup.';
-   retry.hidden=view.hidden=true;
- }
- retry.onclick=reset;
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- cups.forEach(c=>c.onclick=async()=>{
-   if(phase==='ready'){
-     target=c;
-     phase='mix';
-     c.classList.add('selected');
-     hint.textContent='Follow '+c.textContent+'…';
-     cups.forEach(b=>b.disabled=true);
-     await wait(850);
-     c.classList.remove('selected');
-     for(let round=0;round<(reduced.matches?1:4);round++){
-       const i=order.indexOf(target),j=(i+1+Math.floor(Math.random()*3))%4;
-       [order[i],order[j]]=[order[j],order[i]];
-       position();
-       order.forEach((b,k)=>b.textContent=String(k+1));
-       await wait(540);
-     }
-     phase='guess';
-     cups.forEach(b=>b.disabled=false);
-     hint.textContent='Which cup did you pick?';
-   } else if(phase==='guess'){
-     phase='done';
-     hint.textContent=c===target?'You got it!':'Almost! It was cup '+(order.indexOf(target)+1)+'.';
-     target.classList.add('selected');
-     cups.forEach((b,i)=>{b.textContent=titles[i]; b.disabled=true});
-     retry.hidden=view.hidden=false;
-     view.textContent='Explore '+target.textContent+' ↑';
-     view.onclick=()=>show(target.dataset.cup);
+ let choice=2,voice='en',size='sticker';
+ function renderGift() {
+   const character=characters[choice];
+   const file=[character.id,voice,size].join('-')+'.png';
+   tray.dataset.format=size;
+   preview.src='assets/cups/'+file;
+   preview.alt=character.name+'. '+character[voice];
+   save.href=preview.src;
+   save.download='Ask-Luay-'+file;
+   save.textContent=formats[size][0];
+   document.querySelector('.size-note').textContent=formats[size][1];
+   get('cupName').textContent=character.name;
+   get('cupNumber').textContent='0'+(choice+1)+' / 04';
+   pressed('[data-voice]','voice',voice);
+   pressed('[data-size]','size',size);
+   if(!reduced.matches){
+     preview.animate([{transform:'scale(.86) rotate(-5deg)'},{transform:'scale(1.025) rotate(1deg)'},{transform:'none'}],{duration:280,easing:'ease-out'});
    }
- });
- reset();
-/* Studio editions: the preview is the actual full-resolution download. */
-const editions=[
- {title:'Stay curious.',lines:['Stay','curious.'],bg:'#102bd6',ink:'#ffe223',muted:'#fff5e6',caption:'STAY CURIOUS',slug:'stay-curious',note:'There is always another way to see.'},
- {title:'Find common ground.',lines:['Find','common','ground.'],bg:'#ffe223',ink:'#102bd6',muted:'#102bd6',caption:'COMMON GROUND',slug:'common-ground',note:'Different stories. Shared humanity.'},
- {title:'Make room for wonder.',lines:['Make room','for','wonder.'],bg:'#fff5e6',ink:'#102bd6',muted:'#102bd6',caption:'ROOM FOR WONDER',slug:'room-for-wonder',note:'Look a little closer.'}
-];
-let selectedEdition=0;
-const editionCanvas=document.getElementById('editionCanvas'),editionContext=editionCanvas.getContext('2d');
-function drawEdition(){
- const e=editions[selectedEdition],c=editionContext,W=1440,H=2560;
- c.fillStyle=e.bg;c.fillRect(0,0,W,H);c.textAlign='left';c.textBaseline='alphabetic';
- c.fillStyle=e.muted;c.font='500 27px AskNav, sans-serif';c.fillText('LUAY SALHA / STUDIO EDITIONS',110,340);
- c.textAlign='right';c.fillText('0'+(selectedEdition+1),W-110,340);c.textAlign='left';
- c.strokeStyle=e.muted;c.lineWidth=2;c.beginPath();c.moveTo(110,385);c.lineTo(W-110,385);c.stroke();
- // One shared size keeps every line in the edition visually consistent.
- let size=selectedEdition===0?300:240;
- const setType=()=>{c.font='800 '+size+'px AskNav, sans-serif';};setType();
- while(Math.max(...e.lines.map(line=>c.measureText(line).width))>W-240){size-=2;setType();}
- const leading=size*1.12,total=(e.lines.length-1)*leading;
- let y=1260-total/2;
- c.fillStyle=e.ink;
- e.lines.forEach(line=>{c.fillText(line,120,y);y+=leading;});
- c.fillStyle=e.muted;c.font='400 32px "AskNav", sans-serif';c.fillText(e.note,120,1860);
- c.strokeStyle=e.muted;c.beginPath();c.moveTo(120,2090);c.lineTo(W-120,2090);c.stroke();
- c.font='400 26px "AskNav", sans-serif';c.fillText('LUAY SALHA',120,2180);
- c.textAlign='right';c.fillText('YOURS TO KEEP',W-120,2180);c.textAlign='left';
- editionCanvas.setAttribute('aria-label','Edition 0'+(selectedEdition+1)+': '+e.title+' '+e.note);
- document.getElementById('editionCaption').textContent='0'+(selectedEdition+1)+' / '+e.caption;
-}
-const editionFonts=Promise.all([document.fonts.load('800 240px AskNav'),document.fonts.load('400 34px AskNav')]).catch(()=>{});
-drawEdition();editionFonts.then(drawEdition);
-document.querySelectorAll('[data-edition]').forEach(button=>button.addEventListener('click',()=>{
- selectedEdition=Number(button.dataset.edition);document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',b===button?'true':'false'));
- document.getElementById('editionStatus').textContent='';drawEdition();
-}));
-document.getElementById('editionDownload').addEventListener('click',async()=>{
- await editionFonts;drawEdition();const e=editions[selectedEdition];
- editionCanvas.toBlob(blob=>{if(!blob){document.getElementById('editionStatus').textContent='The download could not be prepared. Please try again.';return;}
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='luay-salha-'+e.slug+'-1440x2560.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
- document.getElementById('editionStatus').textContent='Your wallpaper is ready. Thank you for stopping by.';
- },'image/png');
-});
+ }
+ function advance(step) {
+   choice=(choice+step+characters.length)%characters.length;
+   renderGift();
+ }
+ get('prevCup').onclick=()=>advance(-1);
+ get('nextCup').onclick=()=>advance(1);
+ document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{voice=b.dataset.voice;renderGift()});
+ document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=b.dataset.size;renderGift()});
+ let swipe;
+ preview.addEventListener('touchstart',e=>{swipe=e.touches[0].clientX},{passive:true});
+ preview.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].clientX-swipe;
+   if(Math.abs(dx)>45)advance(dx>0?-1:1);
+ },{passive:true});
+
+ // Swap grid positions, then animate from each previous position to its new slot.
+ const table=document.querySelector('.cups'),cups=[...table.querySelectorAll('button')];
+ const hint=get('hint'),instructions=hint.textContent,answers=document.querySelector('.answers');
+ const skipGame=document.querySelector('.skip-game');
+ const names=new Map(cups.map(c=>[c,c.querySelector('span').textContent]));
+ let target,phase='ready';
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ function state(next){
+   phase=next;
+   table.dataset.phase=phase;
+   skipGame.hidden=phase!=='ready';
+   answers.hidden=phase!=='done';
+   for(const c of cups){
+     c.disabled=phase==='mix'||phase==='done';
+     c.classList.toggle('selected',c===target&&phase!=='guess');
+     c.querySelector('span').textContent=phase==='guess'?String([...table.children].indexOf(c)+1):phase==='mix'?'':names.get(c);
+   }
+ }
+ function reveal(guess){
+   const correct=target===guess;
+   const slot=[...table.children].indexOf(target)+1;
+   state('done');
+   hint.textContent=correct?'You caught it! Your '+names.get(target)+' cup is ready.':'So close! Your '+names.get(target)+' cup was number '+slot+'.';
+   get('view').textContent='Explore '+names.get(target)+' ↑';
+   get('view').onclick=()=>show(target.dataset.cup);
+   choice=characters.findIndex(c=>c.id===target.dataset.cup);
+   renderGift();
+   if(document.activeElement===document.body || table.contains(document.activeElement))get('retry').focus({preventScroll:true});
+ }
+ function resetGame(){
+   table.replaceChildren(...cups);
+   target=null;
+   state('ready');
+   hint.textContent=instructions;
+   cups[0].focus({preventScroll:true});
+ }
+ get('retry').onclick=resetGame;
+ get('collect').onclick=()=>{
+   choice=characters.findIndex(c=>c.id===target.dataset.cup);
+   size='sticker';
+   renderGift();
+ };
+ function swap(first,second){
+   const order=[...table.children];
+   const a=order[first],b=order[second];
+   const before=[a,b].map(c=>c.getBoundingClientRect());
+   [order[first],order[second]]=[b,a];
+   table.replaceChildren(...order);
+   if(reduced.matches)return;
+   [a,b].forEach((c,j)=>{
+     const after=c.getBoundingClientRect();
+     const dx=before[j].left-after.left,dy=before[j].top-after.top;
+     const lift=(j?1:-1)*after.width*.19;
+     c.animate([
+       {transform:'translate('+dx+'px,'+dy+'px)'},
+       {transform:'translate('+(dx/2+(dy?lift:0))+'px,'+(dy/2+(!dy?lift:0))+'px) rotate('+(j?-10:10)+'deg) scale('+(j?.86:1.04)+')'},
+       {transform:'none'}
+     ],{duration:510,easing:'ease-in-out'});
+   });
+ }
+ async function startGame(c){
+   target=c;
+   if(reduced.matches){
+     // No hidden, untrackable jump for visitors who prefer reduced motion.
+     reveal(target);
+     hint.textContent='Your '+names.get(target)+' cup is ready. The shuffle is off for reduced motion.';
+     return;
+   }
+   phase='focus';
+   const rect=table.getBoundingClientRect();
+   if(rect.bottom>innerHeight-8 || rect.top<80)table.scrollIntoView({block:'center',behavior:'instant'});
+   c.classList.add('selected');
+   hint.textContent='Follow the '+names.get(c)+' cup…';
+   await wait(660);
+   state('mix');
+   await wait(480);
+   c.classList.remove('selected');
+   await wait(200);
+   let last=-1;
+   for(let round=0;round<4;round++){
+     const i=[...table.children].indexOf(target);
+     const options=[0,1,2,3].filter(j=>j!==i&&j!==last);
+     const j=options[Math.floor(Math.random()*options.length)];
+     swap(i,j);
+     last=i;
+     await wait(570);
+   }
+   state('guess');
+   hint.textContent='Where’s your '+names.get(c)+' cup? Pick a number.';
+   if(document.activeElement===document.body)table.firstElementChild.focus({preventScroll:true});
+ }
+ for(const cup of cups)cup.onclick=()=>{
+   if(phase==='ready')startGame(cup);
+   else if(phase==='guess')reveal(cup);
+ };
 
 /* Khayarat: only fetch the film after a visitor chooses to watch. */
 const filmVideo=document.getElementById('khayaratVideo'),filmStart=document.getElementById('khayaratStart'),filmStatus=document.getElementById('filmStatus');
