@@ -3,28 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Luay Salha — Visual Designer, Film Director &amp; Editor</title>
+  <title>Ask Luay · Luay Salha — Visual Designer, Film Director &amp; Editor</title>
   <meta name="description" content="Selected film, visual identity and digital work by Luay Salha, a director, editor and visual designer in The Hague.">
   <link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/">
 <meta property="og:title" content="Luay Salha — Visual Designer, Film Director & Editor"><meta property="og:description" content="Visual design, filmmaking, motion and digital work by Luay Salha in The Hague. A creative practice shaped by Damascus, Beirut and the Netherlands."><meta property="og:type" content="website"><meta property="og:url" content="https://luaysalha.github.io/askluay-portfolio/"><meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/reel-2026-poster.jpg"><meta property="og:image:alt" content="A frame from Luay Salha’s showreel"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Luay Salha", "url": "https://luaysalha.github.io/askluay-portfolio/", "jobTitle": "Visual Designer, Film Director and Editor", "homeLocation": {"@type": "Place", "name": "The Hague, Netherlands"}, "sameAs": ["https://www.linkedin.com/in/luaysalha"]}</script>
   <link rel="preload" href="assets/fonts/Rakkas-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="homepage.css">
+  <link rel="icon" type="image/png" href="ask-icon.png">
+  <link rel="apple-touch-icon" href="ask-icon.png">
+  <meta name="theme-color" content="#102bd6">
+  <link rel="stylesheet" href="homepage.css?v=ask1">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
-  <header class="site-header" data-tone="dark">
+  <header class="site-header" data-tone="brand">
     <div class="identity"><a href="#home">Luay Salha</a><p>Director, editor &amp; visual designer</p></div>
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
   <main id="home">
     <span id="top" class="route-anchor" aria-hidden="true"></span>
+    <section class="ask" aria-label="Ask Luay introduction">
+      <div class="ask-art">
+        <h1><a href="ask-Bigger.mp4" data-intro aria-label="Play the Ask Luay intro" aria-haspopup="dialog"><img src="ask-luay.svg" alt="Ask Luay" width="1047" height="728" fetchpriority="high"></a></h1>
+        <a class="ask-rider" href="ask-Arabic.mp4" data-intro="ar" aria-label="Play the Arabic intro" aria-haspopup="dialog"><img src="cyclist.svg" alt="A coffee cup with a moustache riding a bike" width="1032" height="817"></a>
+      </div>
+      <div class="ask-controls">
+        <div class="ask-actions">
+          <a class="ask-play" href="ask-Bigger.mp4" data-intro aria-haspopup="dialog"><span class="ask-triangle" aria-hidden="true"></span>Play intro <span class="ask-time">0:18</span></a>
+          <div class="languages" role="group" aria-label="Intro language">
+            <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+            <button type="button" data-lang="ar" aria-pressed="false" lang="ar" dir="rtl">عربي</button>
+          </div>
+        </div>
+        <a class="ask-work" href="#work">Selected work <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
     <section class="film work" id="work" data-stage data-tone="dark" aria-labelledby="film-title">
       <span id="khayarat" class="route-anchor" aria-hidden="true"></span>
-      <div class="film-media" data-drift aria-hidden="true"><img src="assets/home/khayarat-frame.jpg" width="1280" height="609" alt="" fetchpriority="high"></div>
+      <div class="film-media" data-drift aria-hidden="true"><img src="assets/home/khayarat-frame.jpg" width="1280" height="609" alt=""></div>
       <div class="film-copy">
-        <h1 class="film-title" id="film-title" lang="ar" dir="rtl" data-drift data-reveal>خيارات</h1>
+        <h2 class="film-title" id="film-title" lang="ar" dir="rtl" data-drift data-reveal>خيارات</h2>
         <div class="film-details" data-drift data-reveal>
           <p class="film-name">Khayarat</p>
           <p class="film-role">I came up with the idea and directed the film.</p>
@@ -102,9 +121,9 @@
       </ul>
     </section>
   </main>
-  <footer class="site-end" id="about" data-stage data-tone="paper">
+  <footer class="site-end" id="about" data-stage data-tone="brand">
     <div>
-      <h2 id="contact">Tell me what you’re making.</h2>
+      <h2 id="contact">What’s on<br>your mind?</h2>
       <p>I direct and edit films and build visual systems. I’m based in The Hague.</p>
     </div>
     <div class="contact-links">
@@ -118,6 +137,17 @@
     <video controls playsinline preload="none" poster="assets/home/khayarat-frame.jpg" src="assets/home/khayarat-excerpt.mp4"></video>
     <p class="full-film"><a href="projects/khayarat.html">Watch the full film</a></p>
   </dialog>
-  <script src="homepage.js" defer></script>
+  <dialog class="ask-player" aria-label="Ask Luay intro">
+    <div class="dialog-top">
+      <div class="languages" role="group" aria-label="Intro language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="ar" aria-pressed="false" lang="ar" dir="rtl">عربي</button>
+      </div>
+      <form method="dialog"><button aria-label="Close intro">Close ×</button></form>
+    </div>
+    <video playsinline controls preload="none" aria-label="Ask Luay animated identity"></video>
+    <p hidden class="ask-fallback">Open the <a href="ask-Bigger.mp4">intro video</a></p>
+  </dialog>
+  <script src="homepage.js?v=ask1" defer></script>
 </body>
 </html>

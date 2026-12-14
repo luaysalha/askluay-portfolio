@@ -1,4 +1,4 @@
-const clip = document.querySelector('dialog');
+const clip = document.querySelector('dialog[aria-labelledby="clip-title"]');
     const player = clip.querySelector('video');
     document.querySelector('.play-button').addEventListener('click', () => clip.showModal());
     clip.addEventListener('close', () => player.pause());
@@ -72,16 +72,16 @@ const clip = document.querySelector('dialog');
       lastTime = time;
       const scroll = Math.max(0, window.scrollY);
       const activeIndex = geometry.findLastIndex(stage => stage.top <= scroll + headerProbe);
-      const tone = stages[Math.max(0, activeIndex)].dataset.tone;
+      const tone = activeIndex < 0 ? 'brand' : stages[activeIndex].dataset.tone;
       if (pageHeader.dataset.tone !== tone) pageHeader.dataset.tone = tone;
       if (motionPreference.matches) return;
 
-      const filmTravel = Math.min(scroll, geometry[0].height);
+      const filmTravel = Math.min(Math.max(0, scroll - geometry[0].top), geometry[0].height);
       shift(filmMedia, filmTravel * .32);
       shift(filmTitle, filmTravel * .12);
       shift(filmDetails, filmTravel * .035);
-      reveal(filmTitle, 1 - ease((scroll - viewport * .26) / (viewport * .54)));
-      reveal(filmDetails, 1 - ease((scroll - viewport * .14) / (viewport * .47)));
+      reveal(filmTitle, 1 - ease((filmTravel - viewport * .26) / (viewport * .54)));
+      reveal(filmDetails, 1 - ease((filmTravel - viewport * .14) / (viewport * .47)));
       let settling = false;
       const driftIntensity = compactLayout.matches ? .63 : 1;
       transitions.forEach((layers, index) => {
@@ -124,3 +124,63 @@ function openLegacySectionFromHash() {
 }
 openLegacySectionFromHash();
 addEventListener('hashchange', openLegacySectionFromHash);
+
+{
+  const modal = document.querySelector('.ask-player');
+  const movie = modal.querySelector('video');
+  const sources = { en: 'ask-Bigger.mp4', ar: 'ask-Arabic.mp4' };
+  const links = document.querySelectorAll('[data-intro]');
+  const choices = document.querySelectorAll('[data-lang]');
+  const fallback = modal.querySelector('.ask-fallback');
+  let language = 'en';
+  let request = 0;
+
+  function choose(lang) {
+    language = lang;
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    }
+    for (const link of links) link.href = sources[link.dataset.intro || lang];
+    fallback.querySelector('a').href = sources[lang];
+  }
+  function play(position = 0) {
+    const current = ++request;
+    fallback.hidden = true;
+    movie.lang = language;
+    movie.src = sources[language];
+    movie.onloadedmetadata = () => {
+      if (current === request && position > 0) movie.currentTime = position;
+    };
+    movie.play().catch(error => {
+      if (current === request && error.name !== 'NotAllowedError') fallback.hidden = false;
+    });
+  }
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      if (language === button.dataset.lang) return;
+      choose(button.dataset.lang);
+      if (modal.open) play(movie.ended ? 0 : movie.currentTime);
+    });
+  }
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (!modal.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      choose(link.dataset.intro || language);
+      modal.showModal();
+      play();
+    });
+  }
+  modal.addEventListener('close', () => {
+    request++;
+    movie.pause();
+    movie.removeAttribute('src');
+    movie.load();
+  });
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  });
+}
