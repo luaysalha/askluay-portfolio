@@ -118,7 +118,9 @@ const clip = document.querySelector('dialog[aria-labelledby="clip-title"]');
 
 function openLegacySectionFromHash() {
   const hash = location.hash;
-  if (['#studio', '#reel', '#journey', '#game', '#postcard-section'].includes(hash)) {
+  if (['#about','#journey'].includes(hash)) {
+    location.replace('about.html'+hash);
+  } else if (['#studio', '#reel', '#game', '#postcard-section'].includes(hash)) {
     location.replace('studio.html' + hash);
   }
 }
