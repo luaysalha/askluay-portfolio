@@ -429,3 +429,71 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .ask-art a:is(:hover,:focus-visible), .ask-work:hover span { transform: none; transition: none; }
 }
+
+/* The logo cursor travels with the page without taking pointer events. */
+.ask-art h1 a { position:relative; }
+.ask-slot,.ask-flight { pointer-events:none; visibility:hidden; overflow:visible; stroke:var(--blue); }
+.ask-slot { position:absolute; inset:0; width:100%; height:100%; fill:var(--blue); stroke-width:4; }
+.ask-flight {
+  position:fixed; top:-80px; left:-80px; width:160px; height:160px; z-index:8;
+  transform-origin:center; fill:var(--cream); paint-order:stroke fill;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ask-art .is-away .ask-slot { visibility:visible; }
+}
+@media (prefers-reduced-motion:reduce), print {
+  .ask-slot,.ask-flight {display:none;}
+}
+body:has(.ask-nav.is-open,dialog[open]) .ask-flight {opacity:0;}
+body:has(.ask-nav.is-open,dialog[open]) .ask-slot {display:none;}
+
+/* A little room opens between the two rows of the tilted feed. */
+#social .feed-wall > div:first-child {translate:calc(-1 * var(--wedge,0px)) 0;}
+#social .feed-wall > div:last-child {translate:var(--wedge,0px) 0;}
+.flight-line,.flight-hit {
+  position:fixed; z-index:9; top:0; left:0; pointer-events:none; user-select:none;
+}
+.flight-line {
+  font:780 clamp(14px,1.22vw,21px)/1.07 "Bricolage Grotesque",sans-serif;
+  letter-spacing:-.025em; color:var(--blue); background:var(--sun);
+  text-align:center; text-wrap:balance;
+  max-width:min(14em,73vw); width:max-content;
+  padding:.58em .93em .61em; border:2px solid; border-radius:1.55em;
+  box-shadow:0 3px 0 var(--blue);
+  opacity:0; transform-origin:var(--point) bottom;
+  transition:opacity .18s;
+}
+.flight-line::after {
+  content:""; position:absolute; bottom:-10px; left:var(--point);
+  width:14px; height:14px; background:var(--sun);
+  border:solid var(--blue); border-width:0 2px 2px 0; transform:translateX(-50%) rotate(45deg);
+  box-shadow:2px 2px 0 var(--blue);
+}
+.flight-line.below {transform-origin:var(--point) top;}
+.flight-line.below::after {top:-8px; bottom:auto; transform:translateX(-50%) rotate(225deg); box-shadow:none;}
+.flight-line.say {opacity:1; animation:thought-pop .38s both;}
+@keyframes thought-pop {
+  0% {scale:.5;opacity:0;}
+  48% {scale:1.09 1.14;opacity:1;}
+  72% {scale:.98 .94;}
+  100% {scale:1;}
+}
+.flight-hit i {
+  position:absolute; left:-3px; bottom:0; width:6px; height:24px;
+  opacity:0; transform-origin:center bottom; border-radius:60% 60% 30% 30%;
+  background:var(--sun); box-shadow:0 0 0 2px var(--blue);
+}
+.flight-hit i:nth-child(1){--ray:-87deg;}
+.flight-hit i:nth-child(2){--ray:-55deg;}
+.flight-hit i:nth-child(3){--ray:55deg;}
+.flight-hit i:nth-child(4){--ray:87deg;}
+.flight-hit.pop i {animation:impact-ray .37s ease-out both;}
+@keyframes impact-ray {
+  0% {opacity:1;transform:rotate(var(--ray)) translateY(-13px) scale(.25);}
+  37% {opacity:1;transform:rotate(var(--ray)) translateY(-32px) scale(1);}
+  100% {opacity:0;transform:rotate(var(--ray)) translateY(-62px) scale(.15);}
+}
+body:has(.ask-nav.is-open,dialog[open]) :is(.flight-hit,.flight-line) {visibility:hidden;}
+@media (prefers-reduced-motion:reduce), print {
+  .flight-line,.flight-hit {display:none;}
+}
