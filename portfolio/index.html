@@ -13,8 +13,10 @@
   <link rel="icon" type="image/png" href="ask-icon.png">
   <link rel="apple-touch-icon" href="ask-icon.png">
   <meta name="theme-color" content="#102bd6">
-  <link rel="stylesheet" href="homepage.css?v=ask1">
+  <link rel="stylesheet" href="homepage.css?v=ask2">
   <link rel="stylesheet" href="ask-nav.css?v=2">
+  <link rel="stylesheet" href="social.css?v=1">
+  <script defer src="social.js?v=1"></script>
   <script defer src="ask-nav.js?v=1"></script>
 </head>
 <body>
@@ -66,19 +68,19 @@
           <h2 id="social-title">Different posts.<br>Same voice.</h2>
         </div>
         <p class="lead" data-drift data-reveal>I built a Figma kit so five people could publish posts that felt like they came from the same desk.</p>
-        <a class="work-link" href="https://www.instagram.com/thebestsocialmedianl/" target="_blank" rel="noopener" data-drift data-reveal>See it in the feed</a>
+        <a class="work-link" data-instagram href="https://www.instagram.com/thebestsocialmedianl/" target="_blank" rel="noopener" data-drift data-reveal>View Instagram profile</a>
       </div>
-      <figure class="system-posts" aria-label="Three examples from the feed">
-        <img src="assets/tbsm-feed-2.jpg" width="512" height="640" alt="The Best Social Media NL and Intertoys feed post" data-drift>
-        <img src="assets/tbsm-feed-3.jpg" width="512" height="640" alt="The Best Social Media NL post about train travel" data-drift>
-        <img src="assets/tbsm-feed-1.jpg" width="512" height="640" alt="The Best Social Media NL post about biking in Amsterdam" data-drift>
-      </figure>
+      <div class="feed-designs" role="region" aria-label="The Best Social Media NL feed designs">
+        <a href="assets/tbsm-feed-2.jpg"><img src="assets/tbsm-feed-2.jpg" width="512" height="640" alt="Intertoys and a childhood favourite"></a>
+        <a href="assets/tbsm-feed-3.jpg"><img src="assets/tbsm-feed-3.jpg" width="512" height="640" alt="Overheard on the train"></a>
+        <a href="assets/tbsm-feed-1.jpg"><img src="assets/tbsm-feed-1.jpg" width="512" height="640" alt="Ryanair on cycling in Amsterdam"></a>
+      </div>
     </section>
     <section class="postnl work" id="postnl" data-stage data-tone="dark" aria-labelledby="postnl-title">
       <div class="postnl-images">
-        <figure><img src="assets/postnl-tiktok-2.jpg" width="540" height="956" alt="PostNL short-form edit set in a game" data-drift></figure>
-        <figure><img src="assets/postnl-tiktok-1.jpg" width="540" height="956" alt="PostNL delivery vehicle carried by a balloon in a game edit" data-drift></figure>
-        <figure><img src="assets/postnl-tiktok-3.jpg" width="540" height="956" alt="A PostNL parcel van in a short-form edit" data-drift></figure>
+        <figure><a href="https://www.tiktok.com/@postnl/video/7537623336067665184" target="_blank" rel="noopener"><img src="assets/postnl-tiktok-2.jpg" width="540" height="956" alt="PostNL short-form edit set in a game" data-drift></a></figure>
+        <figure><a href="https://www.tiktok.com/@postnl/video/7548004173170691350" target="_blank" rel="noopener"><img src="assets/postnl-tiktok-1.jpg" width="540" height="956" alt="PostNL delivery vehicle carried by a balloon in a game edit" data-drift></a></figure>
+        <figure><a href="https://www.tiktok.com/@postnl/video/7525428749483937057" target="_blank" rel="noopener"><img src="assets/postnl-tiktok-3.jpg" width="540" height="956" alt="A PostNL parcel van in a short-form edit" data-drift></a></figure>
       </div>
       <div class="copy">
         <div class="headline" data-drift data-reveal>
@@ -160,6 +162,6 @@
     <video playsinline controls preload="none" aria-label="Ask Luay animated identity"></video>
     <p hidden class="ask-fallback">Open the <a href="ask-Bigger.mp4">intro video</a></p>
   </dialog>
-  <script src="homepage.js?v=ask3" defer></script>
+  <script src="homepage.js?v=ask4" defer></script>
 </body>
 </html>

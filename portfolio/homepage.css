@@ -166,9 +166,6 @@
       background: var(--lilac);
     }
     .system h2 { font-size: clamp(47px, 5.4vw, 96px); }
-    .system-posts { display: flex; align-items: flex-start; gap: clamp(12px, 1.2vw, 28px); }
-    .system-posts img { flex: 0 0 clamp(178px, 20.2vw, 360px); aspect-ratio: 4 / 5; object-fit: cover; }
-    .system-posts img:nth-child(2) { margin-block-start: clamp(35px, 5.5vw, 102px); }
 
     .postnl {
       display: grid;
@@ -288,16 +285,7 @@
       .identity p { display: none; }
       .system { grid-template-columns: 1fr; min-block-size: auto; row-gap: 30px; padding: 100px 0 33px; }
       .system .copy { padding-inline: var(--gutter); }
-      .system-posts {
-        padding: 9px var(--gutter) 74px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        overscroll-behavior-inline: contain;
-        scroll-snap-type: inline proximity;
-        scroll-padding-inline: var(--gutter);
-      }
-      .system-posts img { flex-basis: clamp(166px, 48vw, 316px); scroll-snap-align: start; }
-      .system-posts img:nth-child(2) { margin-block-start: 38px; }
+
       .postnl, .awards { grid-template-columns: 1fr; min-block-size: auto; }
       .postnl .copy { order: -1; padding: 76px var(--gutter) 60px; }
       .postnl-images figure { aspect-ratio: 9 / 16; }
@@ -327,7 +315,7 @@
 .route-anchor { position: absolute; inset-block-start: 0; }
 .copy h2, .site-end h2 { text-transform: uppercase; font-stretch: 93%; letter-spacing: -.047em; }
 .system h2 { font-size: clamp(42px, 4.85vw, 88px); }
-.system-posts img { min-inline-size: 0; block-size: auto; }
+
 .postnl h2 { font-size: clamp(41px, 4.3vw, 77px); }
 .project-name a { text-decoration: none; }
 .project-name a:hover { text-decoration: underline; }

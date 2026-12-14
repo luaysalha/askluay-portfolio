@@ -37,8 +37,6 @@ const clip = document.querySelector('dialog[aria-labelledby="clip-title"]');
     const transitions = [
       [
         ...copyLayers(social),
-        ...[...social.querySelectorAll('.system-posts img')].map((node, i) =>
-          imageLayer(node, .12 + i * .11, 72 + i * 19, 145 + i * 72)),
       ],
       [
         ...copyLayers(postnl),
