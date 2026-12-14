@@ -166,3 +166,38 @@ body:has(.studio-nav) #progress {background:var(--ask-sun)}
   .ask-nav *, .ask-toggle span::before, .ask-toggle span::after,#ask-links a::after,.ask-next img {transition:none}
   .ask-next:hover img,.ask-identity a:hover img {transform:none}
 }
+
+/* The business details and policy links are part of the HTML on every page. */
+footer .ask-policies {
+  display:flex;
+  grid-column:1/-1;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:0 20px;
+  padding:13px 0;
+  border-top:1px solid #fff5e64d;
+  font:500 clamp(14px,1.1vw,17px)/1.4 AskNav,sans-serif;
+  color:var(--ask-cream);
+}
+.site-end:has(.ask-policies){padding-bottom:14px}
+.closing:has(.ask-policies){padding-bottom:12px}
+.closing .ask-policies{margin-top:19px}
+.ask-end:has(.ask-policies)>div{padding-bottom:16px}
+.ask-policies a,.ask-policy-links{
+  display:inline-flex;align-items:center;min-height:44px;
+  color:inherit;text-decoration:none;
+}
+.ask-policies a:hover,.ask-policies a:focus-visible{
+  color:var(--ask-sun);text-decoration:underline;text-underline-offset:.2em
+}
+.ask-business{gap:.74em;flex-wrap:wrap}
+.ask-business b{color:var(--ask-sun);font-weight:770}
+.ask-business span{white-space:nowrap;display:flex;align-items:center;gap:.74em}
+.ask-business span::before{content:'';background:var(--ask-sun);width:4px;height:4px;border-radius:100%}
+.ask-policy-links{gap:clamp(16px,2.4vw,36px);flex-wrap:wrap}
+@media(max-width:540px){
+  footer .ask-policies{font-size:14px}
+  .ask-business,.ask-business span{gap:.5em}
+  .ask-policy-links{gap:22px}
+}

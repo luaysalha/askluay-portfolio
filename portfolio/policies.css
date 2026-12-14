@@ -1,0 +1,35 @@
+.policy{max-width:1180px;padding-bottom:var(--gap)}
+.paperhead,.quick,.policy section,.policy dl div{display:flex;justify-content:space-between;align-items:center}
+.paperhead{padding:clamp(40px,5vw,80px) 2% clamp(32px,4vw,60px) 0}
+.paperhead h1{font-size:clamp(52px,8.7vw,118px);margin-bottom:.49em}
+.paperhead p{font-size:clamp(15px,1.3vw,19px)}
+.paperhead img{width:26%;max-width:278px;transform:rotate(5deg)}
+.quick{border-top:2px solid;justify-content:flex-start;gap:0 clamp(20px,3vw,48px);flex-wrap:wrap;padding:6px 0}
+.quick a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(16px,1.5vw,21px);font-weight:660}
+.quick .switch-lang{margin-left:auto;background:var(--y);padding:0 14px;transform:rotate(-2deg)}
+.quick a:hover{text-decoration:underline;text-underline-offset:.2em}
+.policy section{border-top:2px solid;align-items:flex-start;padding:clamp(40px,5vw,74px) 0;gap:36px}
+.policy section>div{width:65%;max-width:65ch;color:#171c46;line-height:1.55;font-size:clamp(17px,1.48vw,21px);overflow-wrap:anywhere}
+.policy h2{color:var(--b);font-size:clamp(32px,4.35vw,64px);letter-spacing:-.04em}
+.policy h3{line-height:1.14;letter-spacing:-.035em;color:var(--b);font-size:clamp(24px,2.4vw,34px);margin:1.35em 0 .45em}
+.policy h3:first-child{margin-top:0}
+.policy p+p{margin-top:1em}
+.policy section a{color:var(--b);text-decoration:underline;text-underline-offset:.17em}
+.policy section a:hover{background:var(--y)}
+.policy dl{margin:1.3em 0 0}
+.policy dl div{padding:12px 0;gap:10px;border-top:1px solid #102bd640;flex-wrap:wrap}
+.policy dt{font-weight:700;color:var(--b)}
+.policy dd{margin:0}
+.policy section:last-child{padding-bottom:0}
+@media(min-width:761px){.policy h2{position:sticky;top:calc(var(--ask-bar) + 32px)}}
+@media(max-width:760px){
+  .paperhead{position:relative}
+  .paperhead img{width:27%;align-self:flex-start;margin-top:8px}
+  .paperhead h1{font-size:11.2vw}
+  .quick{gap:0 15px}
+  .quick .switch-lang{margin:4px 0 8px}
+  .policy section{display:block}
+  .policy section>div{width:100%;margin-top:24px}
+  .policy h2{font-size:clamp(36px,9vw,54px)}
+}
+@media(max-width:390px){.quick{gap:0 12px}.quick a{font-size:15px}.paperhead p{font-size:14px}}
