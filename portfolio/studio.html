@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Luay Salha — Visual Designer, Film Director & Editor</title>
+<title>Studio — Ask Luay</title>
 <meta name="description" content="Visual design, filmmaking, motion and digital work by Luay Salha in The Hague. A creative practice shaped by Damascus, Beirut and the Netherlands.">
 
 <link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/">
@@ -271,6 +271,11 @@
 <link rel="stylesheet" href="coffee.css?v=23" />
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="ask-icon.png">
+  <link rel="apple-touch-icon" href="ask-icon.png">
+  <meta name="theme-color" content="#102bd6">
+  <link rel="stylesheet" href="ask-nav.css?v=1">
+  <script defer src="ask-nav.js?v=1"></script>
 </head>
 <body>
 
@@ -292,18 +297,18 @@
 <div id="progress"></div>
 
 <!-- ================= NAV ================= -->
-<header class="nav" id="nav">
-  <a class="brand" href="./" aria-label="Luay Salha — home"><span class="brand-switch" aria-hidden="true"><span>Luay Salha</span><span>Ask Luay</span></span></a>
-  <button class="menu-toggle" aria-label="Menu" aria-expanded="false" id="menuToggle">☰</button>
-  <nav aria-label="Main navigation">
-    <a href="#studio">Studio</a>
-    <a href="#khayarat">Film</a>
-    <a href="#work">Work</a>
-    <a href="#reel">Reel</a>
-    <a href="#about">About</a>
-    <a class="cta" href="#contact">Get in touch</a>
-  </nav>
-</header>
+<header class="ask-nav studio-nav" id="nav">
+    <div class="ask-identity"><a href="./" aria-label="Ask Luay home"><img src="ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
+    <button class="ask-toggle" type="button" aria-controls="ask-links" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
+    <nav id="ask-links" aria-label="Main navigation">
+      <a href="#studio">Studio</a>
+      <a href="#khayarat">Film</a>
+      <a href="#work">Work</a>
+      <a href="#reel">Reel</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
 <!-- ================= HERO ================= -->
 <section class="hero hero-table" id="top">
@@ -693,11 +698,6 @@ function closeLightbox(){lb.classList.remove('open');document.getElementById('lb
 document.getElementById('lbClose').addEventListener('click',closeLightbox);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox();});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='Tab'){const nodes=[...lb.querySelectorAll('button,a,video,iframe')];const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-/* ---- nav scrolled state + mobile menu ---- */
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled', scrollY>40));
-document.getElementById('menuToggle').addEventListener('click',()=>{nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',nav.classList.contains('open'));});
-document.querySelectorAll('.nav nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
 /* ---- scroll progress bar ---- */
 const bar=document.getElementById('progress');
@@ -807,7 +807,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 <dialog id="studioDial" aria-labelledby="dialTitle"><button id="skipDial" type="button" aria-label="Close studio selector">Close ×</button><p class="dial-eyebrow">LUAY SALHA / THE STUDIO</p><h2 id="dialTitle">Follow your curiosity.</h2><p class="selector-intro">Choose a part of my practice to explore.</p><div class="studio-choices"><button type="button" data-dial="film"><img src="assets/khayarat-poster.jpg" alt=""><div><strong>Film & stories</strong><small>Documentary, directing and social video</small></div><i aria-hidden="true">↗</i></button><button type="button" data-dial="brand"><img src="assets/HR%20and%20More.jpeg" alt=""><div><strong>Identity & design</strong><small>Brands, visual systems and campaigns</small></div><i aria-hidden="true">↗</i></button><button type="button" data-dial="digital"><img src="assets/cvc-logo-02.png.jpg" alt=""><div><strong>Digital & ideas</strong><small>Websites, chatbots and useful tools</small></div><i aria-hidden="true">↗</i></button></div><button type="button" class="selector-all" data-dial="all">See all selected work →</button></dialog>
 <script src="studio-dial.js?v=visual-20260911"></script>
 <script src="studio-desk.js?v=swipe-3"></script>
-<script src="navigation.js?v=studio-2"></script>
+
 <script src="coffee.js?v=13"></script>
 <script type="module" src="cup3d.js?v=19"></script>
 </body>
