@@ -1,6 +1,20 @@
 {
   "projects": [
     {
+      "type": "motion",
+      "categories": [
+        "motion",
+        "digital",
+        "film"
+      ],
+      "title": "One last thing",
+      "blurb": "A 24-second comedy about client feedback, with a mouse you can turn and dress up.",
+      "role": "Concept, animation, 3D and interaction design",
+      "img": "assets/home/work/one-last-thing.webp",
+      "file": "assets/one-last-thing/film.mp4",
+      "projectPage": "projects/one-last-thing.html"
+    },
+    {
       "type": "film",
       "title": "She Matters × URDA: New beginnings",
       "blurb": "Rawda's success story — female newcomers finding work in the Netherlands",
