@@ -21,59 +21,69 @@
  film.addEventListener('play',()=>{reel.pause();film.controls=true});
  document.getElementById('khayaratStart').addEventListener('click',()=>film.controls=true);
  const filters = [...document.querySelectorAll('[data-filter]')];
- const more = document.getElementById('more');
- const count = document.getElementById('count');
- const thumbs = {
-   'postnl':'postnl-tiktok-2.jpg',
-   'the-best-social-media-nl':'tbsm-feed-2.jpg',
-   'the-best-social-awards':'home/awards-stage.jpg',
-   'khayarat':'home/khayarat-frame.jpg',
-   'syrian-refugee-stories':'home/studio-reel.jpg'
- };
- let projects=[], active='all',expanded=false;
- function shuffle(items) {
-   for(let j=items.length-1;j>0;j--){
-     const i=Math.floor(Math.random()*(j+1));
-     [items[i],items[j]]=[items[j],items[i]];
-   }
+ const deskPreview=document.getElementById('desk-preview');
+ const list=document.getElementById('desk-list');
+ const pages=document.getElementById('desk-pages');
+ const count=document.getElementById('count');
+ const gallery=window.askWork;
+ const wide=matchMedia('(min-width:901px)');
+ const pageSize=6;
+ let projects=[], active='all', page=0, total=0;
+ function choose(row) {
+   if(row.getAttribute('aria-pressed')==='true')return;
+   for (const button of list.children) button.setAttribute('aria-pressed',String(button===row));
+   gallery.removePreview(deskPreview);
+   deskPreview.replaceChildren(gallery.render(row.value,document.createElement('a'),true));
  }
- function show(filter=active,all=false) {
+ function revealDesk() {
+   const top=document.querySelector('.ask-nav').getBoundingClientRect().bottom;
+   if(deskPreview.getBoundingClientRect().top<top) deskPreview.scrollIntoView({block:'start'});
+ }
+ function show(filter=active,next=0) {
    active=filter;
-   expanded=all;
    filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===active)));
-   const list=projects.filter(p=>active==='all'||p.type===active||p.categories?.includes(active));
-   const visible=all?list:list.slice(0,6);
-   grid.replaceChildren(...visible.map(p=>{
-     const link=document.createElement('a'), image=new Image(), box=document.createElement('span'), label=document.createElement('strong');
-     const slug=p.projectPage.split('/').pop().replace('.html','');
-     link.href=p.projectPage;
-     link.className='card';
-     image.loading='lazy';
-     image.src='assets/'+(thumbs[slug]||'home/work/'+slug+'.webp');
-     image.alt='';
-     label.textContent=p.title;
-     box.append(image);
-     link.append(box,label);
-     return link;
+   const matches=projects.filter(p=>active==='all'||p.type===active||p.categories?.includes(active));
+   total=Math.ceil(matches.length/pageSize);
+   page=(next+total)%total;
+   const start=page*pageSize;
+   const visible=matches.slice(start,start+pageSize);
+   list.replaceChildren(...visible.map(({slug},i)=>{
+     const row=document.createElement('button');
+     row.value=slug;
+     row.setAttribute('aria-controls','desk-preview');
+     row.innerHTML='<small>'+String(start+i+1).padStart(2,'0')+'</small><strong></strong><span aria-hidden="true">↖</span>';
+     row.querySelector('strong').textContent=gallery.projects[slug][0];
+     row.onpointerenter=e=>{if(e.pointerType==='mouse'&&wide.matches)choose(row)};
+     row.onfocus=()=>{if(row.matches(':focus-visible'))choose(row)};
+     row.onclick=()=>{choose(row);revealDesk()};
+     return row;
    }));
-   more.hidden=list.length<=6;
-   more.textContent=all?'Show fewer ↑':'Show all '+list.length+' ↓';
-   more.setAttribute('aria-expanded',String(all));
-   count.textContent=visible.length+' of '+list.length+' projects';
+   choose(list.firstElementChild);
+   pages.hidden=total<=1;
+   count.textContent=(total>1?(start+1)+'–'+(start+visible.length)+' of ':'')+matches.length+(matches.length===1?' project':' projects');
  }
  fetch('data/projects.json').then(response=>response.json()).then(data=>{
+   const order=Object.keys(gallery.projects);
    projects=[
-     {type:'film',title:'Khayarat · خيارات',projectPage:'projects/khayarat.html'},
      ...data.projects.filter(p=>!p.hidden&&p.projectPage),
-     {type:'film',title:'Syrian refugee stories',projectPage:'projects/syrian-refugee-stories.html'}
-   ];
+     {type:'film',projectPage:'projects/khayarat.html'},
+     {type:'film',projectPage:'projects/syrian-refugee-stories.html'}
+   ].map(p=>({...p,slug:p.projectPage.split('/').pop().replace('.html','')}));
+   for (const p of projects) {
+     if (!gallery.projects[p.slug]) gallery.projects[p.slug]=[p.title,p.type,p.role||p.type,'still','home/work/'+p.slug+'.webp'];
+   }
+   projects.sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug));
    show();
    filters.forEach(b=>b.onclick=()=>show(b.dataset.filter));
-   more.onclick=()=>{
-     show(active,!expanded);
-     if(!expanded)document.getElementById('work').scrollIntoView();
+   document.getElementById('desk-prev').onclick=()=>{show(active,page-1);revealDesk()};
+   document.getElementById('desk-next').onclick=()=>{show(active,page+1);revealDesk()};
+   document.getElementById('shuffle').onclick=()=>{
+     for(let j=projects.length-1;j>0;j--){
+       const i=Math.floor(Math.random()*(j+1));
+       [projects[i],projects[j]]=[projects[j],projects[i]];
+     }
+     show();
    };
-   document.getElementById('shuffle').onclick=()=>{shuffle(projects);show(active,expanded)};
  }).catch(()=>{
    const fallback=document.createElement('a');
    fallback.href='./#archive';

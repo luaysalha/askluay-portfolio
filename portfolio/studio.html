@@ -17,8 +17,10 @@
   <link rel="preload" href="assets/fonts/BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="ask-nav.css?v=2">
   <link rel="stylesheet" href="ask-pages.css?v=2">
+  <link rel="stylesheet" href="work-gallery.css?v=1">
+  <script defer src="work-gallery.js?v=1"></script>
   <script defer src="ask-nav.js?v=1"></script>
-  <script defer src="ask-pages.js?v=2"></script>
+  <script defer src="ask-pages.js?v=3"></script>
   <script>
     function restoreStudioLink() {
       if (['#about', '#journey'].includes(location.hash)) location.replace('about.html'+location.hash);
@@ -68,8 +70,17 @@
         <button data-filter="ai" aria-pressed="false">AI</button>
         <button id="shuffle">Shuffle ↻</button>
       </div>
-      <div id="grid" class="grid"></div>
-      <div class="more"><p id="count" role="status"></p><button class="under" id="more" aria-controls="grid" aria-expanded="false" hidden>Show more</button></div>
+      <div id="grid" class="desk-layout">
+        <div id="desk-preview" aria-live="polite" aria-atomic="true"></div>
+        <div id="desk-list" role="group" aria-label="Choose a project to preview"></div>
+      </div>
+      <div class="more">
+        <p id="count" role="status"></p>
+        <div id="desk-pages" hidden>
+          <button class="under" id="desk-prev" aria-controls="grid">← Previous</button>
+          <button class="under" id="desk-next" aria-controls="grid">Next →</button>
+        </div>
+      </div>
       <noscript><a href="./#archive">See the project archive</a></noscript>
     </section>
     <section id="khayarat">
