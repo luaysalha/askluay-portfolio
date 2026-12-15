@@ -16,7 +16,15 @@ h1 em{display:inline-block;transform:rotate(-5deg);font-style:normal;background:
  #standin img:first-child{width:75%;position:absolute;left:12.5%;top:12.5%}
 #wool{position:absolute;width:44%;left:28%;top:1%;transform:rotate(-6deg)}
 .playground button{border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:99px;background:transparent}
-#hat{position:absolute;left:50%;transform:translateX(-50%);bottom:5%;white-space:nowrap;background:var(--blue)}
+ .mouse-actions{position:absolute;bottom:4%;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;pointer-events:none}
+.mouse-actions button{pointer-events:auto;white-space:nowrap}
+#hat{background:var(--blue)}
+#flip{border:2px solid currentColor;font-size:17px;font-weight:650;padding:12px 23px;min-height:52px}
+#flip:hover{background:#fffa}
+#flip[hidden],#brief-link[hidden]{display:none}
+#brief-link{position:absolute;left:50%;transform:translateX(-50%);top:18%;background:var(--cream);padding:10px 16px;border-radius:20px;text-align:center;width:max-content;max-width:90%}
+#brief-link:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;pointer-events:none}
+#wheel-target{position:absolute;transform:translate(-50%,-50%);touch-action:none;cursor:ns-resize;border-radius:50%}
 #hat:hover{background:#061a9e}#hat:focus-visible{outline-color:var(--blue)}
 .turn{position:absolute;top:3%;left:2%;display:flex;align-items:center;font-size:15px;font-weight:620;letter-spacing:-.02em}.turn button{font-size:23px}
 #reset{position:absolute;top:3%;right:3%}
@@ -33,7 +41,7 @@ h1 em{display:inline-block;transform:rotate(-5deg);font-style:normal;background:
  .pitch{font-size:21px;max-width:34ch}
  .case-actions{margin-top:21px;gap:10px 16px}.case-action,#hat{font-size:15px;padding:12px 18px;gap:8px}.share-btn{font-size:15px}
  .turn{font-size:13px;top:1%;left:0}.turn button{min-width:35px;font-size:19px}
- #reset{top:1%;right:1%}#hat{bottom:4%;min-height:42px;padding:9px 16px}#hat svg{width:20px}
+ #reset{top:1%;right:1%}#flip,#hat{min-height:44px;padding:8px 14px;font-size:15px}#hat svg{width:20px}
  .playground{aspect-ratio:.96}.dialogue{padding-block:15px}
  #short{max-width:min(100%,60svh)}
 }

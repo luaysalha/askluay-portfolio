@@ -1,42 +1,101 @@
 const $ = id => document.getElementById(id);
 const surface = $('object'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let angle = -0.44, pitch = -.22, spin = -.37, hat = false, draw, active, animation, idle;
+let angle = -.44, pitch = -.22, hat = false, draw, active, animation, idle;
+let wheelAngle=0, wheelFrame, speed=0, onLabel=()=>false;
 const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
+const backVisible=()=>Math.cos(angle)<0;
+const wheelTarget=document.createElement('span');
+wheelTarget.id='wheel-target';
+wheelTarget.addEventListener('pointerenter',()=>{$('hint').textContent='Scroll or drag ↕'});
+wheelTarget.addEventListener('pointerleave',()=>{$('hint').textContent='Drag to turn'});
+wheelTarget.hidden=true;
+surface.append(wheelTarget);
 function refresh(lift=0){
-  if(draw) draw(angle,pitch,spin,hat,lift);
+  const spin=-.185*(1+Math.cos(angle));
+  $('flip').hidden=!draw;
+  $('brief-link').hidden=!draw||!backVisible();
+  const flipText=backVisible()?'Flip back':'Flip it';
+  if($('flip').textContent!==flipText)$('flip').textContent=flipText;
+  if(draw)draw(angle,pitch,spin,hat,lift);
   else {
+    wheelTarget.hidden=true;
     $('wool').hidden=!hat;
     $('standin').style.transform='rotate('+(-spin-angle*.7)+'rad) scale('+(hat ? .74 : .92)+') translateY('+(hat?'8%':'-4%')+')';
   }
 }
 function pause(){cancelAnimationFrame(animation);cancelAnimationFrame(idle)}
 function rotate(dx,dy=0){
-  pause(); angle+=dx; spin+=dx*.25; pitch=clamp(pitch+dy,-1.05,1.05);refresh();
+  pause(); angle+=dx;pitch=clamp(pitch+dy,-1.05,1.05);refresh();
 }
+function spinWheel(delta){
+  cancelAnimationFrame(wheelFrame);
+  if(reduced.matches){wheelAngle+=delta;refresh();return}
+  speed=clamp(speed+delta,-5,5);
+  function tick(){
+    wheelAngle+=speed*.18;speed*=.82;refresh();
+    if(Math.abs(speed)>.002)wheelFrame=requestAnimationFrame(tick);
+    else speed=0;
+  }
+  tick();
+}
+wheelTarget.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return;
+  e.preventDefault();
+  spinWheel(clamp(e.deltaY*(e.deltaMode===0 ? .016 : .42),-2,2));
+},{passive:false});
 surface.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return;
-  pause(); surface.setPointerCapture(e.pointerId);
-  active={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,v:0};
+  pause();surface.setPointerCapture(e.pointerId);
+  active={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,v:0,dist:0,
+    wheel:e.target===wheelTarget,link:onLabel(e)};
 });
 surface.addEventListener('pointermove',e=>{
-  if(!active||active.id!==e.pointerId)return;
-  let dx=(e.clientX-active.x)*5.8/surface.clientWidth;
-  rotate(dx,(e.clientY-active.y)*2.6/surface.clientHeight);
-  active={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,v:clamp(dx*16/Math.max(8,e.timeStamp-active.t),-.14,.14)};
+  if(!active){
+    surface.style.cursor=onLabel(e)?'pointer':'';
+    return;
+  }
+  if(active.id!==e.pointerId)return;
+  const dx=e.clientX-active.x,dy=e.clientY-active.y;
+  active.dist+=Math.hypot(dx,dy);
+  if(active.wheel)spinWheel(dy*15/surface.clientHeight);
+  else if(!active.link||active.dist>6)rotate(dx*5.8/surface.clientWidth,dy*2.6/surface.clientHeight);
+  active.v=clamp(dx*5.8/surface.clientWidth*16/Math.max(8,e.timeStamp-active.t),-.14,.14);
+  active.x=e.clientX;active.y=e.clientY;active.t=e.timeStamp;
 });
+surface.addEventListener('pointerleave',()=>{surface.style.cursor=''});
 surface.addEventListener('lostpointercapture',e=>{if(active?.id===e.pointerId)active=null});
 surface.addEventListener('pointerup',e=>{
   if(!active||active.id!==e.pointerId)return;
-  let speed=e.timeStamp-active.t<90?active.v:0;active=null;
+  const a=active;active=null;
+  if(a.wheel){if(a.dist<4)spinWheel(1.3);return}
+  if(a.link&&a.dist<=6&&onLabel(e)){$('brief-link').click();return}
   if(reduced.matches)return;
-  function settle(){speed*=.878;angle+=speed;spin+=.25*speed;refresh();if(Math.abs(speed)>.001)idle=requestAnimationFrame(settle)}
+  let v=e.timeStamp-a.t<90?a.v:0;
+  function settle(){v*=.878;angle+=v;refresh();if(Math.abs(v)>.001)idle=requestAnimationFrame(settle)}
   settle();
 });
 $('left').onclick=()=>rotate(-.47);
 $('right').onclick=()=>rotate(.47);
-$('reset').onclick=()=>{pause();angle=-.49;pitch=-.22;spin=-.37;refresh()};
+$('reset').onclick=()=>{
+  pause();cancelAnimationFrame(wheelFrame);speed=wheelAngle=0;angle=-.44;pitch=-.22;refresh();
+};
+$('flip').onclick=()=>{
+  pause();
+  const from=angle,tilt=pitch,back=backVisible(),start=performance.now();
+  const turn=(back?-.44:Math.PI)-from;
+  const delta=Math.atan2(Math.sin(turn),Math.cos(turn));
+  function step(now){
+    const t=reduced.matches?1:clamp((now-start)/650,0,1),k=t*t*(3-2*t);
+    angle=from+delta*k;pitch=tilt*(1-k)-(back ? .22 : 0)*k;
+    refresh();
+    if(t<1)animation=requestAnimationFrame(step);
+  }
+  step(start);
+};
 surface.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Home')$('reset').click();
+  else if(draw&&['w','s'].includes(e.key.toLowerCase()))spinWheel(e.key.toLowerCase()==='w'?-1:1);
   else if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))rotate((e.key==='ArrowRight')*.23-(e.key==='ArrowLeft')*.23,(e.key==='ArrowDown')*.15-(e.key==='ArrowUp')*.15);
   else return;
   e.preventDefault();
@@ -74,12 +133,12 @@ Promise.all([import('three'),import('../../vendor/RoomEnvironment.js')]).then(([
   const ceramic=mat(0xece7dd,.34,.12), charcoal=mat(0x171820,.59),orange=mat(0xff4907,.39),black=mat(0x0d0e13,.62),blue=mat(0x1033bd,.93,0),yellow=mat(0xffc900,.84,0);
   function mesh(geo,material,parent=group){let o=new THREE.Mesh(geo,material);parent.add(o);return o}
   function grid(n,m,point,material,parent=group){
-    const p=[],tri=[];
+    const p=[],tri=[],uv=[];
     for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){
-      p.push(...point(j/n,i/m));
+      p.push(...point(j/n,i/m));uv.push(j/n,i/m);
       if(i&&j){let k=i*(n+1)+j;tri.push(k-n-2,k-n-1,k,k-n-2,k,k-1)}
     }
-    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setIndex(tri);geo.computeVertexNormals();
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(tri);geo.computeVertexNormals();
     return mesh(geo,material,parent);
   }
   // The same shell profile and wheel spacing as the Blender model.
@@ -88,30 +147,94 @@ Promise.all([import('three'),import('../../vendor/RoomEnvironment.js')]).then(([
     return [(1.34-.066*t-.075*cos(t*PI*1.5))*r,(1.22-.39*t-.12*t*t)*r];
   }
   const height=(h,q)=>-.216+h*pow(Math.max(0,1-q**2.44),1/2.44);
+  // Sample the shoulders of the opening explicitly, so the shell and lip share an edge.
+  const ys=Array.from({length:201},(_,i)=>2.36*sin((i/200-.5)*PI));
+  for(let i=0;i<=24;i++){
+    const d=.32+.19*sin(i*PI/48);
+    ys.push(1.05-d,1.05+d);
+  }
+  ys.sort((a,b)=>a-b);
+  function edge(v){
+    const y=ys[Math.round(v*(ys.length-1))], [a,h]=profile(y/2.36);
+    const d=Math.max(0,abs(y-1.05)-.32);
+    const gap=d<=.19 ? .018+Math.sqrt(Math.max(0,.19**2-d*d)):(y>-.16?.018:0);
+    return [y,a,h,Math.min(a,gap)];
+  }
   for(const sign of [-1,1]){
-    grid(68,200,(u,v)=>{
-      let t=sin((v-.5)*PI),[a,h]=profile(t),y=t*2.36;
-      const slot=Math.max(0,abs(y-1.08)-.328);
-      let gap=y>-.16 ? .017 : 0;
-      if(slot<.22)gap=Math.sqrt(.22**2-slot**2);
-      let x=Math.min(gap,a)+(a-Math.min(gap,a))*sin(u*PI/2);
+    grid(68,ys.length-1,(u,v)=>{
+      const [y,a,h,gap]=edge(v),x=gap+(a-gap)*sin(u*PI/2);
       return [x*sign,y,height(h,x/a)]
     },ceramic);
+    grid(2,ys.length-1,(u,v)=>{
+      const [y,a,h,gap]=edge(v);
+      return [sign*gap,y,height(h,gap/a)-u*.115*h]
+    },charcoal);
   }
   function shell(lower,material){
-    grid(96,128,(u,v)=>{
+    grid(144,180,(u,v)=>{
       const t=sin((v-.5)*PI),[a,h]=profile(t),w=u*tau;
       let s=sin(w),x=Math.sign(cos(w))*abs(cos(w))**.82;
-      return [a*x*(lower ? .997 : .985),t*2.36*(lower ? .998 : .989),-.216+(s>0?h*(lower ? .01 : .942):.51*(1-t**6)**.218)*Math.sign(s)*abs(s)**.82];
+      const recess=lower||s<=0?0:.46*clamp((.44-abs(a*x))/.16,0,1)*clamp((.75-abs(t*2.36-1.05))/.17,0,1);
+      const depth=(lower ? .51 : .46)*(1-t**6)**.218;
+      return [a*x*(lower ? .997 : .985),t*2.36*(lower ? .998 : .989),-.216+(s>0?h*(lower ? .01 : .942):depth)*Math.sign(s)*abs(s)**.82-recess];
     },material);
   }
   shell(false,black);shell(true,charcoal);
-  const wheelWell=mesh(new THREE.CapsuleGeometry(.229,.65,9,24),black);wheelWell.position.set(0,1.08,.687);wheelWell.scale.z=.52;
-  grid(10,288,(u,v)=>{
-    const a=v*tau,r=.432+.007*cos(48*a)-.03*pow(abs(u-.5)*2,8);
-    return [(u-.5)*.331,1.045+r*cos(a),.515+r*sin(a)];
-  },orange);
-  let axle=mesh(new THREE.CylinderGeometry(.408,.408,.359,64),charcoal);axle.rotation.z=PI/2;axle.position.set(0,1.045,.515);
+  const spindle=new THREE.Group();
+  group.add(spindle);spindle.position.set(0,1.05,.55);
+  const rim=(u,a,extra=0)=>{
+    const r=.433+.007*cos(32*a)-.03*pow(abs(u-.5)*2,8)+extra;
+    return [(u-.5)*.338,r*cos(a),r*sin(a)];
+  };
+  grid(16,256,(u,v)=>rim(u,v*tau),orange,spindle);
+  const stripe=mat(0x872006,.51);
+  for(let i=0;i<4;i++)grid(16,6,(u,v)=>rim(.06+u*.88,i*PI/2+(v-.5)*.18,.004),i%2?ceramic:stripe,spindle);
+  const axle=mesh(new THREE.CylinderGeometry(.405,.405,.354,64),charcoal,spindle);
+  axle.rotation.z=PI/2;
+  // Print the message directly along the curve of the bottom housing.
+  function underside(x,y){
+    const t=y/(2.36*.998),[a]=profile(t);
+    return -.216-.51*(1-t**6)**.218*(1-(abs(x)/(.997*a))**(2/.82))**.41;
+  }
+  const print=document.createElement('canvas');
+  print.width=1024;print.height=864;
+  const ink=print.getContext('2d'),texture=new THREE.CanvasTexture(print);
+  texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const label=grid(56,44,(u,v)=>{
+    const x=(.5-u)*2.22,y=(v-.5)*1.873-.31;
+    return [x,y,underside(x,y)-.009];
+  },new THREE.MeshBasicMaterial({map:texture,transparent:true,toneMapped:false}));
+  function lettering(){
+    ink.clearRect(0,0,1024,864);
+    ink.textAlign='center';ink.fillStyle='#fff5e6';
+    ink.font='800 152px "Bricolage Grotesque", Arial, sans-serif';
+    ink.fillText('You check',512,147,972);ink.fillText('the details.',512,290,990);
+    ink.fillStyle='#ffe223';ink.fillText('So do I.',512,447);
+    ink.beginPath();ink.roundRect(138,560,748,230,115);ink.fill();
+    ink.fillStyle='#102bd6';ink.font='800 125px "Bricolage Grotesque", Arial, sans-serif';
+    ink.fillText('Let’s talk',459,714,528);
+    ink.lineWidth=20;ink.strokeStyle=ink.fillStyle;
+    ink.beginPath();ink.moveTo(739,718);ink.lineTo(823,634);ink.moveTo(738,634);ink.lineTo(823,634);ink.lineTo(823,719);ink.stroke();
+    texture.needsUpdate=true;
+  }
+  lettering();document.fonts.ready.then(()=>{lettering();refresh()});
+  const ray=new THREE.Raycaster();
+  onLabel=e=>{
+    if(!draw||!backVisible())return false;
+    const rect=surface.getBoundingClientRect();
+    ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},cam);
+    return ray.intersectObject(label,false).length>0;
+  };
+  for(const y of [-1.76,1.73]){
+    grid(48,12,(u,v)=>{
+      const x=(u-.5)*1.44,b=y+(v-.5)*.22*Math.sqrt(1-clamp((abs(x)-.61)/.11,0,1)**2);
+      return [x,b,underside(x,b)-.016];
+    },black);
+  }
+  for(const [r,z,m] of [[.265,.01,black],[.146,.025,charcoal],[.077,.04,orange]]){
+    const lens=mesh(new THREE.CylinderGeometry(r,r,.025,56),m);
+    lens.rotation.x=PI/2;lens.position.set(0,1.055,underside(0,1.055)-z);
+  }
   for(let i=-1;i<=1;i++)grid(3,9,(u,v)=>{
     let x=i*.124+(u-.5)*.072+(v-.5)*.1,y=-1.372+(v-.5)*(i ? .19 : .274),[a,h]=profile(y/2.36);
     return [x,y,height(h,abs(x)/a)+.009];
@@ -145,8 +268,16 @@ Promise.all([import('three'),import('../../vendor/RoomEnvironment.js')]).then(([
     group.rotation.set(pitch,angle,spin,'ZXY');
     beanie.visible=hat;beanie.position.set(-.04,1.61+lift,.03);
     group.position.y=hat?-.49:.22;
-    const size=hat ? .785 : .98;group.scale.setScalar(size);
+    const size=hat ? .785 : .98+.06*Math.max(0,-cos(angle));group.scale.setScalar(size);
+    spindle.rotation.x=wheelAngle;
     renderer.render(scene,cam);
+    wheelTarget.hidden=cos(angle)*cos(pitch)<.42;
+    if(!wheelTarget.hidden){
+      const center=group.localToWorld(new THREE.Vector3(0,1.09,.88)).project(cam);
+      const unit=surface.clientHeight*size/(cam.top-cam.bottom);
+      Object.assign(wheelTarget.style,{left:(1+center.x)*50+'%',top:(1-center.y)*50+'%',
+        width:Math.max(32,unit*.52)+'px',height:Math.max(44,unit*1.03)+'px',transform:'translate(-50%, -50%) rotate('+(-spin)+'rad)'});
+    }
   };
   function resize(){
     const w=surface.clientWidth,h=surface.clientHeight;

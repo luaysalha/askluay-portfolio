@@ -18,9 +18,9 @@
   <meta name="theme-color" content="#102bd6">
   <link rel="stylesheet" href="../ask-nav.css?v=2">
   <script defer src="../ask-nav.js?v=1"></script>
-  <link rel="stylesheet" href="../assets/one-last-thing/story.css">
+  <link rel="stylesheet" href="../assets/one-last-thing/story.css?v=wheel3">
   <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
-  <script type="module" src="../assets/one-last-thing/viewer.js"></script>
+  <script type="module" src="../assets/one-last-thing/viewer.js?v=wheel3"></script>
 </head>
 <body id="top">
   <header class="ask-nav case-nav">
@@ -45,11 +45,15 @@
         </div>
       </div>
       <div class="playground">
-        <div id="object" tabindex="0" role="group" aria-label="Interactive computer mouse. Drag to turn it, or use the arrow keys." aria-describedby="hint">
+        <div id="object" tabindex="0" role="group" aria-label="Interactive computer mouse. Drag to turn it, or use the arrow keys. Drag the orange wheel or use W and S to spin it." aria-describedby="hint">
           <div id="standin"><img src="../assets/one-last-thing/mouse.webp" alt="Ivory mouse with an orange scroll wheel"><img id="wool" src="../assets/one-last-thing/hat.webp" alt="" hidden></div>
         </div>
         <div class="turn"><button id="left" aria-label="Turn left">←</button><span id="hint">Drag to turn</span><button id="right" aria-label="Turn right">→</button></div>
-        <button id="hat" type="button" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="3.7" r="2.1"/><path d="M4 15v-1a8 8 0 0 1 16 0v1M5 15h14q2 0 2 2v2q0 2-2 2H5q-2 0-2-2v-2q0-2 2-2Z"/></svg><span>Add the hat</span></button>
+        <div class="mouse-actions">
+          <button type="button" id="flip" hidden>Flip it</button>
+          <button id="hat" type="button" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="3.7" r="2.1"/><path d="M4 15v-1a8 8 0 0 1 16 0v1M5 15h14q2 0 2 2v2q0 2-2 2H5q-2 0-2-2v-2q0-2 2-2Z"/></svg><span>Add the hat</span></button>
+        </div>
+        <a id="brief-link" href="../#contact" hidden>You check the details. So do I. Let’s talk ↗</a>
         <button id="reset" type="button" aria-label="Reset view" title="Reset view"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .6 6"/></svg></button>
       </div>
     </section>
