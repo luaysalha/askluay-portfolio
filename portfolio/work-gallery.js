@@ -2,7 +2,7 @@
 window.askWork = (() => {
  // Title, discipline, preview text, layout, optional asset and video.
  const projects = {
-   "naranj": ["Naranj", "Word to PowerPoint & interactive design", "One page of notes became four editable slides. Then a fourth café joined the tasting.", "still", "naranj/slide-1.jpg"],
+   "naranj": ["Naranj", "Word to PowerPoint & interactive design", "One page of notes became four editable slides. Then a fourth café joined the tasting.", "still", "naranj/slide-1.jpg?v=2"],
    "one-last-thing": ["One last thing", "3D animation & interaction", "My coffee cup had one last request for this mouse. You get to try it.", "mouse"],
    "the-madness-of-aleppo": ["The Madness of Aleppo", "Documentary editing support", "I helped prepare and cut hundreds of hours of footage for Lina Sanjab’s documentary.", "aleppo"],
    "the-agency-b-o-s-s": ["The Agency B.O.S.S.", "AI & conversation design", "I built an assistant for SuperRebel that asks the questions missing from a brief.", "boss"],

@@ -5,10 +5,10 @@ const scenes=all('main section'),reduce=matchMedia('(prefers-reduced-motion: red
 let page=0,choice=0
 const dir='../assets/naranj/'
 const slides=[
-['Café tasting plan','Three cafés in The Hague will serve free samples of our bitter orange soda on four Fridays in June.','I opened with the can on a café table. The team can see what guests will see.'],
-['A 50 ml pour','Chill the cans before service. Pour 50 ml into each glass and serve it without ice.','I made the pour size the headline so anyone serving a sample can find it at a glance.'],
-['420 samples over four Fridays','Each café starts with 20 samples and adds 10 each Friday. All three cafés follow the same schedule.','I charted the totals for all three cafés. In PowerPoint, select the chart and choose Edit Data to change the figures. The headline is a separate text box.'],
-['Would you order a full can?','If at least 60% say yes, offer the cafés a four-week trial.','I closed with the question guests will hear and the number that decides whether the trial goes ahead.']
+['Café tasting plan','Three cafés in The Hague will serve free samples of our bitter orange soda on four Fridays in June.','I used the same tilted can, sunset and Arabic seal on the website and the cover.'],
+['A 50 ml pour','Chill the cans before service. Pour 50 ml into each glass and serve it without ice.','The first thing the café staff need is the pour size. The round crop echoes the serving tray.'],
+['420 samples over four Fridays','Each café starts with 20 samples and adds 10 each Friday. All three cafés follow the same schedule.','I charted the totals for all three cafés. In PowerPoint, select the chart and choose Edit Data to change the figures. Edit the totals on the left separately.'],
+['Would you order a full can?','If at least 60% say yes, offer the cafés a four-week trial.','I framed the question between two cans and kept the 60% threshold directly below it.']
 ]
 let idx=0
 const viewer=$('#viewer'),big=$('#large'),thumbs=$('.thumbs')
@@ -17,7 +17,7 @@ function pick(i){
  const [title,quote,edit]=slides[idx]
  $('#quote').textContent='“'+quote+'”'
  $('#editline').textContent=edit
- $('#slideimg').src=dir+'slide-'+(idx+1)+'.jpg'
+ $('#slideimg').src=dir+'slide-'+(idx+1)+'.jpg?v=2'
  $('#slideimg').alt='Slide '+(idx+1)+' of 4. '+title
  all('.thumbs button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===idx)))
  if(viewer.open&&viewer.dataset.kind==='slide')preview('slide')
@@ -25,7 +25,7 @@ function pick(i){
 }
 slides.forEach(([title],i)=>{
  const btn=document.createElement('button')
- btn.innerHTML='<img src="'+dir+'slide-'+(i+1)+'.jpg" alt="">'
+ btn.innerHTML='<img src="'+dir+'slide-'+(i+1)+'.jpg?v=2" alt="">'
  btn.setAttribute('aria-label','Slide '+(i+1)+'. '+title);btn.onclick=()=>pick(i);thumbs.appendChild(btn)
 })
 function preview(kind){
@@ -34,7 +34,7 @@ function preview(kind){
  $('#flip').hidden=isWord
  $('#flip span').textContent=(idx+1)+' / 4'
  const name=isWord?'Naranj-Brief.docx':'Naranj-Tasting-Plan.pptx'
- $('#download').href=dir+name;$('#download').textContent=isWord?'Download Word':'Download PowerPoint'
+ $('#download').href=dir+name+(isWord?'':'?v=2');$('#download').textContent=isWord?'Download Word':'Download PowerPoint'
  big.src=isWord?dir+'word-page.png':$('#slideimg').src
  big.alt=isWord?'Naranj tasting plan. Three cafés, four Fridays, 20, 30, 40 and 50 samples per café. 420 samples of 50 ml in total.':$('#slideimg').alt
  if(!viewer.open)viewer.showModal()

@@ -99,3 +99,6 @@
  #work .more{justify-content:center}
  #desk-pages{width:100%;justify-content:space-between}
 }
+
+.work-card .art[data-slug="naranj"]{background:#091f32}
+.work-card .art[data-slug="naranj"]>img.photo{object-fit:contain;scale:1}
