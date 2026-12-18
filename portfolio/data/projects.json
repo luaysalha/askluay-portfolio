@@ -1,6 +1,16 @@
 {
   "projects": [
     {
+      "type": "digital",
+      "categories": ["digital", "brand", "motion"],
+      "title": "Naranj",
+      "blurb": "From a one-page Word brief to four editable PowerPoint slides and a tasting planner for a fictional drink brand.",
+      "role": "Presentation design, motion and interactive development",
+      "img": "assets/naranj/slide-1.jpg",
+      "file": "assets/naranj/film.mp4",
+      "projectPage": "projects/naranj.html"
+    },
+    {
       "type": "motion",
       "categories": [
         "motion",
