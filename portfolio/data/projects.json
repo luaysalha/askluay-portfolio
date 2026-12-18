@@ -2,12 +2,12 @@
   "projects": [
     {
       "type": "digital",
-      "categories": ["digital", "brand", "motion"],
+      "categories": ["digital", "brand", "motion", "film", "social", "ai"],
       "title": "Naranj",
-      "blurb": "One Word brief became four PowerPoint slides, a PDF and a font guide for a fictional soda brand.",
-      "role": "Presentation design, motion and interactive development",
-      "img": "assets/naranj/slide-1.jpg",
-      "file": "assets/naranj/film.mp4",
+      "blurb": "A neighbourhood in Damascus pulls together to open a giant can of bitter orange soda. Watch the film, see the VFX breakdown and explore the café tasting deck.",
+      "role": "Concept, can design, AI filmmaking, compositing and presentation design",
+      "img": "assets/naranj/rope-cover.jpg",
+      "file": "assets/naranj/The-Rope.mp4",
       "projectPage": "projects/naranj.html"
     },
     {

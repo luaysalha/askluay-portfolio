@@ -58,8 +58,23 @@ all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))
 $('#back').onclick=()=>advance(-1)
 $('#forward').onclick=()=>advance(1)
 const dialog=$('#player'),film=$('video')
-$('#watch').onclick=()=>{dialog.showModal();film.currentTime=0;film.play().catch(()=>{})}
-$('#close').onclick=()=>dialog.close();dialog.onclose=()=>film.pause()
+const films={
+ ad:{file:'The-Rope.mp4',title:'The Rope',next:'Behind the scenes →'},
+ bts:{file:'Behind-the-Shot.mp4',title:'Behind the Shot',next:'Watch the ad →'}
+}
+function watch(key){
+ const item=films[key]
+ $('#film-title').textContent=item.title
+ const toggle=$('#switch-film')
+ toggle.textContent=item.next
+ toggle.onclick=()=>watch(key==='ad'?'bts':'ad')
+ film.src=dir+item.file
+ if(!dialog.open)dialog.showModal()
+ film.play().catch(()=>{ /* Native controls remain available for manual playback. */ })
+}
+all('[data-film]').forEach(button=>button.onclick=()=>watch(button.dataset.film))
+$('#close').onclick=()=>dialog.close()
+dialog.onclose=()=>{film.pause();film.removeAttribute('src');film.load()}
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 const full=$('#full')
 if(!document.documentElement.requestFullscreen)full.hidden=true
