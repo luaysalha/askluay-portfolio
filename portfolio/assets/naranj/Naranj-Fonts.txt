@@ -1,0 +1,26 @@
+NARANJ   /   CAFÉ TASTING PLAN
+Ask Luay   ·   Font guide
+
+Sharing the deck
+Use the PDF to preserve the layout. You can view it without installing fonts.
+
+Editing in PowerPoint
+The text, numbers and chart use Futura Medium and Futura Bold. Check for Futura in your font menu before editing. On a Mac, check Font Book for the installed family or a download option.
+https://support.apple.com/en-us/120414
+
+If Futura is missing, use a licensed desktop copy of Futura or replace it with a font your team already has. Check the line breaks and chart labels against the PDF. Futura PT is a different family and may change the spacing.
+
+To update the chart on slide 3, select the chart and choose Edit Data. Update the sample and litre totals in the text separately.
+
+Display lettering
+The decorative headlines are artwork. You only need these fonts if you want to recreate the lettering.
+
+Bennet Banner Black Italic
+https://fonts.adobe.com/fonts/bennet-banner
+
+Futura PT Condensed Extra Bold
+https://fonts.adobe.com/fonts/futura-pt
+
+Font access
+No font software is included. If you need to typeset new copy in the Adobe Fonts families, activate the fonts through your own eligible account or obtain a desktop licence from the provider.
+https://helpx.adobe.com/fonts/web/font-licensing/font-licensing.html

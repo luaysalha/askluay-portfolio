@@ -1,8 +1,6 @@
-const plan={"base": [60, 90, 120, 150], "per": [20, 30, 40, 50], "total": 420, "title": "420 samples over four Fridays", "options": [{"question": "Which Friday does the fourth café start?"}, {"first": 1, "extra": [20, 30, 40, 50], "weekly": [80, 120, 160, 200], "total": 560, "added": 140}, {"first": 2, "extra": [0, 30, 40, 50], "weekly": [60, 120, 160, 200], "total": 540, "added": 120}, {"first": 3, "extra": [0, 0, 40, 50], "weekly": [60, 90, 160, 200], "total": 510, "added": 90}, {"first": 4, "extra": [0, 0, 0, 50], "weekly": [60, 90, 120, 200], "total": 470, "added": 50}]}
-
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const scenes=all('main section'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let page=0,choice=0
+let page=0
 const dir='../assets/naranj/'
 const slides=[
 ['Café tasting plan','Three cafés in The Hague will serve free samples of our bitter orange soda on four Fridays in June.','Look closely at the orange on the can. I brought the Damascus skyline out onto the cover and set the type at an angle, like an old fruit crate label.'],
@@ -45,18 +43,15 @@ $('#prevSlide').onclick=()=>pick(idx-1);$('#nextSlide').onclick=()=>pick(idx+1)
 $('#exit').onclick=()=>viewer.close()
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 pick(0)
-function advance(d){if(page===4&&d>0){pick(0);choose(0);go(0)}else go(page+d)}
+function advance(d){if(page===scenes.length-1&&d>0){pick(0);go(0)}else go(page+d)}
 function go(n){
- if(n<0||n>4)return
- if(n===4 && !choice){if(page!==3)go(3);$('#clue').textContent='Select a Friday first so the order includes the fourth café.';$('.choices button').focus();return}
- page=n;document.querySelector("#forward").disabled=n===3&&!choice;document.body.dataset.scene=n
+ if(n<0||n>=scenes.length)return
+ page=n;document.body.dataset.scene=n
  scenes.forEach((s,i)=>s.hidden=n!==i)
  all('.steps nav button').forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
- $('#progress b').textContent='0'+(n+1);$('#progress i').style.width=(n+1)*20+'%'
- $('#back').hidden=n===0;$('#forward').textContent=n===4?'Restart':'Next'
+ $('#progress b').textContent='0'+(n+1);$('#progress i').style.width=(n+1)*100/scenes.length+'%'
+ $('#back').hidden=n===0;$('#forward').textContent=n===scenes.length-1?'Restart':'Next'
  if(!reduce.matches)scenes[n].animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.15,.8,.25,1)'})
- if(n===3)requestAnimationFrame(draw)
- if(n===4)renderOrder()
  window.scrollTo(0,0);scenes[n].querySelector('h1,h2').focus({preventScroll:true})
 }
 all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))
@@ -79,7 +74,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   e.preventDefault();let dir=e.key==='ArrowRight'?1:-1
   if(e.target.closest('.thumbs')){pick(idx+dir);thumbs.children[idx].focus();return}
-  if(e.target.closest('.choices')){let i=(all('.choices button').indexOf(e.target)+4+dir)%4;choose(i+1);all('.choices button')[i].focus();return}
   advance(dir)
  }
 })
@@ -97,37 +91,4 @@ function turn(e){
 }
 function rest(){aim=10;area.style.setProperty('--tilt','12deg');step()}
 area.onpointermove=turn;area.onpointerdown=turn;area.onpointerleave=rest;area.onpointerup=e=>{if(e.pointerType==='touch')rest()};area.onpointercancel=rest
-$('.choices').innerHTML=plan.per.map((v,i)=>'<button aria-pressed="false">Friday '+(i+1)+'</button>').join('')
-$('#plot').innerHTML=plan.base.map((v,i)=>'<div class="column"><div class="bar" style="--base:'+v/2+'%"><span></span><i></i></div><small>Fri '+(i+1)+'</small></div>').join('')
-function choose(n){
- choice=n;all('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n-1)))
- $('#reset').hidden=!n;$('#confirm').disabled=!n
- $('#clue').textContent=!n?'The original plan stays in place until you pick a date.':n===1?'All four cafés take part from the start. Add 140 samples.':'Add '+plan.options[n].added+' samples for the new café. That’s '+(560-plan.options[n].total)+' fewer than if it joined on Friday 1.'
- $('#forward').disabled=page===3&&!n
- draw()
-}
-function draw(){
- const p=plan.options[choice],weekly=choice?p.weekly:plan.base
- $('#chart-caption').textContent=choice?'New café starts on Friday '+choice:'Original plan'
- $('#count').textContent=choice?p.total:plan.total
- $('#plot').setAttribute('aria-label',weekly.map((v,i)=>'Friday '+(i+1)+', '+v+' samples').join('. '))
- all('.bar').forEach((bar,i)=>{bar.style.setProperty('--pct',choice?p.extra[i]/weekly[i]:0);bar.style.setProperty('--more',((choice?p.extra[i]:0)/2)+'%');bar.querySelector('span').textContent=weekly[i];bar.querySelector('i').textContent=choice&&p.extra[i]?'+'+p.extra[i]:''})
-}
-all('.choices button').forEach((b,i)=>b.onclick=()=>choose(i+1))
-$('#reset').onclick=()=>choose(0)
-function renderOrder(){
- let p=plan.options[choice]
- $('#litres').textContent=p.total/20
- $('#reason').textContent=p.total+' samples at 50 ml each. The fourth café starts on Friday '+choice+'.'
- let row=(a,b,c,d)=>'<tr><th scope="row">'+a+'</th><td>'+b+'</td><td>'+c+'</td><td>'+d+'</td></tr>'
- $('tbody').innerHTML=plan.base.map((v,i)=>row('Friday '+(i+1),v,p.extra[i],p.weekly[i])).join('')
- $('tfoot').innerHTML=row('Total',plan.total,p.added,p.total)
- $('#explain').textContent=choice===1?'All four cafés follow the same schedule. Serve chilled, without ice.':(560-p.total)+' fewer samples than a Friday 1 start. That’s '+(560-p.total)/20+' litres less to pour.'
-}
-$('#print').onclick=()=>window.print()
-$('#save').onclick=()=>{
- let a=document.createElement('a'),p=plan.options[choice]
- a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('Tasting day,Samples\r\n'+p.weekly.map((v,i)=>'Friday '+(i+1)+','+v).join('\r\n'))
- a.download='Naranj-Friday-'+choice+'-'+p.total+'-samples.csv';document.body.appendChild(a);a.click();a.remove()
-}
-choose(0);$('#back').hidden=true
+$('#back').hidden=true

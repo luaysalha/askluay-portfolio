@@ -260,3 +260,18 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:385px){.attachment{font-size:.81em}.message{font-size:.97rem}#deck .mailactions a,#deck .mailactions button{font-size:.82rem}}
 @media print{.ask-nav,.steps,.mailactions,#viewer{display:none!important}}
+
+#delivery{grid-template-columns: .9fr 1.1fr;gap:6%}
+#delivery .copy em{color:var(--gold)}
+#delivery .primary{background:var(--cream);color:var(--ink);display:inline-flex}
+#delivery .sender img{background:#102bd6;padding:6px;border-radius:4px;box-sizing:content-box}
+#delivery .message{margin:0}
+.files{margin-top:1.35em}
+.files a{display:flex;align-items:center;gap:.8em;padding:.7em 0;border-top:1px solid #e3e5e9;font-weight:600;line-height:1.2}
+.files b{width:4.7em;flex:none;text-align:center;padding:.6em 0;border-radius:4px;font-size:.81em;background:#b03910;color:white}
+.files a:nth-child(2) b{background:#b7190f}
+.files a:last-child b{background:var(--ink)}
+.files a span{font-size:1.25em;margin-left:auto}
+.files a:hover{color:var(--red)}
+.files a:focus-visible{outline-color:var(--red)}
+@media(max-width:850px){#delivery{grid-template-columns:100%;gap:22px}#delivery .copy>p:not(.kicker),#delivery .copy .actions{display:none}#delivery .copy h2{margin-bottom:0}#delivery .thread{padding:1em}.files a{font-size:.92em}}
