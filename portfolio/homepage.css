@@ -408,7 +408,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .ask-flight {
   position:fixed; top:-80px; left:-80px; width:160px; height:160px; z-index:8;
   transform-origin:center; fill:var(--cream); paint-order:stroke fill;
+  transition:opacity .15s ease-out;
 }
+.ask-flight.resting {opacity:0;transition-duration:.32s;}
 @media (prefers-reduced-motion:no-preference) {
   .ask-art .is-away .ask-slot { visibility:visible; }
 }
@@ -468,3 +470,8 @@ body:has(.ask-nav.is-open,dialog[open]) :is(.flight-hit,.flight-line) {visibilit
 @media (prefers-reduced-motion:reduce), print {
   .flight-line,.flight-hit {display:none;}
 }
+
+/* The header links still open the dedicated pages. */
+.site-header #ask-links a.in-view::after {transform:scaleX(1) rotate(-3deg)}
+.site-header #ask-links a.in-view {color:var(--ask-sun)}
+.site-header:is([data-tone="light"],[data-tone="paper"]) #ask-links a.in-view {color:var(--ask-blue)}

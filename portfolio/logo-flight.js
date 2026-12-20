@@ -36,108 +36,176 @@
   burst.innerHTML='<i></i><i></i><i></i><i></i>';
   document.body.append(note,burst);
   const wall=document.querySelector('#social .feed-wall');
-  const scenes = [
-    ['film','.film-title','Can we fix it in post?'],
-    ['stuck','#social .feed-wall','Can we squeeze one more in?'],
-    ['drop','.postnl-images figure:nth-child(2)','Can it drop today?'],
-    ['big','.awards-photo','A little bigger?','A LITTLE bigger.'],
-    ['reels','#instagram .ig-heading','Just one more reel.'],
-    ['more','.archive-heading','Got any more examples?'],
-    ['mail','.contact-links a:first-child','Quick question…','14 attachments.']
-  ].map(([id,selector,line,reply])=>({id,node:document.querySelector(selector),line,reply}));
-  if(scenes.some(s=>!s.node)) return;
-
-  // Screen coordinates are the centre of the printed cursor. A down-facing
-  // cursor has its point about 74 artwork units below that centre.
-  let w,h,unit,origin,targets,dirty=true,frame=0,lastTime=0;
+  const header=document.querySelector('.site-header');
+  const hoverMedia=matchMedia('(any-hover:hover)');
+  const scenes=[];
+  function scene(id,selector,line,reply) {
+    const node=document.querySelector(selector);
+    if(node) scenes.push({id,node,line,reply});
+  }
+  scene('rope','.nar-screen video','I pulled a few strings.');
+  scene('watch','.nar-copy .solid','Got 21 seconds?');
+  scene('behind','.nar-copy a[href="naranj-behind-the-scenes.html"]','How did we do it?');
+  scene('drop','.postnl-images figure:nth-child(2)','Can it drop today?');
+  scene('disney','.handpick a[href$="/disney-nl.html"] > img','A little magic?');
+  scene('vue','.handpick .triplet','Pass the popcorn.');
+  scene('mouse','.handpick .try-mouse','Hey, that’s my ride!','Give it a spin.');
+  scene('services','#services .solid','What are we making?');
+  scene('big','.awards-photo','A little bigger?','A LITTLE bigger.');
+  scene('film','.film-title','Can we fix it in post?');
+  scene('stuck','#social .feed-wall','Can we squeeze one more in?');
+  scene('reels','#instagram .ig-heading','Just one more reel.');
+  scene('more','#archive-title','Got any more examples?');
+  scene('mail','.contact-links a[href="start-a-project.html"]','Your turn.','Tell me your idea.');
+  const cards=new Set(['disney','vue','mouse']);
+  // These names describe the artwork, never a section index. Missing or
+  // rearranged projects cannot disable the rest of the tour.
+  let w,h,unit,origin,targets=[],dirty=true,frame=0,lastTime=0;
   let pose,active,launch,impact=0,lastLine='';
-  let previousScroll=scrollY,lean=0;
+  let previousScroll=scrollY,lastScroll=0,lean=0,bar=0,archiveY=Infinity,avoid=[];
+  let hover=null,focus=null,restTimer;
   const tipDown=-143;
+  // The original SVG tip is (-44.5, -59) relative to its centre.
+  function point(x,y,turn,size) {
+    const a=turn*Math.PI/180;
+    return {x:x+size*(44.5*Math.cos(a)-59*Math.sin(a)),
+      y:y+size*(44.5*Math.sin(a)+59*Math.cos(a)),turn,size};
+  }
+  function beside(r,size,preferLeft=false){
+    const right=w-r.right>=size*151+14 && !(preferLeft && r.left>=size*151+14);
+    if(!right && r.left<size*151+14) return null;
+    return point(right?r.right+8:r.left-8,(r.top+r.bottom)/2,right?-42:117,size);
+  }
   function measure(){
     w=document.documentElement.clientWidth;
     h=innerHeight;
+    bar=header?.offsetHeight||0;
     unit=clamp(w*.051,39,76)/118;
     const narrow=w<=840;
     const scroll=scrollY;
     const rect=logo.parentElement.getBoundingClientRect();
     origin={id:'logo',x:rect.left+rect.width*856/1047,y:scroll+rect.top+rect.height*358.5/728,
       turn:0,size:rect.width/1047};
-    targets=scenes.map(scene=>{
+    archiveY=(document.querySelector('#archive')?.getBoundingClientRect().top??Infinity)+scroll;
+    avoid=[...document.querySelectorAll('.promise, .ask-controls, .nar-copy > *, #loop-control, .handpick h2, .handpick p, #services h2, #services a, .copy, .film-details, .ig-heading, .archive-heading > *, .site-end h2, .site-end p, .contact-links a, .ask-policies')].map(node=>{
+      const r=node.getBoundingClientRect();
+      return {left:r.left,right:r.right,top:r.top+scroll,bottom:r.bottom+scroll};
+    });
+    targets=[];
+    for(const scene of scenes){
       const r=scene.node.getBoundingClientRect();
-      let x=r.left+r.width*.5,y=r.top+scroll+r.height*.5,turn=0,size=unit;
+      if(!r.width || !r.height)continue;
+      let target;
+      const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
       switch(scene.id){
-        case 'film':
-          // The title has a small independent parallax translation.
-          y-=parseFloat(scene.node.style.getPropertyValue('--drift-y'))||0;
-          x=r.right+unit*51+14;
-          y+=r.height*.22;
-          turn=-9;
+        case 'rope':
+          target=point(r.left+r.width*.61,r.top+r.height*.46,-26,unit);
           break;
-        case 'stuck':
-          // Hit the actual seam of the two rotated columns.
-          size=unit*1.12;
-          turn=tipDown-8;
+        case 'watch':
+        case 'behind':
+          target=beside(r,unit*.68,!narrow && scene.id==='watch');
+          if(target){
+            const other=scene.node.parentElement.querySelector(scene.id==='watch'?'a:not(.solid)':'.solid')?.getBoundingClientRect();
+            const pad=target.size*71;
+            if(other && target.x+pad>other.left && target.x-pad<other.right &&
+               target.y+pad>other.top && target.y-pad<other.bottom)target=null;
+          }
+          break;
+        case 'services':
+        case 'mail':
+          target=beside(r,unit*.91);
+          break;
+        case 'disney':
+        case 'vue':
+        case 'mouse':
+          target=point(r.left+r.width*(scene.id==='mouse' ? .60 : .68),r.top+r.height*.44,-18,unit*.93);
           break;
         case 'drop':
-          size=Math.min(unit*1.14,r.width/155);
-          y-=clamp(w*.025,22.5,38)+size*74;
-          turn=tipDown;
+          target=point(cx,cy-clamp(w*.025,22.5,38),tipDown,Math.min(unit*1.14,r.width/155));
           break;
         case 'big':
-          x=r.left+r.width*.32;
-          y-=unit*51;
-          turn=27;
+          target=point(r.left+r.width*.32,cy,27,unit);
+          break;
+        case 'film':
+          target=beside(r,unit) || point(cx,r.top-8,tipDown,unit*.8);
+          target.y-=parseFloat(scene.node.style.getPropertyValue('--drift-y'))||0;
+          break;
+        case 'stuck':
+          target=point(cx,cy,tipDown-8,unit*1.12);
           break;
         case 'reels':
-          x=narrow ? r.right-47 : r.right-160;
-          y=scroll+r.bottom+(narrow?124:135);
-          size=unit*.86;
-          turn=-19;
+          target=point(r.right-r.width*.15,r.bottom+116,-19,unit*.86);
           break;
         case 'more':
-          x=narrow ? r.right-34 : r.left+r.width*.61;
-          turn=84;
-          break;
-        case 'mail':
-          x=narrow?r.right+60:r.left-unit*68-15;
-          turn=narrow?-27:106;
+          target=beside(r,unit*.82);
+          if(target){
+            const link=scene.node.parentElement.querySelector('a')?.getBoundingClientRect();
+            if(link && target.x+unit*65>link.left && target.y+unit*65>link.top)
+              target=point(cx,r.top-7,tipDown,unit*.8);
+          }
           break;
       }
-      return {...scene,x:clamp(x,32,w-32),y,turn,size};
-    });
+      if(!target)continue;
+      const manual=scene.id==='behind' || (!narrow && (scene.id==='watch' || (cards.has(scene.id) && scene.id!=='mouse')));
+      targets.push({...scene,...target,y:target.y+scroll,manual});
+    }
+    targets.sort((a,b)=>a.y-b.y);
     dirty=false;
   }
 
+  // Follow intent, not the physical pointer. Use the actual card bounds
+  // even when a preview, label or icon inside the link receives the event.
+  const selectable='.handpick > a, .nar-copy a, .nar-screen a, #services .service-list a, #services .solid, .archive-grid .work-card, .contact-links a';
+  function preferred(node,scroll){
+    if(!node || !node.isConnected)return null;
+    const item=targets.find(t=>node.contains(t.node));
+    if(item)return {...item,y:item.y-scroll};
+    if(node.closest('.nar-copy .client-links'))return null;
+    const art=node.querySelector('.art');
+    const label=node.querySelector('span:first-child');
+    let anchor;
+    if(art){
+      const r=art.getBoundingClientRect();
+      anchor=point(r.right-60,r.top+r.height*.47,-30,unit*.74);
+    }else if(node.closest('.service-list') && label){
+      const r=label.getBoundingClientRect(), end=node.getBoundingClientRect().right-34;
+      const size=Math.min(unit*.72,(end-r.right-10)/151);
+      if(size>.17)anchor=point(r.right+8,(r.top+r.bottom)/2,-47,size);
+    }else{
+      anchor=beside(node.getBoundingClientRect(),unit*.72);
+    }
+    return anchor && {...anchor,id:node,manual:true};
+  }
   function targetAt(scroll){
     if(scroll<12) return {...origin,y:origin.y-scroll};
-    const hero=targets.find(t=>t.id==="drop");
-    if(scroll>document.querySelector("#work").offsetTop-h*.6 && scroll<document.querySelector("#postnl").offsetTop-h*.6)return {id:"exit",x:w+90,y:h*.5,turn:0,size:unit};
-    const visible=targets.filter(t=>{
-      const y=t.y-scroll;
-      // Keep the current landing a bit longer when the user rocks the wheel.
-      const holding=t.id===active?.id;
-      return y > Math.min(holding ? 108 : 145,(holding ? .18 : .23)*h) &&
-        y < (holding ? .91 : .85)*h;
-    });
-    if(visible.length){
-      const chosen=visible.find(t=>t.id===active?.id)||visible[0];
-      return {...chosen,y:chosen.y-scroll};
+    const wanted=preferred(focus||hover,scroll);
+    if(wanted && wanted.y>bar+32 && wanted.y<h-32)return wanted;
+    // The nearest landing wins. Keep a little hysteresis to prevent
+    // repeated takeoffs when a scroll wheel rests between two scenes.
+    const centre=bar+(h-bar)*.48;
+    let best=null,score=Infinity;
+    for(const item of targets){
+      if(item.manual)continue;
+      const holding=item.id===active?.id;
+      let y=item.y-scroll;
+      if(item.id==='film')y+=parseFloat(item.node.style.getPropertyValue('--drift-y'))||0;
+      const margin=Math.max(32,item.size*82,(h-bar)*(holding ? .065 : .125));
+      if(y<bar+margin || y>h-margin)continue;
+      const distance=Math.abs(y-centre)-(holding?Math.min(76,h*.09):0);
+      if(distance<score){best={...item,y};score=distance;}
     }
-    const beforeFilm=hero.y-scroll>h*.83;
-    const inArchive=scroll>targets[5].y-h*.2;
+    if(best)return best;
+    if(scroll>archiveY-bar || w<540 && scroll>origin.y)
+      return {id:'exit',x:w+65,y:h*.51,turn:5,size:unit*.55};
+    const first=targets.find(t=>!t.manual);
+    const falling=first && scroll<first.y-h*.55;
     const drift=scroll/h;
-    // Once the first impact has settled, the cursor bobs at the edge until
-    // the next prop enters. Leave the long project grid clear for browsing.
-    return {
-      id:inArchive?'exit':beforeFilm?'fall':'float',
-      x:inArchive?w+90:beforeFilm?origin.x+(w-origin.x)*.26:w-unit*84-12,
-      y:beforeFilm?h*.74:h*(.46+.085*Math.sin(drift*4.5)),
-      turn:beforeFilm?tipDown+20:18+Math.sin(drift*4)*25,
-      size:unit*(beforeFilm?1:.76)
-    };
+    return {id:falling?'fall':'float',x:w-unit*62-9,
+      y:h*(.47+.085*Math.sin(drift*4.5)),
+      turn:falling?tipDown+20:18+Math.sin(drift*4)*25,size:unit*.68};
   }
   function clearEffects(){
-    wall.style.removeProperty('--wedge');
+    wall?.style.removeProperty('--wedge');
     burst.classList.remove('pop');
     note.classList.remove('say');
     lastLine='';
@@ -146,14 +214,15 @@
     clearEffects();
     const from={...pose},dx=next.x-from.x,dy=next.y-from.y;
     const distance=Math.hypot(dx,dy);
-    const duration=next.id==='logo'?310:clamp(280+distance*.38,320,640);
+    const rapid=next.manual || next.id==='exit' || active?.manual || Math.abs(lean)>.75;
+    const duration=next.id==='logo'?310:rapid?clamp(135+distance*.17,145,320):clamp(220+distance*.36,260,540);
     const release=active?.id==='stuck';
     // Constant acceleration between release and collision. The first fall
     // starts from rest. Pulling free of the cards gives an extra upward kick.
-    const gravity=release?Math.max(225,h*.33):next.id==='fall'?Math.max(1,dy)*.5:
+    const gravity=rapid?Math.min(distance*.13,48):release?Math.max(225,h*.33):next.id==='fall'?Math.max(1,dy)*.5:
       clamp(distance*.36,60,h*.26);
     const delta=((next.turn-from.turn)%360+540)%360-180;
-    const spin=next.id==='drop'||next.id==='fall'?360:release?-360:0;
+    const spin=rapid?0:next.id==='drop' && distance>240?360:release?-360:0;
     launch={from,now,duration,gravity,rotation:delta+spin,release};
     impact=0;
     active=next;
@@ -204,7 +273,7 @@
     const floating=id==='float'||id==='reels'||id==='fall';
     const stuck=id==='stuck';
     const amount=id==='drop'?95:id==='fall'?68:id==='big'?28:23;
-    const jump=stuck?0:bounce(age,Math.min(amount,unit*158));
+    const jump=stuck||active.manual?0:bounce(age,Math.min(amount,unit*158,Math.max(0,active.y-bar-35)));
     const fade=1-smooth((age-5100)/1300);
     const tilt=floating?Math.sin(3.2*wave)*8*fade:0;
     const bob=floating?smooth((age-450)/430)*Math.sin(3.2*wave)*9*fade:0;
@@ -220,8 +289,8 @@
     };
     if(stuck)wall.style.setProperty('--wedge',(unit*(20+ring*14+Math.abs(tug)*6+Math.abs(lean)*9)).toFixed(2)+'px');
     if(active.line && age<410){
-      const y=active.y+active.size*(id==='drop'?74:48);
-      burst.style.transform='translate3d('+active.x+'px,'+y+'px,0) scale('+clamp(unit*2,.68,1.3)+')';
+      const tip=point(active.x,active.y,active.turn,-active.size);
+      burst.style.transform='translate3d('+tip.x+'px,'+tip.y+'px,0) rotate('+(active.turn-tipDown)+'deg) scale('+clamp(unit*2,.68,1.3)+')';
     }
     const line=age>1450 && active.reply ? active.reply : active.line;
     if(line && age>210 && age<3550){
@@ -237,24 +306,38 @@
       note.classList.remove('say');
       lastLine='';
     }
-    return Math.abs(lean)>.005 || age<3800 || (floating||stuck) && age<6500 ||
-      id==='float' && Math.abs(pose.y-active.y)>10;
+    return Math.abs(lean)>.005 || age<(floating||stuck?6500:active.line?4500:1250) ||
+      id==='float' && Math.hypot(pose.x-active.x,pose.y-active.y)>.6;
   }
 
   function positionLine(){
     const width=note.offsetWidth,height=note.offsetHeight;
-    const left=clamp(pose.x-(pose.x>w*.58 ? .72 : .28)*width,12,w-width-12);
-    const above=pose.y-pose.size*86-height-8;
-    const below=above<(w<=760?72:84) || (active.id==='mail' && w<=840);
-    const y=below?pose.y+pose.size*86+6:above;
-    note.classList.toggle('below',below);
-    note.style.setProperty('--point',clamp(pose.x-left,17,width-17)+'px');
-    note.style.translate=left+'px '+y+'px';
-    note.style.rotate=(left<pose.x-width/2?3:-3)+'deg';
+    const pad=pose.size*86+12;
+    const offset=scrollY;
+    // Prefer open space above the pointer, then try the opposite side.
+    // Drop the joke altogether if it would obscure a link or a headline.
+    for(const below of [false,true]){
+      const y=below?pose.y+pad:pose.y-pad-height;
+      if(y<bar+8 || y+height>h-9)continue;
+      for(const ratio of [.5,.86,.14]){
+        const left=clamp(pose.x-ratio*width,12,w-width-12);
+        if(avoid.some(r=>left<r.right+6 && left+width>r.left-6 &&
+          y+offset<r.bottom+10 && y+height+offset>r.top-10))continue;
+        note.classList.toggle('below',below);
+        note.style.setProperty('--point',clamp(pose.x-left,17,width-17)+'px');
+        note.style.translate=left+'px '+y+'px';
+        note.style.rotate=(left<pose.x-width/2?3:-3)+'deg';
+        note.style.visibility='visible';
+        return;
+      }
+    }
+    note.style.visibility='hidden';
   }
-  function draw(scroll){
+  function draw(scroll,now){
     const squeeze=pose.squash||0;
     flight.style.visibility='visible';
+    const resting=!launch && now-Math.max(impact,lastScroll)>4000 && !(hover||focus);
+    flight.classList.toggle('resting',Boolean(resting || active.id==='exit'));
     flight.style.strokeWidth=String(9*smooth(scroll/80));
     flight.style.transform='translate3d('+pose.x+'px,'+pose.y+'px,0) scale('+
       (1+squeeze)+','+(1-squeeze)+') rotate('+pose.turn+'deg) scale('+pose.size+')';
@@ -270,6 +353,8 @@
     if(reduced.matches||document.hidden){reset();return;}
     if(dirty)measure();
     const scroll=Math.max(0,scrollY);
+    const step=scroll-previousScroll;
+    if(step){hover=null;lastScroll=now;}
     lean=clamp(lean*Math.exp(-clamp(now-lastTime,0,500)/125)+(scroll-previousScroll)/190,-1,1);
     previousScroll=scroll;
     const next=targetAt(scroll);
@@ -283,16 +368,45 @@
       // A deep link should enter in place, never fly through skipped work.
       pose=scroll<h*.52?{...origin,y:origin.y-Math.min(scroll,24)}:{...next,y:next.y-42};
     }
-    if(active?.id!==next.id)start(next,now);
+    if(active?.id!==next.id){
+      if(active?.id==='exit' || Math.abs(step)>h*.8 || (flight.classList.contains('resting') && next.id!=='logo')){
+        // Re-enter near the actual destination after a jump or deep link.
+        pose={...next,y:next.y-34};
+      }
+      start(next,now);
+    }
     else active=next;
     if(launch) airborne(now);
     if(!launch && next.id==='logo'){reset();return;}
     const moving=launch||settle(now,dt);
-    draw(scroll);
+    draw(scroll,now);
     if(moving)queue();
+    else if(!flight.classList.contains('resting') && !hover && !focus){
+      clearTimeout(restTimer);
+      restTimer=setTimeout(queue,Math.max(20,4020+Math.max(impact,lastScroll)-now));
+    }
   }
   function queue(){if(!frame)frame=requestAnimationFrame(paint);}
   function resize(){dirty=true;queue();}
+  function setHover(next){
+    if(hover===next)return;
+    hover=next;
+    queue();
+  }
+  document.addEventListener('pointermove',e=>{
+    if(!hoverMedia.matches || e.pointerType==='touch' || reduced.matches)return;
+    if(focus){focus=null;queue();}
+    setHover(e.target.closest(selectable));
+  },{passive:true});
+  document.addEventListener('pointerout',e=>{
+    if(!e.relatedTarget || !hover?.contains(e.relatedTarget))setHover(null);
+  });
+  document.addEventListener('focusin',e=>{
+    hover=null;
+    focus=e.target.matches(':focus-visible')?e.target.closest(selectable):null;
+    queue();
+  });
+  document.addEventListener('focusout',()=>{focus=null;queue();});
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',resize);
   addEventListener('pageshow',resize);

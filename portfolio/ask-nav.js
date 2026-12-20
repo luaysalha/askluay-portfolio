@@ -30,8 +30,8 @@
   });
   window.addEventListener('pageshow', () => setOpen(false));
 
-  const sections = [...menu.querySelectorAll('a[href^="#"]')].map(link => ({
-    link, section: document.getElementById(link.hash.slice(1))
+  const sections = [...menu.querySelectorAll('a[href^="#"],a[data-section]')].map(link => ({
+    link, section: document.getElementById(link.dataset.section || link.hash.slice(1))
   })).filter(item => item.section);
   if (!sections.length) return;
   let previous, scheduled;
@@ -39,17 +39,23 @@
     scheduled = false;
     const point = innerHeight * 0.35;
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-    const current = atEnd ? sections.at(-1) : sections.find(({section}) => {
+    const containsPoint = ({section}) => {
       const box = section.getBoundingClientRect();
-      // On the homepage Work covers the film, the featured cases and the archive.
-      if (header.classList.contains('site-header') && section.id === 'work') {
-        return box.top <= point && document.querySelector('.site-end').getBoundingClientRect().top > point;
-      }
       return box.top <= point && box.bottom > point;
-    });
+    };
+    // Specific sections take precedence over the wider Work range.
+    let current = atEnd ? sections.at(-1) : sections.find(containsPoint);
+    if(!current && header.classList.contains('site-header')){
+      const work=sections.find(({section})=>section.id==='work');
+      const footer=document.querySelector('.site-end');
+      if(work && work.section.getBoundingClientRect().top<=point &&
+         (!footer || footer.getBoundingClientRect().top>point))current=work;
+    }
     if (current !== previous) {
       previous?.link.removeAttribute('aria-current');
-      current?.link.setAttribute('aria-current','location');
+      previous?.link.classList.remove('in-view');
+      if(current?.link.dataset.section)current.link.classList.add('in-view');
+      else current?.link.setAttribute('aria-current','location');
       previous = current;
     }
   }
