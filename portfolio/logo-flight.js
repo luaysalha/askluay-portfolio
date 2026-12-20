@@ -110,7 +110,8 @@
 
   function targetAt(scroll){
     if(scroll<12) return {...origin,y:origin.y-scroll};
-    const hero=targets[0];
+    const hero=targets.find(t=>t.id==="drop");
+    if(scroll>document.querySelector("#work").offsetTop-h*.6 && scroll<document.querySelector("#postnl").offsetTop-h*.6)return {id:"exit",x:w+90,y:h*.5,turn:0,size:unit};
     const visible=targets.filter(t=>{
       const y=t.y-scroll;
       // Keep the current landing a bit longer when the user rocks the wheel.

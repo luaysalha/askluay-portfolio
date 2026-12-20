@@ -7,7 +7,9 @@ const clip = document.querySelector('dialog[aria-labelledby="clip-title"]');
     const compactLayout = matchMedia('(max-width: 840px)');
     const pageHeader = document.querySelector('.site-header');
     const stages = [...document.querySelectorAll('[data-stage]')];
-    const [film, social, postnl, awards] = stages;
+    const film=document.querySelector('#film'), social=document.querySelector('#social'), postnl=document.querySelector('#postnl'), awards=document.querySelector('#awards');
+    const filmIndex=stages.indexOf(film);
+    const layerIndices=[social,postnl,awards].map(node=>stages.indexOf(node));
     const filmMedia = film.querySelector('.film-media');
     const filmTitle = film.querySelector('.film-title');
     const filmDetails = film.querySelector('.film-details');
@@ -74,7 +76,7 @@ const clip = document.querySelector('dialog[aria-labelledby="clip-title"]');
       if (pageHeader.dataset.tone !== tone) pageHeader.dataset.tone = tone;
       if (motionPreference.matches) return;
 
-      const filmTravel = Math.min(Math.max(0, scroll - geometry[0].top), geometry[0].height);
+      const filmTravel = Math.min(Math.max(0, scroll - geometry[filmIndex].top), geometry[filmIndex].height);
       shift(filmMedia, filmTravel * .32);
       shift(filmTitle, filmTravel * .12);
       shift(filmDetails, filmTravel * .035);
@@ -83,7 +85,7 @@ const clip = document.querySelector('dialog[aria-labelledby="clip-title"]');
       let settling = false;
       const driftIntensity = compactLayout.matches ? .63 : 1;
       transitions.forEach((layers, index) => {
-        const entry = 1 - (geometry[index + 1].top - scroll) / viewport;
+        const entry = 1 - (geometry[layerIndices[index]].top - scroll) / viewport;
         layers.forEach(item => {
           const goal = item.target(entry);
           goal.y *= driftIntensity;
@@ -183,4 +185,22 @@ addEventListener('hashchange', openLegacySectionFromHash);
     if (event.clientX < rect.left || event.clientX > rect.right ||
         event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
   });
+}
+
+// Only load the short teaser near the viewport. The full films have their own pages.
+{
+ const v=document.querySelector('.nar-screen video'),control=document.querySelector('#loop-control');
+ let stopped=false,visible=false;
+ function update(){
+   if(stopped||motionPreference.matches||!visible||document.hidden){v.pause();return}
+   v.muted=true;v.loop=true;v.play().catch(()=>{});
+ }
+ v.onplay=()=>{control.hidden=false;control.textContent='Pause preview'};
+ v.onpause=()=>{control.textContent='Play preview'};
+ control.onclick=()=>{stopped=!v.paused;update()};
+ if('IntersectionObserver' in window&&!navigator.connection?.saveData){
+   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()},{threshold:.2}).observe(v);
+   motionPreference.addEventListener('change',()=>{control.hidden=motionPreference.matches;update()});
+   document.addEventListener('visibilitychange',update);
+ }
 }
