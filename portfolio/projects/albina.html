@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Albina Snacks · Packaging design | Luay Salha</title>
 <link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/projects/albina.html"><link rel="icon" href="../ask-icon.png"><link rel="preload" as="image" href="../assets/albina/t0.webp">
-<meta name="description" content="Explore Luay Salha’s packaging for Albina Snacks. Rotate a snack cup, run KingPop labels through a virtual press and try the Classic filling line."><meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/albina/range.webp">
+<meta name="description" content="Packaging design for Albina Snacks by Luay Salha, from cup labels and KingPop print artwork to interactive 3D mockups and a personal film concept."><meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/albina/range.webp">
 <meta name="theme-color" content="#102bd6">
 <link rel="stylesheet" href="../project-story.css?v=actions-2026">
 <link rel="stylesheet" href="../ask-nav.css?v=2"><script defer src="../ask-nav.js?v=1"></script>
@@ -32,8 +32,8 @@ canvas,#still{display:block;filter:drop-shadow(3px 14px 10px #38201820)}
 #pc button,#pickbar button{background:transparent;color:inherit;padding:9px 13px;border:1px solid}
 #pc button{font-size:14px}#pickbar button{font-size:23px;line-height:1}
 #openCup:hover,#unroll:hover,#pour:hover,#pc button:hover{background:var(--ask-sun);color:var(--ask-blue)}
-#extra{display:flex;align-items:center;justify-content:space-between;gap:4vw;padding:3vw var(--pad);border-top:1px solid #102bd633}
-#extra p{max-width:59ch}#extra details{max-width:45%}summary{font-weight:620;text-decoration:underline;text-underline-offset:.2em}
+
+summary{font-weight:620;text-decoration:underline;text-underline-offset:.2em}
 #sheets,#shipping{background:var(--ask-sun);padding:5vw 0;overflow:clip}
 #sheets p{padding:0 6vw}
 #stack{position:relative;height:min(83vh,62vw);margin:3vw 0 1vw;isolation:isolate;touch-action:pan-y;user-select:none}
@@ -60,7 +60,7 @@ canvas,#still{display:block;filter:drop-shadow(3px 14px 10px #38201820)}
 #hero .pitch,#choices{display:none}.case-actions{justify-content:center;margin:10px 0;gap:15px}
 .case-action{font-size:15px;min-height:40px;padding:10px 15px}
 #stage{height:min(49svh,107vw)}#hint{font-size:13px;margin:6px 12px}
-#extra{display:block;padding:28px var(--pad)}#extra details{max-width:100%;margin-top:16px}
+
 #stack{height:95vw;margin:7vw auto 5vw}#sheets,#shipping{padding:38px 0}#shipping small{padding:0 7vw}
 main h2{font-size:clamp(42px,10vw,74px)}
 #pstage,#bench{height:min(58svh,115vw)}#dose{gap:6px;font-size:14px}#dose .meter{width:14%}
@@ -69,6 +69,32 @@ main h2{font-size:clamp(42px,10vw,74px)}
 @media(max-height:650px){#hero .pitch,#hero .overline{display:none}#stage{height:46svh}#hero h1{font-size:7svh}}
 @media(max-height:510px){#hero{grid-template-columns:42% 55%;gap:3%;padding-inline:3vw}#hero .share-row,#hint,#choices{display:none}#stage{height:48svh}#hero h1{font-size:8svh}}
 @media(prefers-reduced-motion:reduce){#stack button{transition:none}}
+#art,#brief{padding:clamp(48px,6vw,96px) var(--pad)}
+#art{border-top:1px solid #102bd633}
+.copy{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.copy h2{font-size:clamp(52px,6.6vw,114px);margin-bottom:0}
+.copy p,#sheets p{font-size:clamp(18px,1.66vw,26px);line-height:1.32;max-width:48ch}
+.copy p+p{margin-top:1em}
+#sheets p{margin:auto;max-width:58ch}
+#brief a,.skip{display:inline-block;margin-top:1.35em}
+.skip{font-weight:620;font-size:16px}
+#mixes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:clamp(28px,4vw,60px) auto 22px}
+#mixes button,#zoom button{font-size:clamp(15px,1.22vw,20px);padding:11px 16px;min-height:44px;background:transparent;border-radius:32px;border:1px solid #102bd655;font-weight:600;display:flex;gap:8px;align-items:center}
+#mixes button:hover{border-color:currentColor}
+#mixes button[aria-pressed=true],#zoom button{background:var(--ask-blue);color:var(--ask-cream)}
+#mixes span{height:13px;width:13px;border-radius:50%;border:1px solid #ffffff88}
+#enlarge{display:block;width:100%;padding:0;background:none;border:0;cursor:zoom-in}
+#labelArt{width:100%;height:auto}
+#art figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;font-size:clamp(14px,1.24vw,18px)}
+#zoom{width:96vw;max-width:none;padding:14px;border:0;background:var(--ask-cream);color:var(--ask-blue)}
+#zoom::backdrop{background:#121237bc}
+#zoom button{margin:0 0 12px auto}
+#zoom div{overflow:auto;overscroll-behavior:contain}
+#zoom img{height:min(68svh,615px);max-width:none;width:auto}
+body:has(#zoom[open]){overflow:hidden}
+#popfilm p+p{font-size:clamp(18px,1.55vw,25px);color:var(--ask-sun);line-height:1.3}
+@media(max-width:800px){.copy{grid-template-columns:100%;gap:22px}#mixes{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mixes button{font-size:clamp(12px,3.55vw,16px);padding:8px;gap:5px}#mixes span{flex:none;width:10px;height:10px}#art figcaption{font-size:13px}.skip{margin-top:9px;font-size:14px}#sheets p{padding:0 5vw}}
+@media(max-height:700px){.skip{display:none}}
 </style></head><body id="top">
   <header class="ask-nav case-nav">
     <div class="ask-identity"><a href="../" aria-label="Ask Luay home"><img src="../ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
@@ -80,20 +106,30 @@ main h2{font-size:clamp(42px,10vw,74px)}
       <a href="../services.html">Services</a><a href="../start-a-project.html?service=product">Start a project ↗</a>
     </nav>
   </header>
-<main><div id=journey><section id=hero class="live"><div><p class="overline">ASK LUAY &nbsp; / &nbsp; PACKAGING DESIGN</p><h1>Albina <br><em>Snacks.</em></h1>
-<p class="pitch">I designed six snack cups for Albina. Scroll through the flavours, turn a cup around or lift the lid.</p><div class="case-actions">
-          <a class="case-action" href="#popfilm" id="watch"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M1 1L14 8 1 15Z"/></svg>Watch the film</a>
+<main><div id=journey><section id=hero class="live"><div><p class="overline">ASK LUAY &nbsp; / &nbsp; PACKAGING &amp; 3D</p><h1>Albina <br><em>Snacks.</em></h1>
+<p class="pitch">For Albina Snacks, I designed the packaging for six nut mixes and four KingPop flavours. Here’s how I took the designs from flat artwork to 3D mockups.</p><div class="case-actions">
+          <a class="case-action" href="#popfilm" id="watch"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M1 1L14 8 1 15Z"/></svg>Watch my concept</a>
           <div class="share-row"><button type="button" class="share-btn" data-share>Share project</button><span class="share-status" role="status" aria-live="polite"></span></div>
         </div>
-<div id=choices aria-hidden=true></div>
-</div><article id=theatre><b id=name data-step="01 / 06">Hot Mix</b><div id=stage tabindex="0" role="group" aria-label="Rotate the cup with the arrow keys. Home resets the view. Enter opens the lid."><img id="still" fetchpriority="high" src="../assets/albina/hero.webp" alt="Albina Hot Mix"><span id="grip"></span></div><div id=controls><button id=openCup>Open the lid</button></div><div id=hint>Drag to rotate · Pull down to see the lid · Scroll for flavours</div></article></section></div><div id=extra><p id=brand><a href="https://albinasnacks.se/en/about-us/" target="_blank" rel="noopener">Albina’s story</a> began in 1997. In 2003 the company opened its own roasting facility. Today it pairs carefully sourced nuts with distinctive seasonings and packaging designed around each mix.</p><details id=art><summary>Inspect the flat artwork</summary><img loading="lazy" id=flat alt="Cup artwork"></details></div>
-<section id="sheets"><small>KingPop &nbsp; / &nbsp; Original printer’s proofs</small><h2>Pick your print.</h2><p>Swipe through the proofs. Tap the centre sheet to see it in print.</p><div id="stack"></div><div id="pickbar"><button id="prevSheet" aria-label="Previous proof">←</button><b id="chosen" aria-live="polite"></b><button id="nextSheet" aria-label="Next proof">→</button></div><a id="sendSheet" href="#press">Unwrap this design ↓</a></section>
-<section id="press"><div class="intro"><small>KingPop &nbsp; / &nbsp; 85 g</small><h2 id="job"></h2><p>Tap the tube to unwrap the artwork. Watch it run through the press and roll back into shape.</p><small id="step"></small></div>
+<a class="skip" href="#art">See the label designs ↓</a><div id=choices aria-hidden=true></div>
+</div><article id=theatre><b id=name data-step="01 / 06">Hot Mix</b><div id=stage tabindex="0" role="group" aria-label="Rotate the cup with the arrow keys. Home resets the view. Enter opens the lid."><img id="still" fetchpriority="high" src="../assets/albina/hero.webp" alt="Albina Hot Mix"><span id="grip"></span></div><div id=controls><button id=openCup>Open the lid</button></div><div id=hint>Drag to rotate · Pull down to see the lid · Scroll for flavours</div></article></section></div><section id="art" aria-labelledby="range-title">
+<div class="copy"><div><small>01 &nbsp; / &nbsp; Packaging design for Albina Snacks</small>
+<h2 id="range-title">Six mixes.<br>One shelf.</h2></div>
+<div><p>How do you spot your favourite mix from across the aisle? For <a href="https://albinasnacks.se/en/albina-swenacks/">Albina Snacks</a>, I gave each cup its own colour and kept the gold logo and flavour name in the same place across all six designs.</p>
+<p>The tricky part was the curve. I centred the name between the ingredients so you can read it straight on. Turn the cup and you’ll find the product information, nutrition panel and barcode.</p></div></div>
+<div id="mixes" role="group" aria-label="Choose a cup label"><button type="button" aria-pressed="true" data-wrap="0"><span style="background:#aa261d"></span>Hot Mix</button><button type="button" aria-pressed="false" data-wrap="3"><span style="background:#167350"></span>Sweet & Salty Mix</button><button type="button" aria-pressed="false" data-wrap="4"><span style="background:#ad002f"></span>Samurai Mix</button><button type="button" aria-pressed="false" data-wrap="5"><span style="background:#b01a98"></span>Salted Nut Mix</button><button type="button" aria-pressed="false" data-wrap="6"><span style="background:#11536a"></span>Medelhavs Mix</button><button type="button" aria-pressed="false" data-wrap="7"><span style="background:#d04224"></span>Chilinuts</button></div>
+<figure><button id="enlarge" aria-label="Enlarge the selected label"><img id="labelArt" src="../assets/albina/t0.webp" width="2048" height="616" alt="Hot Mix full wrap"></button>
+<figcaption><strong aria-live="polite" id="mixName">Hot Mix</strong><span>Full wrap · Tap to zoom ↗</span></figcaption></figure>
+<dialog id="zoom"><form method="dialog"><button autofocus>Close ×</button></form><div tabindex="0"><img alt=""></div></dialog>
+</section>
+<section id="sheets"><small>02 &nbsp; / &nbsp; KingPop print artwork</small><h2>Pick your print.</h2><p>For KingPop, I carried the flavour colours from the popcorn tubes onto the shipping carton. Pick one of my four printer’s proofs to see how the flat artwork fits the tube.</p><div id="stack"></div><div id="pickbar"><button id="prevSheet" aria-label="Previous proof">←</button><b id="chosen" aria-live="polite"></b><button id="nextSheet" aria-label="Next proof">→</button></div><a id="sendSheet" href="#press">Unwrap this design ↓</a></section>
+<section id="press"><div class="intro"><small>KingPop &nbsp; / &nbsp; 85 g</small><h2 id="job"></h2><p>I built this 3D mockup to check where the logo lands when the label wraps around the tube. Tap it to see a simulation of the four CMYK print passes.</p><small id="step"></small></div>
 <div id="machine"><div id="bench" role="button" tabindex="0" aria-label="Unwrap the tube and run the press"></div><button id="unroll">Break it apart</button></div></section>
 <section id="shipping"><small>KingPop &nbsp; / &nbsp; Shipping carton &nbsp; / &nbsp; 440 × 295 × 240 mm</small><div id="carton" role="button" tabindex="0" aria-label="Open or close the shipping carton"><img loading="lazy" src="../assets/albina/box.webp" alt="KingPop carton layout"></div><span id="foldHint">Tap to open</span></section>
-<section id=archive><div><small>Albina Classic &nbsp; / &nbsp; 70 g</small><h2>Fill it.<br>Seal it.</h2><p>Watch the mix settle behind the clear window. The top seam closes after the last piece lands.</p><p class="caption">The 80 mm front panel comes from the original 180 mm layout. The window and filling are simulated. The blank back panels follow the artwork draft.</p><details><summary>View the original dieline</summary><img loading="lazy" src="../assets/albina/dieline.webp" alt="180 mm square print layout showing fold and seal positions"></details></div>
+<section id=archive><div><small>03 &nbsp; / &nbsp; Albina Classic · 70 g</small><h2>Fill it.<br>Seal it.</h2><p>For Classic, I made the nuts part of the design. A curved window lets you see the mix through the purple pouch.</p><p class="caption">I used the 180 mm print layout to model the folds and the 80 mm front panel. Try the filling simulation to see how much of the mix shows through the window.</p><details><summary>View the original dieline</summary><img loading="lazy" src="../assets/albina/dieline.webp" alt="180 mm square print layout showing fold and seal positions"></details></div>
 <article style="--color:#490959"><b id=packtitle>Classic · 70 g</b><div id=pstage></div><div id="dose"><span id="seal"></span><span class="meter"><i id="bar"></i></span><b id="mass">0 g</b><button id="pour">▶ Fill pouch</button></div><div id=pc><button id=pfront>Front</button><button id=pside>Side</button><button id=pback>Back</button><button id=pspin>↻ Spin</button></div><div id=phint>Drag to rotate · Simulated filling line</div></article></section>
-<section class="story" id="popfilm"><div><small>KingPop &nbsp; / &nbsp; Social film &nbsp; / &nbsp; 15 s</small><h2>Pick your<br>pop.</h2><p>Four suits. Four popcorn heads. One group portrait that gets out of hand.</p><p>Each suit takes its colour from one of the four labels. The final frame brings the original designs back together.</p><small>Packaging by Luay Salha · Concept film made with Google Flow and Gemini</small></div><video controls playsinline preload="none" width="720" height="1280" poster="../assets/albina/popcast.webp" src="../assets/albina/kingpop.mp4"></video></section></main><footer class="ask-end">
+<section class="story" id="popfilm"><div><small>04 &nbsp; / &nbsp; Unreleased ad concept · 15 s</small><h2>Pick your<br>pop.</h2><p>What if the flavours could jump off the shelf? I turned the four KingPop colours into suits, gave each dancer a popcorn head and let one crunch break up the group portrait.</p><p>This is my own concept for KingPop. It has never run as an Albina Snacks ad.</p><small>Concept and creative direction by Luay Salha · Made with Google Flow and Gemini</small></div><video controls playsinline preload="none" width="720" height="1280" poster="../assets/albina/popcast.webp" src="../assets/albina/kingpop.mp4"></video></section>
+<section id="brief" class="copy"><h2>Launching a<br>new flavour?</h2><div><p>Send me your product, pack format and launch date. I can develop the visual idea, prepare the artwork for your printer and turn the finished design into 3D mockups and a short launch film.</p><a class="case-action" href="../start-a-project.html?service=other">Tell me about your product ↗</a></div></section></main><footer class="ask-end">
     <a class="ask-next" href="naranj.html">
       <span><small>Next project</small><strong>Naranj <span aria-hidden="true">→</span></strong></span>
       <img src="../cyclist.svg" alt="" loading="lazy" width="172" height="136">
@@ -105,8 +141,23 @@ main h2{font-size:clamp(42px,10vw,74px)}
     </nav>
   </footer>
   <script src="../share.js?v=1" defer></script>
-<script>const foodImage="../assets/albina/roast.webp",proofFiles=["../assets/albina/k0.webp", "../assets/albina/k1.webp", "../assets/albina/k2.webp", "../assets/albina/k3.webp"],pouchSrc="../assets/albina/classic.webp",imgs=["../assets/albina/t0.webp", "../assets/albina/t3.webp", "../assets/albina/t4.webp", "../assets/albina/t5.webp", "../assets/albina/t6.webp", "../assets/albina/t7.webp"],cap="../assets/albina/top.webp";</script><link rel="preload" href="../assets/albina/app.js" as="script"><script>
+<script>const foodImage="../assets/albina/roast.webp",proofFiles=["../assets/albina/k0.webp", "../assets/albina/k1.webp", "../assets/albina/k2.webp", "../assets/albina/k3.webp"],pouchSrc="../assets/albina/classic.webp",imgs=["../assets/albina/t0.webp", "../assets/albina/t3.webp", "../assets/albina/t4.webp", "../assets/albina/t5.webp", "../assets/albina/t6.webp", "../assets/albina/t7.webp"],cap="../assets/albina/top.webp";</script><link rel="preload" href="../assets/albina/app.js?v=wrap2" as="script"><script>
 const introStill=document.querySelector('#still')
-function boot(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const app=document.createElement('script');app.src='../assets/albina/app.js';document.body.appendChild(app)}))}
+function boot(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const app=document.createElement('script');app.src='../assets/albina/app.js?v=wrap2';document.body.appendChild(app)}))}
 introStill.decode().then(boot,boot)
+</script><script>(()=>{
+const art=document.querySelector('#labelArt'),zoom=document.querySelector('#zoom'),big=zoom.querySelector('img'),mixes=document.querySelectorAll('#mixes button')
+for(const button of mixes)button.onclick=()=>{
+ for(const b of mixes)b.setAttribute('aria-pressed',String(b===button))
+ art.src='../assets/albina/t'+button.dataset.wrap+'.webp'
+ art.alt=button.textContent+' full wrap'
+ document.querySelector('#mixName').textContent=button.textContent
+}
+document.querySelector('#enlarge').onclick=()=>{
+ big.src=art.src;big.alt=art.alt;zoom.showModal()
+ const track=big.parentNode
+ big.decode().then(()=>{track.scrollLeft=(track.scrollWidth-track.clientWidth)/2}).catch(()=>{})
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+})()
 </script></body></html>
