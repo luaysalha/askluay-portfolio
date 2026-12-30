@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/projects/room-for-an-idea.html">
 <meta name="description" content="Explore a 3D hotel room by Luay Salha. Walk inside, try the lights and compare the time and cost of building an interactive prototype.">
 <meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/room/room-night.jpg"><link rel="icon" href="../ask-icon.png"><title>Room for an idea. · Ask Luay</title><link rel="stylesheet" href="../ask-nav.css?v=2"><script defer src="../ask-nav.js?v=2"></script>
-<style>
+<link rel="stylesheet" href="../flight.css?v=1"><script defer src="../logo-flight.js?v=5"></script><style>
 *{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{font:480 18px/1.35 AskNav,sans-serif;background:var(--ask-cream);color:var(--ask-blue)}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none}html{scroll-padding-top:var(--ask-bar)}
 .intro,.story{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:6vw;padding:clamp(38px,5vw,86px) max(5vw,(100vw - 1380px)/2)}
 .tag{font-size:clamp(14px,1.15vw,19px);font-weight:620;letter-spacing:-.02em}
@@ -27,7 +27,7 @@ dialog{background:var(--ask-blue);color:white;border:0;padding:0;width:100%;max-
 #gear svg{display:block;width:100%;height:clamp(100px,12vw,190px);color:var(--ask-blue);stroke:currentColor;fill:none;stroke-width:3.3;stroke-linejoin:round;stroke-linecap:round;margin:18px 0 24px;background:#ffe8c7;border-radius:4px}#gear .cols div+div svg{background:var(--ask-sun)}#gear .tag{font-size:clamp(13px,1.1vw,18px);font-weight:720}dl{margin:0}dt{font-weight:750;margin:20px 0 4px}dd{margin:0;max-width:42ch;font-size:clamp(18px,1.5vw,25px);line-height:1.26}#gear .note{font-size:16px;max-width:none;border-top:1px solid;padding-top:18px;margin-top:34px}.pitchbox{background:var(--ask-blue);color:var(--ask-cream)}
 #budget{background:#e8e8f7}#budget h2{margin:.25em 0}#budget .scope{max-width:62ch;margin-bottom:38px}#budget .cols p{font-size:clamp(16px,1.5vw,24px)}#budget strong{display:block;font-size:clamp(30px,4.35vw,76px);letter-spacing:-.055em;line-height:1.2;margin:16px 0 6px}#budget i{display:block;background:var(--ask-blue);height:15px;margin-top:18px}#budget .cols div+div i{width:50%}#budget label{display:flex;justify-content:space-between;align-items:center;margin-top:38px;font-weight:680;gap:12px}#budget output{background:var(--ask-sun);padding:4px 12px;white-space:nowrap}#rate{width:100%;margin:12px 0;accent-color:var(--ask-blue);height:32px;cursor:pointer}#budget summary{cursor:pointer;font-weight:680;padding:12px 0}#budget table{border-collapse:collapse;width:100%;font-size:clamp(15px,1.45vw,22px)}#budget td,#budget th{text-align:right;border-bottom:1px solid #102bd655;padding:10px 0 10px 8px}#budget tr>:first-child{text-align:left;padding-left:0}#budget .fine,#budget details p{font-size:16px;max-width:100ch;margin-top:18px}#budget a{text-decoration:underline}
 </style>
-<header class="ask-nav case-nav">
+<body class="room-case"><header class="ask-nav case-nav">
     <div class="ask-identity"><a href="../" aria-label="Ask Luay home"><img src="../ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
     <button class="ask-toggle" type="button" aria-controls="ask-links" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
     <nav id="ask-links" aria-label="Main navigation">
@@ -41,7 +41,7 @@ dialog{background:var(--ask-blue);color:white;border:0;padding:0;width:100%;max-
 <h1>Room for<br><em>an idea.</em></h1>
 <p class="pitch">After a trip, I kept thinking about my hotel room. What if I could walk around it before I booked it?</p>
 <div class="actions"><button id="enter" class="btn">Step inside ↗</button><a class="link" href="#film">Watch the film ↓</a></div></div>
-<figure><img src="../assets/room/bed-day.jpg" alt="The room in daylight"><img id="dark" src="../assets/room/room-night.jpg" alt="The room after dark"><aside><button aria-pressed="false" onclick="change(false)">☀ Day</button><button aria-pressed="true" onclick="change(true)">☾ Night</button></aside></figure></section>
+<figure class="room-shot"><img src="../assets/room/bed-day.jpg" alt="The room in daylight"><img id="dark" src="../assets/room/room-night.jpg" alt="The room after dark"><aside class="switch"><button aria-pressed="false" onclick="change(false)">☀ Day</button><button aria-pressed="true" onclick="change(true)">☾ Night</button></aside></figure></section>
 <section class="story" id="film"><div><video controls playsinline muted preload="none" poster="../assets/room/whole-room.jpg" src="../assets/room/film.mp4" aria-label="Silent walkthrough of the room from above, by the bed and into the bathroom"></video><p class="caption">Independent concept · Modelled from photos with estimated dimensions.</p></div>
 <div><h2>Who left the<br><em>lights on?</em></h2><p>I did. So you can switch them off. Step inside, tap the diamond by the bedside lamp and give it a try. Then head to the window and close the curtains.</p></div></section>
 <section class="compare" id="gear"><h2>What’s in the bag?</h2>

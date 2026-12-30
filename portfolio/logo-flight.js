@@ -1,5 +1,6 @@
 (() => {
-  const logo = document.querySelector('.ask-art h1 a');
+  const isRoom = document.body.classList.contains('room-case');
+  const logo = document.querySelector(isRoom ? '.ask-identity a' : '.ask-art h1 a');
   if (!logo) return;
 
   // Same coordinates as the Cursor path in ask-luay.svg. Mask only the
@@ -20,7 +21,7 @@
   }
   const cover = graphic('104 280 1047 728','ask-slot');
   const flight = graphic('880 558.5 160 160','ask-flight');
-  logo.append(cover);
+  if(!isRoom)logo.append(cover);
   document.body.append(flight);
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,7 +37,7 @@
   burst.innerHTML='<i></i><i></i><i></i><i></i>';
   document.body.append(note,burst);
   const wall=document.querySelector('#social .feed-wall');
-  const header=document.querySelector('.site-header');
+  const header=document.querySelector('.ask-nav');
   const hoverMedia=matchMedia('(any-hover:hover)');
   const scenes=[];
   function scene(id,selector,line,reply) {
@@ -46,6 +47,11 @@
   scene('rope','.nar-screen video','I pulled a few strings.');
   scene('watch','.nar-copy .solid','Got 21 seconds?');
   scene('behind','.nar-copy a[href="naranj-behind-the-scenes.html"]','How did we do it?');
+  scene('room','.room-shot','Checking in?', 'Try the lights.');
+  scene('morning','.room-shot .switch button:first-child','Good morning!');
+  scene('evening','.room-shot .switch button:last-child','Night owl?');
+  scene('checkin','#room .solid, .room-case #enter','Your key is ready.');
+  scene('shortfilm','#room [data-film], .room-case .actions .link','Room tour?');
   scene('drop','.postnl-images figure:nth-child(2)','Can it drop today?');
   scene('disney','.handpick a[href$="/disney-nl.html"] > img','A little magic?');
   scene('vue','.handpick .triplet','Pass the popcorn.');
@@ -87,7 +93,7 @@
     origin={id:'logo',x:rect.left+rect.width*856/1047,y:scroll+rect.top+rect.height*358.5/728,
       turn:0,size:rect.width/1047};
     archiveY=(document.querySelector('#archive')?.getBoundingClientRect().top??Infinity)+scroll;
-    avoid=[...document.querySelectorAll('.promise, .ask-controls, .nar-copy > *, #loop-control, .handpick h2, .handpick p, #services h2, #services a, .copy, .film-details, .ig-heading, .archive-heading > *, .site-end h2, .site-end p, .contact-links a, .ask-policies')].map(node=>{
+    avoid=[...document.querySelectorAll('.room-shot .switch, .intro .actions, .intro .pitch, .intro h1, .promise, .ask-controls, .nar-copy > *, #loop-control, .handpick h2, .handpick p, #services h2, #services a, .copy, .film-details, .ig-heading, .archive-heading > *, .site-end h2, .site-end p, .contact-links a, .ask-policies')].map(node=>{
       const r=node.getBoundingClientRect();
       return {left:r.left,right:r.right,top:r.top+scroll,bottom:r.bottom+scroll};
     });
@@ -98,6 +104,19 @@
       let target;
       const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
       switch(scene.id){
+        case 'room':
+          target=point(r.left+r.width*.34,r.top+r.height*.46,-22,unit*.85);
+          break;
+        case 'morning':
+        case 'evening': {
+          const left=scene.id==='morning';
+          target=point(left?r.left-8:r.right+8,cy,left?117:-42,unit*.65);
+          break;
+        }
+        case 'checkin':
+        case 'shortfilm':
+          target=point(cx,r.bottom+6,37,unit*.6);
+          break;
         case 'rope':
           target=point(r.left+r.width*.61,r.top+r.height*.46,-26,unit);
           break;
@@ -146,7 +165,7 @@
           break;
       }
       if(!target)continue;
-      const manual=scene.id==='behind' || (!narrow && (scene.id==='watch' || (cards.has(scene.id) && scene.id!=='mouse')));
+      const manual=['morning','evening','checkin','shortfilm'].includes(scene.id) || scene.id==='behind' || (!narrow && (scene.id==='watch' || (cards.has(scene.id) && scene.id!=='mouse')));
       targets.push({...scene,...target,y:target.y+scroll,manual});
     }
     targets.sort((a,b)=>a.y-b.y);
@@ -155,7 +174,7 @@
 
   // Follow intent, not the physical pointer. Use the actual card bounds
   // even when a preview, label or icon inside the link receives the event.
-  const selectable='.handpick > a, .nar-copy a, .nar-screen a, #services .service-list a, #services .solid, .archive-grid .work-card, .contact-links a';
+  const selectable='.room-shot button, .room-shot, .room-case .actions a, .room-case #enter, .handpick > a, .nar-copy a, .nar-screen a, #services .service-list a, #services .solid, .archive-grid .work-card, .contact-links a';
   function preferred(node,scroll){
     if(!node || !node.isConnected)return null;
     const item=targets.find(t=>node.contains(t.node));
@@ -177,7 +196,7 @@
     return anchor && {...anchor,id:node,manual:true};
   }
   function targetAt(scroll){
-    if(scroll<12) return {...origin,y:origin.y-scroll};
+    if(!isRoom && scroll<12) return {...origin,y:origin.y-scroll};
     const wanted=preferred(focus||hover,scroll);
     if(wanted && wanted.y>bar+32 && wanted.y<h-32)return wanted;
     // The nearest landing wins. Keep a little hysteresis to prevent
@@ -195,6 +214,7 @@
       if(distance<score){best={...item,y};score=distance;}
     }
     if(best)return best;
+    if(isRoom)return {id:'exit',x:w+65,y:h*.51,turn:5,size:unit*.55};
     if(scroll>archiveY-bar || w<540 && scroll>origin.y)
       return {id:'exit',x:w+65,y:h*.51,turn:5,size:unit*.55};
     const first=targets.find(t=>!t.manual);
@@ -292,7 +312,10 @@
       const tip=point(active.x,active.y,active.turn,-active.size);
       burst.style.transform='translate3d('+tip.x+'px,'+tip.y+'px,0) rotate('+(active.turn-tipDown)+'deg) scale('+clamp(unit*2,.68,1.3)+')';
     }
-    const line=age>1450 && active.reply ? active.reply : active.line;
+    const selected=active.node?.getAttribute('aria-pressed')==='true';
+    const line=selected && id==='morning' ? 'Hello, sunshine!' :
+      selected && id==='evening' ? 'Sweet dreams!' :
+      age>1450 && active.reply ? active.reply : active.line;
     if(line && age>210 && age<3550){
       if(lastLine!==line){
         note.textContent=line;
@@ -312,7 +335,7 @@
 
   function positionLine(){
     const width=note.offsetWidth,height=note.offsetHeight;
-    const pad=pose.size*86+12;
+    const pad=pose.size*86+12+(active.node?.closest('.room-shot .switch') ? 24 : 0);
     const offset=scrollY;
     // Prefer open space above the pointer, then try the opposite side.
     // Drop the joke altogether if it would obscure a link or a headline.
@@ -350,7 +373,7 @@
   }
   function paint(now){
     frame=0;
-    if(reduced.matches||document.hidden){reset();return;}
+    if(reduced.matches||document.hidden||isRoom && document.querySelector('dialog[open]')){reset();return;}
     if(dirty)measure();
     const scroll=Math.max(0,scrollY);
     const step=scroll-previousScroll;
@@ -366,7 +389,7 @@
     logo.classList.add('is-away');
     if(!pose){
       // A deep link should enter in place, never fly through skipped work.
-      pose=scroll<h*.52?{...origin,y:origin.y-Math.min(scroll,24)}:{...next,y:next.y-42};
+      pose=!isRoom && scroll<h*.52?{...origin,y:origin.y-Math.min(scroll,24)}:{...next,y:next.y-42};
     }
     if(active?.id!==next.id){
       if(active?.id==='exit' || Math.abs(step)>h*.8 || (flight.classList.contains('resting') && next.id!=='logo')){
@@ -393,6 +416,20 @@
     hover=next;
     queue();
   }
+  document.querySelectorAll('.room-shot .switch button').forEach(button=>{
+    button.addEventListener('click',()=>{
+      if(reduced.matches)return;
+      const item=targets.find(t=>t.node===button);
+      if(!item)return;
+      setHover(button);
+      if(active?.id===item.id){clearEffects();launch=null;land(performance.now());}
+      queue();
+      clearTimeout(touchTimer);
+      touchTimer=setTimeout(()=>{if(!button.matches(':hover') && hover===button)setHover(null);},1800);
+    });
+  });
+  let touchTimer;
+  if(isRoom)new MutationObserver(queue).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
   document.addEventListener('pointermove',e=>{
     if(!hoverMedia.matches || e.pointerType==='touch' || reduced.matches)return;
     if(focus){focus=null;queue();}
