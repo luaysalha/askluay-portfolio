@@ -36,6 +36,19 @@
   <script defer src="social.js?v=2"></script>
   <script defer src="ask-nav.js?v=2"></script>
 <link rel="stylesheet" href="work-with-luay.css?v=1">
+<style>
+#room{display:grid;grid-template-columns:1fr 1.45fr;gap:5vw;background:var(--ask-cream);color:var(--ask-blue);align-items:center;padding:clamp(72px,8vw,150px) var(--ask-pad);min-height:86svh}
+#room h2{font-size:clamp(60px,7.8vw,150px);font-weight:800;letter-spacing:-.06em;line-height:.96;margin:.18em 0 .32em}
+#room em{display:inline-block;transform:rotate(-5deg);background:var(--ask-sun);font-style:normal;padding:0 .105em .13em .056em;margin-left:-.045em}
+#room .room-shot{position:relative;overflow:hidden;aspect-ratio:1.55;background:#201e22}
+.room-shot img{position:absolute;height:100%;width:100%;object-fit:cover;transition:opacity .55s}
+#room .switch{display:flex;position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:var(--ask-blue);padding:5px;border-radius:40px}
+.switch button{border:0;background:transparent;color:var(--ask-cream);padding:10px 19px;font:650 16px AskNav,sans-serif;cursor:pointer;border-radius:38px;white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--ask-sun);color:var(--ask-blue)}
+.switch button:focus-visible{outline:2px solid white}
+@media(max-width:840px){#room{grid-template-columns:minmax(0,1fr);gap:30px;padding:48px var(--ask-pad);min-height:0}#room .room-shot{order:-1;aspect-ratio:1.25}#room h2{font-size:clamp(54px,16vw,96px)}.switch button{font-size:14px;padding:8px 14px}#room .client-links{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.room-shot img{transition:none}}
+</style>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -75,6 +88,23 @@
       <div class="client-links"><a class="solid" href="naranj-commercial.html">▶ Watch the ad · 0:21</a><a href="naranj-behind-the-scenes.html">Behind the scenes ↗</a></div>
       <a class="case-detail" href="projects/naranj.html">Explore the campaign and PowerPoint →</a></div>
     </section>
+    <section id="room" data-stage data-tone="paper" aria-labelledby="room-title">
+<div class="nar-copy"><p class="eyebrow">Personal project · Interactive 3D</p>
+<h2 id="room-title">Room for<br><em>an idea.</em></h2>
+<p>I came back from a trip with a question. What if you could walk around your hotel room before you booked it?</p>
+<div class="client-links"><a class="solid" data-room href="projects/room-for-an-idea.html">Explore the room ↗</a><a data-film href="projects/room-for-an-idea.html#film">Watch the film →</a></div></div>
+<div class="room-shot"><a data-room href="projects/room-for-an-idea.html" aria-label="Explore the interactive hotel room"><img loading="lazy" src="assets/room/bed-day.jpg" alt="Hotel room in daylight"><img loading="lazy" id="afterDark" src="assets/room/room-night.jpg" alt="Hotel room at night"></a><div class="switch" role="group" aria-label="Room lighting"><button aria-pressed="false">☀ Day</button><button aria-pressed="true">☾ Night</button></div></div></section>
+    <script>
+    (() => {
+      const buttons = document.querySelectorAll('#room .switch button');
+      const night = document.getElementById('afterDark');
+      buttons.forEach((button, index) => button.addEventListener('click', () => {
+        night.style.opacity = index;
+        buttons.forEach((item, i) => item.setAttribute('aria-pressed', i === index));
+        document.querySelectorAll('#room [data-room]').forEach(link => link.hash = index ? '' : 'day');
+      }));
+    })();
+    </script>
     <section class="postnl work" id="postnl" data-stage data-tone="dark" aria-labelledby="postnl-title">
       <div class="postnl-images">
         <figure><a href="https://www.tiktok.com/@postnl/video/7537623336067665184" target="_blank" rel="noopener"><img src="assets/postnl-tiktok-2.jpg" width="540" height="956" alt="PostNL short-form edit set in a game" data-drift></a></figure>

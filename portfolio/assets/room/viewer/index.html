@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hotel room in 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:800;font-display:swap;src:url(fonts/barlow-latin-800-normal.woff2) format('woff2')}</style>
+<style>
+/* The hotel's own world: navy ink on white, lit by the amber Sticky Lamp. The diamond is its sign. */
+:root{--navy:#1e2230;--paper:#f4f3ef;--amber:#f0ab2e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--amber);color:var(--navy);font:500 16px/1.45 Barlow,'DIN Alternate',system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px var(--paper)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+#gl:active{cursor:grabbing}
+</style><style>header>div:first-child{display:none}header{justify-content:flex-end;padding:10px} nav{padding-inline:8px}nav button{padding:0 10px}</style><style>@font-face{font-family:Ask;src:url(../../fonts/BricolageGrotesque.ttf)}body{--paper:#fff5e6;--navy:#102bd6;--amber:#ffe223;font-family:Ask,sans-serif}.tools button,nav button,#act,#hint{border-radius:28px}#card{border-radius:10px}</style></head><body>
+<canvas id="gl" tabindex="0" aria-label="3D hotel room. Drag to look, tap the floor to walk, arrow keys to move."></canvas>
+<style>
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px;pointer-events:none}
+h1{margin:0;font-size:clamp(23px,5vw,40px);line-height:1.05;white-space:nowrap;font-weight:800;letter-spacing:-.01em}
+header p{margin:4px 0 0;font-size:14px;font-weight:600}
+header>div:first-child{transition:color .5s}
+body.dark header>div:first-child{color:var(--paper)}
+body.in header>div:first-child{background:var(--paper);color:var(--navy);padding:10px 14px}
+body.in h1{font-size:20px}body.in header p{display:none}
+.tools{flex:none;display:flex;gap:8px;pointer-events:auto}
+.tools button{flex:none;height:44px;padding:0 14px;background:var(--navy);color:var(--paper);font-weight:600;white-space:nowrap}
+.tools button[aria-pressed=true]{background:var(--paper);color:var(--navy)}
+</style>
+<header><div><h1>Hotel room<br>in 3D</h1><p>Concept demo, modelled from room photos</p></div>
+<div class="tools"><button id="tour" aria-pressed="false">Play tour</button><button id="night" aria-pressed="false">Night</button></div></header>
+<style>
+#pins button{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:none;padding:0}
+#pins i{position:absolute;inset:12px;background:var(--navy);border:3px solid var(--paper);transform:rotate(45deg);transition:transform .2s,background .2s}
+#pins button:hover i,#pins button.on i{background:var(--amber);transform:rotate(45deg) scale(1.3)}
+#foot{position:fixed;left:0;right:0;bottom:0;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));pointer-events:none}
+#card{margin:0 16px 12px;max-width:400px;background:var(--paper);padding:14px 16px 16px;pointer-events:auto;position:relative}
+#card[hidden]{display:none}
+#card h2{margin:0 40px 4px 0;font-size:21px;line-height:1.15;font-weight:800}
+#card p{margin:0}
+#act{margin-top:12px;height:44px;padding:0 16px;background:var(--amber);font-weight:600}
+#shut{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:24px;line-height:1}
+#hint{margin:0 16px 10px;font-size:14px;font-weight:600;background:var(--paper);display:inline-block;padding:6px 10px}
+#hint[hidden]{display:none}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 16px;pointer-events:auto;scrollbar-width:none}
+nav button{flex:none;height:46px;padding:0 16px;background:var(--paper);font-weight:600}
+nav button[aria-current=true]{background:var(--navy);color:var(--paper)}body.dark nav button[aria-current=true]{background:var(--amber);color:var(--navy)}body.dark .tools button{background:var(--paper);color:var(--navy)}
+#load{position:fixed;left:16px;right:16px;bottom:28px;font-weight:600;max-width:420px}
+#load b{display:block;height:8px;background:#fff8;margin-top:8px}#load b i{display:block;height:100%;width:0;background:var(--navy)}
+</style>
+<div id="pins"></div>
+<div id="foot" hidden><p id="hint">Drag to turn. Tap a view below to step inside.</p>
+<section id="card" hidden aria-live="polite"><h2></h2><p></p><button id="act"></button><button id="shut" aria-label="Close">×</button></section>
+<nav aria-label="Views"></nav></div>
+<div id="load"><span>Preparing the room</span><b><i></i></b></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="room.js"></script>
+</body></html>

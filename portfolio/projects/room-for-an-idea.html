@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://luaysalha.github.io/askluay-portfolio/projects/room-for-an-idea.html">
+<meta name="description" content="Explore a 3D hotel room by Luay Salha. Walk inside, try the lights and compare the time and cost of building an interactive prototype.">
+<meta property="og:image" content="https://luaysalha.github.io/askluay-portfolio/assets/room/room-night.jpg"><link rel="icon" href="../ask-icon.png"><title>Room for an idea. · Ask Luay</title><link rel="stylesheet" href="../ask-nav.css?v=2"><script defer src="../ask-nav.js?v=2"></script>
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{font:480 18px/1.35 AskNav,sans-serif;background:var(--ask-cream);color:var(--ask-blue)}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none}html{scroll-padding-top:var(--ask-bar)}
+.intro,.story{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:6vw;padding:clamp(38px,5vw,86px) max(5vw,(100vw - 1380px)/2)}
+.tag{font-size:clamp(14px,1.15vw,19px);font-weight:620;letter-spacing:-.02em}
+h1,h2{font-size:clamp(60px,8.35vw,144px);font-weight:800;line-height:.96;letter-spacing:-.045em;margin:.24em 0 .32em}
+em{display:inline-block;transform:rotate(-5deg);font-style:normal;background:var(--ask-sun);padding:0 .105em .13em .056em;margin-left:-.045em;color:var(--ask-blue)}
+.pitch{max-width:29ch;font-size:clamp(21px,2.1vw,36px);line-height:1.16;letter-spacing:-.018em}
+.actions,aside,.row{display:flex;align-items:center;gap:18px}.actions{margin-top:30px;flex-wrap:wrap}
+.btn,aside button,.row button{background:var(--ask-blue);color:var(--ask-cream);padding:14px 22px;font-size:17px;font-weight:650;border-radius:60px;display:inline-block}
+.btn:hover,.row button,aside button[aria-pressed=true]{background:var(--ask-sun);color:var(--ask-blue)}
+.link{font-size:16px;font-weight:630;border-bottom:2px solid}
+figure{aspect-ratio:1.03;position:relative;overflow:hidden;border-radius:4px}figure img{position:absolute;width:100%;height:100%;object-fit:cover;transition:opacity .55s}
+aside{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:var(--ask-blue);border-radius:44px;padding:5px;gap:0}aside button{padding:10px 19px;white-space:nowrap}
+.story{background:var(--ask-blue);color:var(--ask-cream);grid-template-columns:1.08fr 1fr;gap:5vw}
+video{width:100%;display:block;border-radius:4px}.caption{font-size:14px;margin-top:12px;line-height:1.4}
+.story h2{font-size:clamp(44px,5.1vw,85px);margin-top:0}.story p:not(.caption),.compare p,footer p{font-size:clamp(19px,1.6vw,27px);letter-spacing:-.018em;max-width:40ch}
+.compare,footer{padding:6vw max(5vw,(100vw - 1380px)/2)}.compare h2,footer h2{font-size:clamp(48px,6.6vw,112px);margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6vw}.cols div{border-top:3px solid;padding-top:22px}
+h3{font-size:clamp(25px,2.6vw,48px);letter-spacing:-.04em;margin-bottom:12px;line-height:1.07}
+footer{background:var(--ask-sun)}footer .btn{margin-top:26px}footer .btn:hover{background:#071989;color:white}
+dialog{background:var(--ask-blue);color:white;border:0;padding:0;width:100%;max-width:none;height:100dvh;max-height:none}iframe{display:block;width:100%;height:calc(100% - 64px);border:0}.row{height:64px;justify-content:space-between;padding:0 16px;font-size:15px}.row button{padding:9px 16px;white-space:nowrap}body:has(dialog[open]){overflow:hidden}
+@media(min-width:761px){.ask-toggle{display:none}}@media(max-width:760px){.intro,.story,.cols{display:flex;flex-direction:column;align-items:stretch;gap:26px}.intro,.story,.compare,footer{padding:36px 20px}.intro{padding-top:27px}.intro>div{display:contents}h1{font-size:16vw;margin:-10px 0 -7px}.actions{margin:0;gap:13px}.btn{padding:13px 17px;font-size:16px}.link{font-size:15px}figure{aspect-ratio:1.22}.story>div:first-child{order:2}.row{font-size:13px}.row button{font-size:14px}.pitch{max-width:34ch}.cols div{padding-top:16px}aside button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){figure img{transition:none}}
+#gear svg{display:block;width:100%;height:clamp(100px,12vw,190px);color:var(--ask-blue);stroke:currentColor;fill:none;stroke-width:3.3;stroke-linejoin:round;stroke-linecap:round;margin:18px 0 24px;background:#ffe8c7;border-radius:4px}#gear .cols div+div svg{background:var(--ask-sun)}#gear .tag{font-size:clamp(13px,1.1vw,18px);font-weight:720}dl{margin:0}dt{font-weight:750;margin:20px 0 4px}dd{margin:0;max-width:42ch;font-size:clamp(18px,1.5vw,25px);line-height:1.26}#gear .note{font-size:16px;max-width:none;border-top:1px solid;padding-top:18px;margin-top:34px}.pitchbox{background:var(--ask-blue);color:var(--ask-cream)}
+#budget{background:#e8e8f7}#budget h2{margin:.25em 0}#budget .scope{max-width:62ch;margin-bottom:38px}#budget .cols p{font-size:clamp(16px,1.5vw,24px)}#budget strong{display:block;font-size:clamp(30px,4.35vw,76px);letter-spacing:-.055em;line-height:1.2;margin:16px 0 6px}#budget i{display:block;background:var(--ask-blue);height:15px;margin-top:18px}#budget .cols div+div i{width:50%}#budget label{display:flex;justify-content:space-between;align-items:center;margin-top:38px;font-weight:680;gap:12px}#budget output{background:var(--ask-sun);padding:4px 12px;white-space:nowrap}#rate{width:100%;margin:12px 0;accent-color:var(--ask-blue);height:32px;cursor:pointer}#budget summary{cursor:pointer;font-weight:680;padding:12px 0}#budget table{border-collapse:collapse;width:100%;font-size:clamp(15px,1.45vw,22px)}#budget td,#budget th{text-align:right;border-bottom:1px solid #102bd655;padding:10px 0 10px 8px}#budget tr>:first-child{text-align:left;padding-left:0}#budget .fine,#budget details p{font-size:16px;max-width:100ch;margin-top:18px}#budget a{text-decoration:underline}
+</style>
+<header class="ask-nav case-nav">
+    <div class="ask-identity"><a href="../" aria-label="Ask Luay home"><img src="../ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
+    <button class="ask-toggle" type="button" aria-controls="ask-links" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
+    <nav id="ask-links" aria-label="Main navigation">
+      <a href="../#work">Work</a>
+      <a href="../studio.html">Studio</a>
+      <a href="../about.html">About</a>
+      <a href="../services.html">Services</a><a href="../start-a-project.html">Start a project ↗</a>
+    </nav>
+  </header>
+<main><section class="intro"><div><p class="tag">ASK LUAY &nbsp; / &nbsp; PERSONAL PROJECT · INTERACTIVE 3D</p>
+<h1>Room for<br><em>an idea.</em></h1>
+<p class="pitch">After a trip, I kept thinking about my hotel room. What if I could walk around it before I booked it?</p>
+<div class="actions"><button id="enter" class="btn">Step inside ↗</button><a class="link" href="#film">Watch the film ↓</a></div></div>
+<figure><img src="../assets/room/bed-day.jpg" alt="The room in daylight"><img id="dark" src="../assets/room/room-night.jpg" alt="The room after dark"><aside><button aria-pressed="false" onclick="change(false)">☀ Day</button><button aria-pressed="true" onclick="change(true)">☾ Night</button></aside></figure></section>
+<section class="story" id="film"><div><video controls playsinline muted preload="none" poster="../assets/room/whole-room.jpg" src="../assets/room/film.mp4" aria-label="Silent walkthrough of the room from above, by the bed and into the bathroom"></video><p class="caption">Independent concept · Modelled from photos with estimated dimensions.</p></div>
+<div><h2>Who left the<br><em>lights on?</em></h2><p>I did. So you can switch them off. Step inside, tap the diamond by the bedside lamp and give it a try. Then head to the window and close the curtains.</p></div></section>
+<section class="compare" id="gear"><h2>What’s in the bag?</h2>
+<div class="cols"><div><p class="tag">THEN &nbsp; / &nbsp; A CLASSIC 360° SHOOT</p>
+<svg viewBox="0 0 360 112" aria-hidden="true"><rect x="17" y="34" width="93" height="59" rx="8"/><path d="M43 34l7-12h25l8 12M26 34v-6h10v6M92 44h7"/><circle cx="64" cy="63" r="22"/><circle cx="64" cy="63" r="14"/><path d="M161 13h38v10h-38zm19 10v17h24V18h-5m-28 22h19v10h-19zm9 10v48m-4-48-28 48m36-48 28 48"/><rect x="245" y="21" width="99" height="63" rx="5"/><path d="M286 84l-4 12h25l-4-12M273 96h43M255 66l21-19 19 14 17-22 22 27M294 30v45" /></svg>
+<h3>Capture every angle.</h3>
+<dl><dt>On site</dt><dd>A DSLR with a fisheye lens, a tripod and a panoramic head.</dd><dt>At the desk</dt><dd>A computer with stitching software like PTGui to join overlapping photos at each camera position.</dd><dt>For the guest</dt><dd>Look around from the spots where the camera stood.</dd></dl></div>
+<div><p class="tag">NOW &nbsp; / &nbsp; AN INTERACTIVE 3D PROTOTYPE</p>
+<svg viewBox="0 0 360 112" aria-hidden="true"><rect x="37" y="10" width="49" height="92" rx="9"/><path d="M55 18h13M55 94h13M46 69l10-15 9 9 12-18"/><circle cx="55" cy="40" r="5"/><path d="M133 79V53a29 29 0 0 1 58 0v26h-58zm58-13h34v13h-34m30-13v-6M201 66v6M211 66v6"/><circle cx="162" cy="52" r="14"/><rect x="250" y="19" width="93" height="66" rx="5"/><path d="M240 85h113l-7 9h-99zM296 31l20 10v21l-20 11-20-11V41zM276 41l20 11 20-11m-20 11v21"/></svg>
+<h3>Build one room.</h3>
+<dl><dt>On site</dt><dd>A phone for reference photos and a tape measure for key dimensions. A laser distance meter works too.</dd><dt>At the desk</dt><dd>A laptop for modelling and coding. Three.js brings the room, lights and switches into the browser.</dd><dt>For the guest</dt><dd>Walk to the window, close the curtains and try the lights.</dd></dl></div></div>
+<p class="note">Two ways to show a room. Both are still useful. These are sample kits. I built this concept from photos and estimated the dimensions.</p>
+</section>
+<section class="compare" id="budget">
+<p class="tag">ONE INTERACTIVE ROOM &nbsp; / &nbsp; ILLUSTRATIVE ESTIMATE</p>
+<h2>How much time?<br>How much money?</h2>
+<p class="scope">Imagine building the same room twice. Both versions let you walk around, change the lighting and open the curtains. The difference is how much code you already have.</p>
+<div class="cols"><div><h3>A few years ago</h3><p>Build from scratch</p><strong id="old"></strong><p>8–12 working days · 64–96 hours</p><i></i></div>
+<div><h3>Today</h3><p>Reuse this room’s controls and lighting</p><strong id="now"></strong><p>4–6 working days · 32–48 hours</p><i></i></div></div>
+<label for="rate">Try a different hourly rate <output for="rate" id="hour"></output></label>
+<input aria-label="Hourly rate in euros" id="rate" type="range" min="30" max="160" value="83">
+<details><summary>Where do the hours come from?</summary>
+<table><thead><tr><th>Estimated hours</th><th>From scratch</th><th>With reuse</th></tr></thead><tbody>
+<tr><td>Model the room and furniture</td><td>24–32</td><td>16–24</td></tr><tr><td>Set up materials and lighting</td><td>12–20</td><td>6–10</td></tr><tr><td>Build or adapt the controls</td><td>20–32</td><td>4–6</td></tr><tr><td>Test on desktop and mobile</td><td>8–12</td><td>6–8</td></tr></tbody></table>
+<p>One person, eight hours per day, with photos and dimensions supplied. Reuse assumes a similar layout and furniture. The film, photography, travel, hosting and VAT are excluded.</p></details>
+<p class="fine">This example compares two workflows. The hours are planning assumptions, not recorded times or historical prices. Both use the same rate, starting at <a href="https://www.knab.nl/financiele-tools/zzp-uurtarief-berekenen" target="_blank" rel="noopener">Knab’s 2026 Dutch freelance average of €83/hour</a> across professions. This isn’t a quote.</p></section>
+<section class="compare pitchbox"><h2>From a pitch to<br>“Here, try it.”</h2><div class="cols"><div><h3>A few years ago</h3><p>I’d have pitched the idea with a storyboard and a few stills. The hotel owner would have had to imagine how it felt to walk through the room.</p></div><div><h3>Today</h3><p>I can send a link to one working room. The hotel can show it to guests, see what they try first and decide whether to build the rest.</p></div></div></section>
+</main><footer><h2>What would you<br>let people try?</h2><p>That’s what I love about growing a business today. You can test one small idea with real customers. Send me a photo and the question your customers keep asking.</p><a class="btn" href="../start-a-project.html">Start a project ↗</a></footer>
+<dialog aria-label="Interactive hotel room"><div class="row"><button onclick="this.closest('dialog').close()">← Back</button><span>Drag to look around. Tap the floor to walk or ◆ to interact.</span></div></dialog>
+<script>
+const rate=document.querySelector('#rate');
+function calculate(){const euros=n=>'€'+(n*rate.value).toLocaleString('en-GB');document.querySelector('#hour').textContent=euros(1)+'/h';document.querySelector('#old').textContent=euros(64)+'–'+euros(96);document.querySelector('#now').textContent=euros(32)+'–'+euros(48)}
+rate.oninput=calculate;calculate();
+let night=true;const d=document.querySelector('dialog');
+function change(n){night=n;document.querySelector('#dark').style.opacity=+n;document.querySelectorAll('aside button').forEach((b,i)=>b.setAttribute('aria-pressed',i===+n))}
+document.querySelector('#enter').onclick=()=>{document.querySelector('video').pause();d.showModal();const f=document.createElement('iframe');f.title='Hotel room';f.src='../assets/room/viewer/index.html';f.onload=()=>{let t=0;const timer=setInterval(()=>{if(!f.isConnected||++t>400)return clearInterval(timer);const doc=f.contentDocument;if(doc&&doc.querySelector('#foot')&&!doc.querySelector('#load')){clearInterval(timer);if(night)doc.querySelector('#night').click();doc.querySelector('nav [data-k=room]').click()}},50)};d.append(f)}
+d.onclose=()=>d.querySelector('iframe')?.remove()
+if(location.hash==='#day')change(false);</script></html>
