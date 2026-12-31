@@ -17,7 +17,6 @@ h1,main h2{font-size:clamp(64px,8.35vw,144px);font-weight:800;line-height:.96;le
 h1 em{display:inline-block;transform:rotate(-5deg);font-style:normal;background:var(--ask-sun);padding:0 .105em .16em .056em;margin-left:-.045em}
 .pitch,#archive p,#popfilm p{max-width:29ch;font-size:clamp(21px,2.1vw,36px);line-height:1.16;letter-spacing:-.018em;font-weight:480}
 .case-actions{margin-top:30px}.case-action{gap:12px;padding:14px 23px;font-size:17px;font-weight:650}.share-row{margin:0}.share-status:empty{display:none}
-#choices{display:flex;gap:6px;margin-top:30px}#choices i{width:32px;height:5px;border-radius:4px;background:#102bd62b}#choices .active{background:var(--ask-blue)}
 #theatre,#archive article,#shipping,#sheets{text-align:center;min-width:0}
 #name,#packtitle{font-size:clamp(21px,2vw,34px);letter-spacing:-.03em}
 #name:before{content:attr(data-step);font-size:15px;margin-right:16px;vertical-align:middle}
@@ -86,7 +85,6 @@ body:has(#zoom[open]){overflow:hidden}
 #popfilm p+p{font-size:clamp(18px,1.55vw,25px);color:var(--ask-sun);line-height:1.3}
 @media(max-width:800px){.copy{grid-template-columns:100%;gap:22px}#mixes{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mixes button{font-size:clamp(12px,3.55vw,16px);padding:8px;gap:5px}#mixes span{flex:none;width:10px;height:10px}#art figcaption{font-size:13px}.skip{margin-top:9px;font-size:14px}#sheets p{padding:0 5vw}}
 @media(max-height:700px){.skip{display:none}}
-#art .dressing{display:grid;grid-template-columns:52% 46%;gap:2%;align-items:center;margin:5vw 0 3vw;text-align:center}
 #mixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
 #mixes button{border:0;border-radius:0;background:none;color:var(--ask-blue);display:grid;gap:8px;justify-items:center;padding:0;line-height:1.2}
 #mixes img{height:auto;width:100%;transition:transform .23s}
@@ -94,12 +92,9 @@ body:has(#zoom[open]){overflow:hidden}
 #mixes button[aria-pressed=true] img{outline:3px solid var(--ask-blue);outline-offset:3px}
 #mixes button[aria-pressed=true]{font-weight:800;background:none;color:var(--ask-blue)}
 .try{font-weight:700;font-size:clamp(20px,2.2vw,40px);letter-spacing:-.03em}
-#dress{height:min(68svh,44vw);touch-action:pan-y;cursor:grab}
 .turnhint{font-size:15px}
 #carton{height:min(87svh,82vw)}
 @media(max-width:800px){
-#art .dressing{display:flex;flex-direction:column-reverse;margin:30px 0;gap:12px}
-.dressing>div{width:100%}#dress{height:min(39svh,80vw)}
 #mixes{gap:12px;margin:12px 0 18px}
 #mixes button{gap:5px;font-size:clamp(12px,3.55vw,16px)}
 }
@@ -162,8 +157,6 @@ body:has(#zoom[open]){overflow:hidden}
 #pair figcaption button{line-height:1.12;padding:.36em .45em}
 #pair #tubes figure{min-width:0}
 #pair #tubes figcaption{height:3.2em;display:grid;place-items:start center}
-#dress{position:relative;user-select:none}
-#dress:after{content:'';position:absolute;inset:10% 22%;touch-action:pinch-zoom}
 @media(max-width:850px) and (orientation:portrait){
  #sheets{padding:14px 0}
  #pair{grid-template-columns:100%;gap:6px;margin-top:3px}
@@ -182,6 +175,28 @@ body:has(#zoom[open]){overflow:hidden}
  #sheets #turnHelp{font-size:13px}#pair figcaption button{font-size:11px}#pair #stack{height:40svh}#pair .turnTube{height:46svh}#pair figcaption{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#pair #stack button{transition:none}}
+#hero h1{font-size:min(7vw,10svh);margin:.14em 0 .25em}
+#hero .pitch{font-size:min(1.7vw,2.7svh);max-width:38ch}
+#hero .try{font-size:clamp(15px,2.2svh,21px);margin:2.5svh 0 1.4svh}
+#mixes{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6svh 12px;margin:0;max-width:75svh}
+#mixes button{font-size:min(1.16vw,1.9svh);gap:6px;min-width:0}
+#hero .case-actions{margin-top:2.6svh}
+#art figure{margin-top:3vw}
+#art figcaption button{background:none;color:inherit;border:1px solid currentColor;border-radius:50%;width:44px;height:44px;font-size:21px}
+@media(max-width:850px) and (min-height:511px){
+#hero{grid-template-columns:100%;text-align:center;gap:1.3svh;padding-inline:0}
+#hero .pitch,#hero br,#hero .overline{display:none}
+#hero h1{font-size:min(10vw,6svh)}
+#hero .try{margin:1svh 0 1.3svh}
+#mixes{width:90%;margin:auto;gap:1.2svh 10px;max-width:59svh}
+#mixes button{font-size:min(2.94vw,1.7svh);gap:4px}
+#hero .case-actions{margin:1.2svh auto 0;justify-content:center}
+#stage{height:min(38svh,95vw)}
+#hint{font-size:12px}
+}
+@media(max-height:740px){#hero .overline{display:none}}
+@media(max-height:700px) and (max-width:850px){#stage{height:33svh}#hero .try{display:none}#hero h1{margin-bottom:1.6svh}}
+@media(max-height:510px){#hero .try,#mixes button{font-size:0}#mixes{margin-top:3svh}#mixes button{min-height:0;gap:0}#stage{height:46svh}}
 </style></head><body id="top">
   <header class="ask-nav case-nav">
     <div class="ask-identity"><a href="../" aria-label="Ask Luay home"><img src="../ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
@@ -194,19 +209,18 @@ body:has(#zoom[open]){overflow:hidden}
     </nav>
   </header>
 <main><div id=journey><section id=hero class="live"><div><p class="overline">ASK LUAY &nbsp; / &nbsp; PACKAGING &amp; 3D</p><h1>Albina <br><em>Snacks.</em></h1>
-<p class="pitch">For Albina Snacks, I designed the packaging for six nut mixes and four KingPop flavours. Here’s how I took the designs from flat artwork to 3D mockups.</p><div class="case-actions">
+<p class="pitch">I designed six nut mixes and four KingPop packs for Albina Snacks, from print artwork to 3D mockups.</p><p class="try">Pick a label to wrap the cup.</p><div id="mixes" role="group" aria-label="Choose a cup label"><button type="button" aria-pressed="true" data-wrap="0"><img src="../assets/albina/t0.webp" alt="" loading="lazy" width="2048" height="616">Hot Mix</button><button type="button" aria-pressed="false" data-wrap="3"><img src="../assets/albina/t3.webp" alt="" loading="lazy" width="2048" height="616">Sweet & Salty Mix</button><button type="button" aria-pressed="false" data-wrap="4"><img src="../assets/albina/t4.webp" alt="" loading="lazy" width="2048" height="616">Samurai Mix</button><button type="button" aria-pressed="false" data-wrap="5"><img src="../assets/albina/t5.webp" alt="" loading="lazy" width="2048" height="616">Salted Nut Mix</button><button type="button" aria-pressed="false" data-wrap="6"><img src="../assets/albina/t6.webp" alt="" loading="lazy" width="2048" height="616">Medelhavs Mix</button><button type="button" aria-pressed="false" data-wrap="7"><img src="../assets/albina/t7.webp" alt="" loading="lazy" width="2048" height="616">Chilinuts</button></div><div class="case-actions">
           <a class="case-action" href="#popfilm" id="watch"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M1 1L14 8 1 15Z"/></svg>Watch my concept</a>
           <div class="share-row"><button type="button" class="share-btn" data-share>Share project</button><span class="share-status" role="status" aria-live="polite"></span></div>
         </div>
-<a class="skip" href="#art">See the label designs ↓</a><div id=choices aria-hidden=true></div>
+
 </div><article id=theatre><b id=name data-step="01 / 06">Hot Mix</b><div id=stage tabindex="0" role="group" aria-label="Rotate the cup with the arrow keys. Home resets the view. Enter opens the lid."><img id="still" fetchpriority="high" src="../assets/albina/hero.webp" alt="Albina Hot Mix"><span id="grip"></span></div><div id=controls><button id=openCup>Open the lid</button></div><div id=hint>Move to turn · Drag to tilt · Scroll for flavours</div></article></section></div><section id="art" aria-labelledby="range-title">
 <div class="copy"><div><small>01 &nbsp; / &nbsp; Packaging design for Albina Snacks</small>
 <h2 id="range-title">Six mixes.<br>One shelf.</h2></div>
 <div><p>How do you spot your favourite mix from across the aisle? For <a href="https://albinasnacks.se/en/albina-swenacks/">Albina Snacks</a>, I gave each cup its own colour and kept the gold logo and flavour name in the same place across all six designs.</p>
 <p>The tricky part was the curve. I centred the name between the ingredients so you can read it straight on. Turn the cup and you’ll find the product information, nutrition panel and barcode.</p></div></div>
-<div class="dressing"><div><p class="try">Pick a label to wrap the cup.</p><div id="mixes" role="group" aria-label="Choose a cup label"><button type="button" aria-pressed="true" data-wrap="0"><img src="../assets/albina/t0.webp" alt="" loading="lazy" width="2048" height="616">Hot Mix</button><button type="button" aria-pressed="false" data-wrap="3"><img src="../assets/albina/t3.webp" alt="" loading="lazy" width="2048" height="616">Sweet & Salty Mix</button><button type="button" aria-pressed="false" data-wrap="4"><img src="../assets/albina/t4.webp" alt="" loading="lazy" width="2048" height="616">Samurai Mix</button><button type="button" aria-pressed="false" data-wrap="5"><img src="../assets/albina/t5.webp" alt="" loading="lazy" width="2048" height="616">Salted Nut Mix</button><button type="button" aria-pressed="false" data-wrap="6"><img src="../assets/albina/t6.webp" alt="" loading="lazy" width="2048" height="616">Medelhavs Mix</button><button type="button" aria-pressed="false" data-wrap="7"><img src="../assets/albina/t7.webp" alt="" loading="lazy" width="2048" height="616">Chilinuts</button></div></div><div><div id="dress" aria-label="Cup mockup"></div><p class="turnhint">Drag to rotate and tilt the cup</p></div></div>
 <figure><button id="enlarge" aria-label="Enlarge the selected label"><img id="labelArt" src="../assets/albina/t0.webp" width="2048" height="616" alt="Hot Mix full wrap"></button>
-<figcaption><strong aria-live="polite" id="mixName">Hot Mix</strong><span>Full wrap · Tap to zoom ↗</span></figcaption></figure>
+<figcaption><button id="prevArt" aria-label="Previous label">←</button><strong aria-live="polite" id="mixName">Hot Mix</strong><button id="nextArt" aria-label="Next label">→</button><span>Full wrap · Tap to zoom ↗</span></figcaption></figure>
 <dialog id="zoom"><form method="dialog"><button autofocus>Close ×</button></form><div tabindex="0"><img alt=""></div></dialog>
 </section>
 <section id="sheets" aria-labelledby="rangeName">
@@ -233,18 +247,24 @@ body:has(#zoom[open]){overflow:hidden}
     </nav>
   </footer>
   <script src="../share.js?v=1" defer></script>
-<script>const foodImage="../assets/albina/roast.webp",proofFiles=["../assets/albina/k0.webp", "../assets/albina/k1.webp", "../assets/albina/k2.webp", "../assets/albina/k3.webp"],pouchSrc="../assets/albina/classic.webp",imgs=["../assets/albina/t0.webp", "../assets/albina/t3.webp", "../assets/albina/t4.webp", "../assets/albina/t5.webp", "../assets/albina/t6.webp", "../assets/albina/t7.webp"],cap="../assets/albina/top.webp";</script><link rel="preload" href="../assets/albina/app.js?v=together" as="script"><script>
+<script>const foodImage="../assets/albina/roast.webp",proofFiles=["../assets/albina/k0.webp", "../assets/albina/k1.webp", "../assets/albina/k2.webp", "../assets/albina/k3.webp"],pouchSrc="../assets/albina/classic.webp",imgs=["../assets/albina/t0.webp", "../assets/albina/t3.webp", "../assets/albina/t4.webp", "../assets/albina/t5.webp", "../assets/albina/t6.webp", "../assets/albina/t7.webp"],cap="../assets/albina/top.webp";</script><link rel="preload" href="../assets/albina/app.js?v=onecup" as="script"><script>
 const introStill=document.querySelector('#still')
-function boot(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const app=document.createElement('script');app.src='../assets/albina/app.js?v=together';document.body.appendChild(app)}))}
+function boot(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const app=document.createElement('script');app.src='../assets/albina/app.js?v=onecup';document.body.appendChild(app)}))}
 introStill.decode().then(boot,boot)
 </script><script>(()=>{
 const art=document.querySelector('#labelArt'),zoom=document.querySelector('#zoom'),big=zoom.querySelector('img'),mixes=document.querySelectorAll('#mixes button')
-for(const button of mixes)button.onclick=()=>{
- for(const b of mixes)b.setAttribute('aria-pressed',String(b===button))
+let sheet=0
+function showArt(i){
+ sheet=(i+6)%6
+ const button=mixes[sheet]
+
  art.src='../assets/albina/t'+button.dataset.wrap+'.webp'
  art.alt=button.textContent+' full wrap'
  document.querySelector('#mixName').textContent=button.textContent
 }
+document.querySelector('#prevArt').onclick=()=>showArt(sheet-1)
+document.querySelector('#nextArt').onclick=()=>showArt(sheet+1)
+mixes.forEach((b,i)=>b.onclick=()=>{showArt(i);mixes.forEach(el=>el.setAttribute('aria-pressed',String(el===b)))})
 document.querySelector('#foldHint').onclick=()=>document.querySelector('#carton').click()
 document.querySelector('#pattern').onclick=()=>{
  zoom.classList.add('pattern');big.src=document.querySelector('#pattern img').src;big.alt='Classic pouch dieline';zoom.showModal()
