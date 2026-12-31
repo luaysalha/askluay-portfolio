@@ -127,6 +127,27 @@ body:has(#zoom[open]){overflow:hidden}
  #sheets p{font-size:16px}#sheets{padding:25px 0}
  #archive #pattern{margin:auto}
 }
+#stack{position:relative;height:min(83vh,62vw);margin:3vw 0 1vw;isolation:isolate;touch-action:pan-y;user-select:none}
+#stack button{position:absolute;left:50%;top:50%;padding:0;margin:0;height:91%;border:0;border-radius:0;background:white;box-shadow:0 12px 35px #28180829,0 0 0 1px #20130512;transition:transform .54s cubic-bezier(.2,.8,.2,1);cursor:grab;transform:translate(-50%,-50%) translateX(calc(var(--i)*62%)) rotate(calc(var(--i)*7deg)) scale(.9);aspect-ratio: .82}
+#stack button[aria-pressed=true]{transform:translate(-50%,-50%) rotate(-2deg)}
+#stack img{display:block;height:100%;width:auto;max-width:none;pointer-events:none}
+#pickbar{display:flex;align-items:center;justify-content:center;gap:14px;position:relative}
+#pickbar b{min-width:16ch;letter-spacing:-.04em;font-size:clamp(17px,2vw,32px)}
+#pickbar button{font-size:21px;padding:8px 14px}
+#stack{height:min(78svh,62vw);margin:2vw 0 0;overflow:clip}
+#stack button{height:81%}
+#stack button[aria-pressed=true]{cursor:grab}
+#stack button:active{cursor:grabbing}
+#pickbar button{width:44px;height:44px;padding:0}
+#pickbar b{min-width:16ch}
+#showTube{font-weight:680;display:inline-block;margin:12px auto 0}
+#turnHelp{padding-top:30px!important}
+#tubes figcaption button{background:none;border:none;padding:.25em .5em;border-radius:20px;font-weight:inherit}
+#tubes figcaption button[aria-pressed=true]{background:var(--ask-blue);color:var(--ask-cream)}
+#tubes figcaption button:hover{text-decoration:underline}
+#sheets #rangeName{font-size:clamp(44px,7vw,125px)}
+@media(max-width:720px){#stack{height:105vw}#stack button{height:81%}#pickbar b{min-width:0;width:51vw;font-size:18px}#tubes figcaption button{padding:.32em}}
+@media(prefers-reduced-motion:reduce){#stack button{transition:none}}
 </style></head><body id="top">
   <header class="ask-nav case-nav">
     <div class="ask-identity"><a href="../" aria-label="Ask Luay home"><img src="../ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
@@ -156,8 +177,12 @@ body:has(#zoom[open]){overflow:hidden}
 </section>
 <section id="sheets" aria-labelledby="rangeName">
 <small>02 &nbsp; / &nbsp; KingPop · 85 g</small>
-<h2 id="rangeName">KingPop.</h2>
-<p id="turnHelp">Drag any tube to turn it and read the label.</p>
+<h2 id="rangeName">Pick your print.</h2>
+<p>Swipe through my four KingPop print proofs. Tap the centre sheet to see its matching tube.</p>
+<div id="stack" role="group" aria-label="KingPop print proofs"></div>
+<div id="pickbar"><button id="prevSheet" aria-label="Previous proof">←</button><b id="chosen" aria-live="polite"></b><button id="nextSheet" aria-label="Next proof">→</button></div>
+<a id="showTube" href="#tubes">See the matching tube ↓</a>
+<p id="turnHelp">Drag any tube to rotate it. Tap its name to see the print proof.</p>
 <div id="tubes"><figure><div class="turnTube" tabindex="0" role="group" aria-label="Belgian Darkcoco. Rotate with arrow keys. Home resets the view." aria-describedby="turnHelp"></div><figcaption>Belgian Darkcoco</figcaption></figure><figure><div class="turnTube" tabindex="0" role="group" aria-label="Signature Caramel. Rotate with arrow keys. Home resets the view." aria-describedby="turnHelp"></div><figcaption>Signature Caramel</figcaption></figure><figure><div class="turnTube" tabindex="0" role="group" aria-label="Honey Butter. Rotate with arrow keys. Home resets the view." aria-describedby="turnHelp"></div><figcaption>Honey Butter</figcaption></figure><figure><div class="turnTube" tabindex="0" role="group" aria-label="Butter Coconut. Rotate with arrow keys. Home resets the view." aria-describedby="turnHelp"></div><figcaption>Butter Coconut</figcaption></figure></div></section>
 <section id="shipping"><small>KingPop &nbsp; / &nbsp; Shipping carton &nbsp; / &nbsp; 440 × 295 × 240 mm</small><div id="carton" role="button" tabindex="0" aria-label="Open or close the shipping carton"><img loading="lazy" src="../assets/albina/box.webp" alt="KingPop carton layout"></div><button id="foldHint">Open carton</button></section>
 <section id=archive><div><small>03 &nbsp; / &nbsp; Albina Classic · 70 g</small><h2>Fill it.<br>Seal it.</h2><p>For Classic, I made the nuts part of the design. A curved window lets you see the mix through the purple pouch.</p><p class="caption">I used the 180 mm print layout to model the folds and the 80 mm front panel. Try the filling simulation to see how much of the mix shows through the window.</p><h3>Original pouch dieline</h3><button id="pattern"><img loading="lazy" src="../assets/albina/dieline.webp" alt="180 mm square print layout showing fold and seal positions"><span>Enlarge dieline ↗</span></button></div>
@@ -198,5 +223,59 @@ document.querySelector('#enlarge').onclick=()=>{
  big.decode().then(()=>{track.scrollLeft=(track.scrollWidth-track.clientWidth)/2}).catch(()=>{})
 }
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+})()
+</script><script>
+;(()=>{
+const stack=document.querySelector('#stack'),figures=[...document.querySelectorAll('#tubes figure')]
+const captions=figures.map(f=>f.querySelector('figcaption'))
+const names=captions.map(c=>c.textContent)
+let active=1,swipe=null,suppress=false
+const reveal=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+const tags=captions.map((c,i)=>{
+ const b=document.createElement('button')
+ b.textContent=names[i];b.setAttribute('aria-label','View '+names[i]+' proof')
+ b.onclick=()=>{pick(i);reveal(stack)}
+ c.replaceChildren(b);return b
+})
+function show(){reveal(document.querySelector('#tubes'))}
+const papers=names.map((name,i)=>{
+ const button=document.createElement('button'),img=new Image()
+ img.loading='lazy';img.draggable=false;img.alt=name+' print proof';img.src=proofFiles[i]
+ button.append(img);stack.append(button)
+ button.onclick=e=>{if(e.detail&&suppress)return;i===active?show():pick(i)}
+ return button
+})
+function pick(i){
+ active=(i+4)%4
+ document.querySelector('#chosen').textContent=names[active]
+ papers.forEach((b,j)=>{
+  const d=(j-active+5)%4-1
+  b.style.setProperty('--i',d);b.style.zIndex=5-Math.abs(d)
+  for(const node of [b,tags[j]])node.setAttribute('aria-pressed',j===active)
+ })
+}
+stack.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ suppress=false
+ const b=e.target.closest('button');if(!b)return
+ swipe={x:e.clientX,id:e.pointerId,el:papers[active]};b.setPointerCapture(e.pointerId)
+}
+stack.onpointermove=e=>{
+ if(!swipe||swipe.id!==e.pointerId)return
+ const dx=e.clientX-swipe.x
+ if(Math.abs(dx)<6)return
+ suppress=true
+ swipe.el.style.transition='none';swipe.el.style.transform='translate(-50%,-50%) translateX('+dx+'px) rotate('+dx*.034+'deg)'
+}
+stack.onpointerup=stack.onpointercancel=stack.onlostpointercapture=e=>{
+ if(!swipe||swipe.id!==e.pointerId)return
+ const dx=e.clientX-swipe.x
+ swipe.el.style.transition='';swipe.el.style.transform='';swipe=null
+ if(e.type==='pointerup'&&Math.abs(dx)>32){suppress=true;pick(active-Math.sign(dx))}
+}
+document.querySelector('#prevSheet').onclick=()=>pick(active-1)
+document.querySelector('#nextSheet').onclick=()=>pick(active+1)
+document.querySelector('#showTube').onclick=e=>{e.preventDefault();show()}
+pick(1)
 })()
 </script></body></html>
