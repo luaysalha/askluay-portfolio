@@ -119,6 +119,28 @@ body:has(#zoom[open]){overflow:hidden}
 #press{gap:8px;padding:12px var(--pad)}#press h2{font-size:clamp(28px,7vw,46px);margin:6px auto}#press small:last-child{margin-top:7px}#press .intro{text-align:center}#press p{margin:auto}
 #press p{font-size:15px;max-width:48ch}
 }
+#sheets{padding-bottom:0}
+#sheets #press{display:block;position:relative;padding:0 0 16px;margin-top:1.6rem;scroll-margin-top:0;isolation:isolate}
+#surface{position:relative;height:clamp(345px,calc(100svh - var(--ask-bar) - 154px),950px);overflow:clip}
+#surface #stack,#surface #bench{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#surface #stack button{height:min(84%,76vw)}
+#surface #bench{visibility:hidden}
+#press.running #bench{visibility:visible}
+#press.running #stack{visibility:hidden}
+#sheets #pickbar{height:56px;gap:12px}
+#sheets #pickbar button{height:42px;width:42px;padding:0}
+#printControls{display:flex;align-items:center;justify-content:center;gap:18px;height:50px}
+#sheets #unroll:hover{background:#071989;color:var(--ask-cream)}
+#returnProof{border:none;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px}
+#sheets #step{display:block;line-height:24px;min-height:24px;color:var(--ask-blue);font-size:14px}
+#shipping{padding-top:38px;border-top:1px solid #102bd640}
+@media(max-width:720px){
+ #surface{height:calc(100svh - var(--ask-bar) - 154px)}
+ #surface #stack button{height:min(81%,99vw)}
+ #sheets #press{margin-top:0}
+ #sheets #pickbar b{min-width:0;width:51vw;font-size:18px}
+}
+@media(max-height:500px){#surface{height:68svh}#sheets #pickbar{height:44px}}
 </style></head><body id="top">
   <header class="ask-nav case-nav">
     <div class="ask-identity"><a href="../" aria-label="Ask Luay home"><img src="../ask-luay.svg" alt="" width="68" height="48"><span>Luay Salha</span></a></div>
@@ -146,9 +168,19 @@ body:has(#zoom[open]){overflow:hidden}
 <figcaption><strong aria-live="polite" id="mixName">Hot Mix</strong><span>Full wrap · Tap to zoom ↗</span></figcaption></figure>
 <dialog id="zoom"><form method="dialog"><button autofocus>Close ×</button></form><div tabindex="0"><img alt=""></div></dialog>
 </section>
-<section id="sheets"><small>02 &nbsp; / &nbsp; KingPop print artwork</small><h2>Pick your print.</h2><p>For KingPop, I carried the flavour colours from the popcorn tubes onto the shipping carton. Pick one of my four printer’s proofs to see how the flat artwork fits the tube.</p><div id="stack"></div><div id="pickbar"><button id="prevSheet" aria-label="Previous proof">←</button><b id="chosen" aria-live="polite"></b><button id="nextSheet" aria-label="Next proof">→</button></div><a id="sendSheet" href="#press">Unwrap this design ↓</a></section>
-<section id="press"><div class="intro"><small>KingPop &nbsp; / &nbsp; 85 g</small><h2 id="job"></h2><p>I used this 3D mockup to check the logo position. Tap the tube to unwrap it and see the four CMYK print passes.</p><small id="step"></small></div>
-<div id="machine"><div id="bench" role="button" tabindex="0" aria-label="Unwrap the tube and run the press"></div><button id="unroll">Break it apart</button></div></section>
+<section id="sheets" aria-labelledby="printTitle">
+<small>02 &nbsp; / &nbsp; KingPop print artwork · 85 g</small>
+<h2 id="printTitle">Pick your print.</h2>
+<p>I designed four labels for KingPop. Choose a proof to see it go through the press and wrap around the tube.</p>
+<div id="press">
+<div id="surface">
+<div id="stack"></div>
+<div id="bench" inert role="button" tabindex="0" aria-label="Pause print animation"></div>
+</div>
+<div id="pickbar"><button id="prevSheet" aria-label="Previous proof">←</button><b id="chosen" aria-live="polite"></b><button id="nextSheet" aria-label="Next proof">→</button></div>
+<div id="printControls"><button id="unroll">Print &amp; wrap</button><button id="returnProof" hidden>All proofs</button></div>
+<span id="step"></span>
+</div></section>
 <section id="shipping"><small>KingPop &nbsp; / &nbsp; Shipping carton &nbsp; / &nbsp; 440 × 295 × 240 mm</small><div id="carton" role="button" tabindex="0" aria-label="Open or close the shipping carton"><img loading="lazy" src="../assets/albina/box.webp" alt="KingPop carton layout"></div><span id="foldHint">Tap to open</span></section>
 <section id=archive><div><small>03 &nbsp; / &nbsp; Albina Classic · 70 g</small><h2>Fill it.<br>Seal it.</h2><p>For Classic, I made the nuts part of the design. A curved window lets you see the mix through the purple pouch.</p><p class="caption">I used the 180 mm print layout to model the folds and the 80 mm front panel. Try the filling simulation to see how much of the mix shows through the window.</p><details><summary>View the original dieline</summary><img loading="lazy" src="../assets/albina/dieline.webp" alt="180 mm square print layout showing fold and seal positions"></details></div>
 <article style="--color:#490959"><b id=packtitle>Classic · 70 g</b><div id=pstage></div><div id="dose"><span id="seal"></span><span class="meter"><i id="bar"></i></span><b id="mass">0 g</b><button id="pour">▶ Fill pouch</button></div><div id=pc><button id=pfront>Front</button><button id=pside>Side</button><button id=pback>Back</button><button id=pspin>↻ Spin</button></div><div id=phint>Drag to rotate · Simulated filling line</div></article></section>
@@ -165,9 +197,9 @@ body:has(#zoom[open]){overflow:hidden}
     </nav>
   </footer>
   <script src="../share.js?v=1" defer></script>
-<script>const foodImage="../assets/albina/roast.webp",proofFiles=["../assets/albina/k0.webp", "../assets/albina/k1.webp", "../assets/albina/k2.webp", "../assets/albina/k3.webp"],pouchSrc="../assets/albina/classic.webp",imgs=["../assets/albina/t0.webp", "../assets/albina/t3.webp", "../assets/albina/t4.webp", "../assets/albina/t5.webp", "../assets/albina/t6.webp", "../assets/albina/t7.webp"],cap="../assets/albina/top.webp";</script><link rel="preload" href="../assets/albina/app.js?v=wrap3" as="script"><script>
+<script>const foodImage="../assets/albina/roast.webp",proofFiles=["../assets/albina/k0.webp", "../assets/albina/k1.webp", "../assets/albina/k2.webp", "../assets/albina/k3.webp"],pouchSrc="../assets/albina/classic.webp",imgs=["../assets/albina/t0.webp", "../assets/albina/t3.webp", "../assets/albina/t4.webp", "../assets/albina/t5.webp", "../assets/albina/t6.webp", "../assets/albina/t7.webp"],cap="../assets/albina/top.webp";</script><link rel="preload" href="../assets/albina/app.js?v=onepress" as="script"><script>
 const introStill=document.querySelector('#still')
-function boot(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const app=document.createElement('script');app.src='../assets/albina/app.js?v=wrap3';document.body.appendChild(app)}))}
+function boot(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const app=document.createElement('script');app.src='../assets/albina/app.js?v=onepress';document.body.appendChild(app)}))}
 introStill.decode().then(boot,boot)
 </script><script>(()=>{
 const art=document.querySelector('#labelArt'),zoom=document.querySelector('#zoom'),big=zoom.querySelector('img'),mixes=document.querySelectorAll('#mixes button')
